@@ -1,6 +1,34 @@
 {
   "articles": [
     {
+      "slug": "claude-mythos-5-2-in-aws-govcloud",
+      "title": "Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud",
+      "date": "November 30, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Verified public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).",
+      "authors": [],
+      "readingMinutes": 5,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-11-30T16:04:44.186Z",
+      "translated": true,
+      "translatedTitle": "经认证的美国公共部门网络防御者可借助 AWS GovCloud 中的 Claude Mythos 发现并修复隐藏漏洞",
+      "translatedSubtitle": "经认证的公共部门安全团队现可在 AWS GovCloud（美国）中使用 Claude Mythos 5.2、Opus 5.5 和 Sonnet 5.5 开展网络防御。",
+      "translatedAt": "2026-11-30T16:06:41.061Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "install-as-app",
       "title": "Turn artifacts into Mac and Windows apps",
       "date": "November 24, 2026",
@@ -3784,6 +3812,34 @@
       "readingMinutes": 5,
       "categoryUrl": "https://claude.com/blog/category/enterprise-ai",
       "productUrl": "https://claude.com/product/cowork"
+    },
+    {
+      "slug": "how-anthropics-marketing-operations-team-uses-claude-to-automate-reporting-and-campaign-builds",
+      "title": "How Anthropic's marketing operations team uses Claude to automate reporting and campaign builds",
+      "date": "July 8, 2026",
+      "category": "Best practices",
+      "url": "https://claude.com/resources/articles/how-anthropics-marketing-operations-team-uses-claude-to-automate-reporting-and-campaign-builds",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "heather",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "How the marketing operations team at Anthropic uses Claude to automate marketing reporting and marketing campaign builds.",
+      "authors": [],
+      "readingMinutes": 10,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-11-30T16:04:49.518Z",
+      "translated": true,
+      "translatedTitle": "Anthropic 营销运营团队如何用 Claude 自动化报告与活动搭建",
+      "translatedSubtitle": "Anthropic 营销运营团队如何使用 Claude 自动化营销报告和营销活动搭建。",
+      "translatedAt": "2026-11-30T16:06:41.132Z",
+      "translateLang": "zh"
     },
     {
       "slug": "bringing-claude-code-and-claude-cowork-to-government",
@@ -9798,5 +9854,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-11-25T04:04:58.978Z"
+  "lastFetched": "2026-11-30T16:04:52.599Z"
 }
