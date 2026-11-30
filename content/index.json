@@ -29,6 +29,34 @@
       "translateLang": "zh"
     },
     {
+      "slug": "claude-projects-beta-on-team-and-enterprise",
+      "title": "Claude projects are now in beta on Team and Enterprise plans",
+      "date": "November 30, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Claude projects are in beta on Team and Enterprise plans, so members can run bigger projects with Claude, from research and documents to code.",
+      "authors": [],
+      "readingMinutes": 5,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-11-30T22:04:45.427Z",
+      "translated": true,
+      "translatedTitle": "Claude projects 现已在 Team 和 Enterprise 套餐中推出 beta 版",
+      "translatedSubtitle": "Claude projects 在 Team 和 Enterprise 套餐中处于 beta 阶段，成员可以用 Claude 推进更大的项目——从调研、文档到代码。",
+      "translatedAt": "2026-11-30T22:05:56.487Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "install-as-app",
       "title": "Turn artifacts into Mac and Windows apps",
       "date": "November 24, 2026",
@@ -9854,5 +9882,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-11-30T16:04:52.599Z"
+  "lastFetched": "2026-11-30T22:04:53.474Z"
 }

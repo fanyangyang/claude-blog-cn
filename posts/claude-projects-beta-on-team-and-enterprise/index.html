@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude projects 现已在 Team 和 Enterprise 套餐中推出 beta 版 — Claude Blog 中文翻译</title>
+  <meta name="description" content="Claude projects 在 Team 和 Enterprise 套餐中处于 beta 阶段，成员可以用 Claude 推进更大的项目——从调研、文档到代码。">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="alternate" type="application/rss+xml" title="Claude Blog 中文翻译 RSS" href="/rss.xml">
+  
+</head>
+<body>
+<header class="article-topbar">
+  <div class="container article-topbar-inner">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Blog</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item breadcrumb-current"><span>Claude projects 现已在 Team 和 Enterprise 套餐中推出 beta 版</span></li>
+      </ol>
+    </nav>
+    <div class="explore-dropdown" data-explore>
+      <button type="button" class="explore-toggle" data-explore-toggle aria-expanded="false" aria-haspopup="true">
+        <span>Explore here</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="explore-menu" data-explore-menu hidden>
+        <a class="explore-item" href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise" target="_blank" rel="noopener noreferrer">关于本页提问</a>
+        <button type="button" class="explore-item" data-copy-markdown>复制为 Markdown</button>
+        <a class="explore-item" href="/posts/claude-projects-beta-on-team-and-enterprise/en.html">阅读英文原文 →</a>
+      </div>
+      <textarea class="u-sr-only" data-markdown-source readonly aria-hidden="true"># Claude projects 现已在 Team 和 Enterprise 套餐中推出 beta 版
+
+Claude projects 在 Team 和 Enterprise 套餐中处于 beta 阶段，成员可以用 Claude 推进更大的项目——从调研、文档到代码。
+
+我们正把[重新设计的 projects 体验 (opens in new tab)](https://claude.com/resources/articles/projects-redesigned)带到 Team 和 Enterprise 套餐。每个 project 为你提供一个会话，用来推进原本要拆成好几次对话才能完成的工作——从调研、文档到代码。
+
+把每一个请求和需要修复的问题随时发给 Claude，它会将每项任务分到各自的[thread (opens in new tab)](https://code.claude.com/docs/en/claude-projects)中并行执行。新任务会建立在 project 已有的认知之上，因此你此前做出的决定会延续下去。你可以在一个地方看到哪些已完成、哪些还需要你处理。
+
+Claude projects 可在网页端以及桌面端和移动端应用中使用，因此你可以在电脑或手机上引导任意 thread。
+
+## Team 和 Enterprise 成员有哪些变化
+
+此前，projects 只是把聊天与文件、指令归组在一起的文件夹，每个聊天都需要你自己发起。现在，每个新 project 都有一个主聊天，称为 coordinator；你在其中描述工作内容，Claude 会通过创建 thread 来帮助管理并引导它走向完成。
+
+你可以在该聊天中跟进进度，也可以打开任意 thread 来指导具体细节。每个新 thread 都会从 project 的指令中获得起点，云端 thread 还会调用它的记忆，因此它们已经知道你做出了哪些决定，并在你合上笔记本电脑后继续工作。每个新 project 都可从 Chat 和 Code 两个标签页打开，且不会与其他成员共享。
+
+你现有的 projects 现在称为 classic projects，并会保持当前的工作方式，成员仍可创建它们，并在同一个列表中同时看到两种类型。
+
+升级 classic project 是可选的，且只有创建它的成员才能执行；不过共享 project 及部分其他 project 无法升级，配置了自定义数据保留的组织在发布时也无法升级。升级会把原 project 归档，你之后可以恢复，但在新 project 中完成的工作不会迁回其中。
+
+## 你可以用 project 做什么
+
+凡是原本需要拆分到多个聊天中的工作，都适合用一个 project 来完成。以下是几种用法：
+
+- **准备产品发布：**让 Claude 为一次发布做准备，它会在不同的 thread 中构建发布页面、撰写支持 FAQ，并起草公告邮件。
+- **在支持工单中寻找规律：**上传导出的工单，并要求列出最常见的 10 个集成错误，Claude 会把它们整理到 project 中，供后续 thread 继续使用。
+- **一次性改动所有仓库：**让 Claude 把所有服务升级到新的 lint 配置，它会为每个仓库运行一个 thread，每个 thread 各自产生一个 pull request。
+- **推进迁移：**让 Claude 把一个应用从已弃用的库迁移出去，它会把工作拆分到遵循 project 指令的多个 thread 中，而新出现的 bug 也会进入同一个会话。
+
+## 管理员可以控制什么
+
+部分组织无法使用 projects，包括配置了 HIPAA-ready 方案、零数据保留（含 Claude Code）、客户托管加密密钥、某些自定义数据保留设置，或通过 Amazon Bedrock 等第三方提供商访问的组织。
+
+随着 Project coordinator 设置逐步推出，Owner 可以在[Organization settings &gt; Projects (opens in new tab)](https://claude.ai/admin-settings/projects)中开启 projects。对于符合条件的 Team 组织，projects 将从 12 月 9 日起默认开启，除非 Owner 选择 *Keep disabled*。在 Enterprise 中，projects 会一直保持关闭，直到 Owner 开启。
+
+一个 project 消耗套餐额度的速度比单个聊天更快。用量按 project 的创建位置计费（从 Chat 标签页创建即视为 Cowork，从 Code 标签页创建即视为 Claude Code），两个套餐的价格均不变。在 Enterprise 中，创建 project 的成员可以为新 project 添加 project 标签（beta），例如成本代码，但有一定限制；11 月 30 日之后升级的 project 会保留其标签。
+
+## 开始使用
+
+Owner 为你的组织[开启 projects (opens in new tab)](https://claude.ai/admin-settings/projects)后，在网页端的侧边栏或 Claude 桌面端、移动端应用中打开 Projects，然后选择 New project。[Projects 文档 (opens in new tab)](https://code.claude.com/docs/en/claude-projects)涵盖了设置方法和限制。</textarea>
+    </div>
+  </div>
+</header>
+<main class="main article-main">
+    <section class="hero-blog-post">
+      <div class="container hero-blog-post-contain">
+        <div class="hero-blog-post-layout">
+          <div class="hero-blog-post-content">
+            
+            <h1 class="article-title u-text-style-h1">Claude projects 现已在 Team 和 Enterprise 套餐中推出 beta 版</h1>
+            <div class="hero-subtitle u-text-wrap-pretty"><p>Claude projects 在 Team 和 Enterprise 套餐中处于 beta 阶段，成员可以用 Claude 推进更大的项目——从调研、文档到代码。</p></div>
+          </div>
+          <aside class="hero-blog-post-details" aria-label="Article details">
+            <ul class="hero-detail-list">
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 17C12.7761 17 13 17.2239 13 17.5C13 17.7761 12.7761 18 12.5 18H7.5C7.22386 18 7 17.7761 7 17.5C7 17.2239 7.22386 17 7.5 17H12.5ZM10 2C13.3137 2 16 4.68629 16 8C16 9.73776 15.2608 11.3033 14.0811 12.3984L13.8389 12.6113C13.3268 13.0382 13 13.5753 13 14.124V15.5C13 15.7761 12.7761 16 12.5 16H7.5C7.22386 16 7 15.7761 7 15.5V14.124C6.99998 13.6438 6.7495 13.1727 6.34375 12.7764L6.16113 12.6113C4.84147 11.5115 4 9.85368 4 8C4 4.68629 6.68629 2 10 2ZM10 3C7.23858 3 5 5.23858 5 8C5 9.5443 5.69948 10.9248 6.80078 11.8428L7.03711 12.0557C7.57356 12.5787 7.99998 13.2899 8 14.124V15H9.5V11.207L7.14648 8.85352L7.08203 8.77539C6.95387 8.58131 6.97562 8.31735 7.14648 8.14648C7.31735 7.97562 7.58131 7.95387 7.77539 8.08203L7.85352 8.14648L10 10.293L12.1465 8.14648L12.2246 8.08203C12.4187 7.95387 12.6827 7.97562 12.8535 8.14648C13.0244 8.31735 13.0461 8.58131 12.918 8.77539L12.8535 8.85352L10.5 11.207V15H12V14.124C12 13.1706 12.5575 12.3776 13.1992 11.8428L13.4004 11.665C14.3848 10.7513 15 9.44786 15 8C15 5.23858 12.7614 3 10 3Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Category</div>
+                  <div class="hero-detail-value u-text-style-body-3">Product updates</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13.5 3C13.7761 3 14 3.22386 14 3.5V4H16.5C17.3284 4 18 4.67157 18 5.5V14.5C18 15.3284 17.3284 16 16.5 16H3.5C2.67157 16 2 15.3284 2 14.5V5.5C2 4.67157 2.67157 4 3.5 4H6V3.5C6 3.22386 6.22386 3 6.5 3C6.77614 3 7 3.22386 7 3.5V4H13V3.5C13 3.22386 13.2239 3 13.5 3ZM3.5 5C3.22386 5 3 5.22386 3 5.5V14.5C3 14.7761 3.22386 15 3.5 15H16.5C16.7761 15 17 14.7761 17 14.5V5.5C17 5.22386 16.7761 5 16.5 5H14V5.5C14 5.77614 13.7761 6 13.5 6C13.2239 6 13 5.77614 13 5.5V5H7V5.5C7 5.77614 6.77614 6 6.5 6C6.22386 6 6 5.77614 6 5.5V5H3.5ZM13.1162 8.17969C13.293 7.96781 13.6083 7.93951 13.8203 8.11621C14.0322 8.29304 14.0605 8.60827 13.8838 8.82031L11.3838 11.8203C11.2939 11.9281 11.1627 11.9927 11.0225 11.999C10.8822 12.0053 10.7458 11.9528 10.6465 11.8535L9.0332 10.2402L6.88379 12.8203C6.70696 13.0322 6.39173 13.0605 6.17969 12.8838C5.96781 12.707 5.93951 12.3917 6.11621 12.1797L8.61621 9.17969L8.69043 9.10742C8.77188 9.0432 8.87221 9.00575 8.97754 9.00098C9.11781 8.99466 9.25422 9.04719 9.35352 9.14648L10.9658 10.7588L13.1162 8.17969Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Date</div>
+                  <div class="hero-detail-value u-text-style-body-3">November 30, 2026</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11.5 2C11.7761 2 12 2.22386 12 2.5C12 2.77614 11.7761 3 11.5 3H10.5V4.01953C12.0566 4.12942 13.4719 4.74753 14.582 5.70996L15.3037 4.98926C15.499 4.79436 15.8156 4.79412 16.0107 4.98926C16.2059 5.1844 16.2056 5.501 16.0107 5.69629L15.2891 6.41699C16.3542 7.64511 17 9.24674 17 11C17 14.866 13.866 18 10 18C6.13401 18 3 14.866 3 11C3 7.30217 5.86743 4.27597 9.5 4.01953V3H8.5C8.22386 3 8 2.77614 8 2.5C8 2.22386 8.22386 2 8.5 2H11.5ZM10 5C6.68629 5 4 7.68629 4 11C4 14.3137 6.68629 17 10 17C13.3137 17 16 14.3137 16 11C16 7.68629 13.3137 5 10 5ZM7.17188 8.17188C7.29007 8.05368 7.45914 8.0024 7.62305 8.03516H7.62695C7.62846 8.03541 7.63045 8.03566 7.63281 8.03613C7.63847 8.03729 7.64687 8.03982 7.65723 8.04199C7.67822 8.04638 7.70875 8.05315 7.74707 8.06152C7.82438 8.07842 7.93535 8.10307 8.07031 8.13574C8.34023 8.20109 8.7112 8.29808 9.11133 8.42383C9.51008 8.54915 9.94691 8.70603 10.3467 8.89258C10.7387 9.07552 11.132 9.30384 11.4141 9.58594C12.1951 10.367 12.1951 11.633 11.4141 12.4141C10.633 13.1951 9.36699 13.1951 8.58594 12.4141C8.30384 12.132 8.07552 11.7387 7.89258 11.3467C7.70603 10.9469 7.54915 10.5101 7.42383 10.1113C7.29808 9.7112 7.20109 9.34023 7.13574 9.07031C7.10307 8.93535 7.07842 8.82438 7.06152 8.74707C7.05315 8.70876 7.04638 8.67822 7.04199 8.65723C7.03982 8.64687 7.03729 8.63847 7.03613 8.63281C7.03566 8.63045 7.03541 8.62846 7.03516 8.62695V8.62305L7.02637 8.56055C7.01616 8.41702 7.06868 8.27507 7.17188 8.17188ZM8.37793 9.81152C8.49565 10.1861 8.63741 10.5779 8.79883 10.9238C8.96389 11.2775 9.13316 11.5472 9.29297 11.707C9.68349 12.0975 10.3165 12.0975 10.707 11.707C11.0975 11.3165 11.0975 10.6835 10.707 10.293C10.5472 10.1332 10.2775 9.96389 9.92383 9.79883C9.57792 9.63741 9.18607 9.49565 8.81152 9.37793C8.59583 9.31014 8.38783 9.25179 8.20215 9.20215C8.25179 9.38783 8.31014 9.59583 8.37793 9.81152Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Reading time</div>
+                  <div class="hero-detail-value u-text-style-body-3"><span>5</span> min</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 33 32" fill="none"><path d="M19.9047 4.26392C20.2002 3.93606 20.7077 3.90944 21.036 4.20455L29.036 11.4047L29.1485 11.5297C29.2466 11.6649 29.2999 11.8301 29.3 12C29.3 12.2266 29.2043 12.4436 29.036 12.5953L21.036 19.7954L20.9047 19.8907C20.5839 20.0792 20.1634 20.0233 19.9047 19.736C19.6463 19.4486 19.635 19.0243 19.8563 18.7251L19.9641 18.6048L26.4141 12.8H18.9C13.1565 12.8 8.50039 17.4566 8.50002 23.2001V26.4002L8.4844 26.5611C8.40996 26.9259 8.08677 27.2002 7.70002 27.2002C7.31328 27.2002 6.99009 26.9259 6.91565 26.5611L6.90002 26.4002V23.2001C6.90039 16.5729 12.2728 11.2 18.9 11.2H26.4141L19.9641 5.39519C19.6361 5.09956 19.6093 4.5922 19.9047 4.26392Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Share</div>
+                  <button type="button" class="hero-detail-value is-link hero-copy-link u-text-style-body-3 u-rich-text" data-copy-link data-copy-url="https://fanyangyang.github.io/claude-blog-cn/posts/claude-projects-beta-on-team-and-enterprise/">Copy link</button>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="article-body-wrap">
+      <div class="container article-body-layout">
+        <div class="article-container">
+          <article class="article">
+            <div class="article-content u-rich-text">
+              <div data-readtime="content" class="u-rich-text-blog u-margin-trim w-richtext"><p class="">我们正把<a href="https://claude.com/resources/articles/projects-redesigned" target="_blank" rel="noopener noreferrer">重新设计的 projects 体验<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>带到 Team 和 Enterprise 套餐。每个 project 为你提供一个会话，用来推进原本要拆成好几次对话才能完成的工作——从调研、文档到代码。</p><p class="">把每一个请求和需要修复的问题随时发给 Claude，它会将每项任务分到各自的<a href="https://code.claude.com/docs/en/claude-projects" target="_blank" rel="noopener noreferrer">thread<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>中并行执行。新任务会建立在 project 已有的认知之上，因此你此前做出的决定会延续下去。你可以在一个地方看到哪些已完成、哪些还需要你处理。</p><p class="">Claude projects 可在网页端以及桌面端和移动端应用中使用，因此你可以在电脑或手机上引导任意 thread。</p><figure style="--media-natural-width:3840px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/f25fb785329a24842bec1f32547c7ad9cb0f5f38.png" width="3840" height="2160" alt="Claude 响应一个发布请求，在 project 中开启三个 thread" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"></figure><h2 id="what-changes-for-team-and-enterprise-members">Team 和 Enterprise 成员有哪些变化</h2><p class="">此前，projects 只是把聊天与文件、指令归组在一起的文件夹，每个聊天都需要你自己发起。现在，每个新 project 都有一个主聊天，称为 coordinator；你在其中描述工作内容，Claude 会通过创建 thread 来帮助管理并引导它走向完成。</p><p class="">你可以在该聊天中跟进进度，也可以打开任意 thread 来指导具体细节。每个新 thread 都会从 project 的指令中获得起点，云端 thread 还会调用它的记忆，因此它们已经知道你做出了哪些决定，并在你合上笔记本电脑后继续工作。每个新 project 都可从 Chat 和 Code 两个标签页打开，且不会与其他成员共享。</p><p class="">你现有的 projects 现在称为 classic projects，并会保持当前的工作方式，成员仍可创建它们，并在同一个列表中同时看到两种类型。</p><p class="">升级 classic project 是可选的，且只有创建它的成员才能执行；不过共享 project 及部分其他 project 无法升级，配置了自定义数据保留的组织在发布时也无法升级。升级会把原 project 归档，你之后可以恢复，但在新 project 中完成的工作不会迁回其中。</p><h2 id="what-you-can-do-with-a-project">你可以用 project 做什么</h2><p class="">凡是原本需要拆分到多个聊天中的工作，都适合用一个 project 来完成。以下是几种用法：</p><ul><li><strong>准备产品发布：</strong>让 Claude 为一次发布做准备，它会在不同的 thread 中构建发布页面、撰写支持 FAQ，并起草公告邮件。</li><li><strong>在支持工单中寻找规律：</strong>上传导出的工单，并要求列出最常见的 10 个集成错误，Claude 会把它们整理到 project 中，供后续 thread 继续使用。</li><li><strong>一次性改动所有仓库：</strong>让 Claude 把所有服务升级到新的 lint 配置，它会为每个仓库运行一个 thread，每个 thread 各自产生一个 pull request。</li><li><strong>推进迁移：</strong>让 Claude 把一个应用从已弃用的库迁移出去，它会把工作拆分到遵循 project 指令的多个 thread 中，而新出现的 bug 也会进入同一个会话。</li></ul><h2 id="what-admins-control">管理员可以控制什么</h2><p class="">部分组织无法使用 projects，包括配置了 HIPAA-ready 方案、零数据保留（含 Claude Code）、客户托管加密密钥、某些自定义数据保留设置，或通过 Amazon Bedrock 等第三方提供商访问的组织。</p><p class="">随着 Project coordinator 设置逐步推出，Owner 可以在<a href="https://claude.ai/admin-settings/projects" target="_blank" rel="noopener noreferrer">Organization settings &gt; Projects<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>中开启 projects。对于符合条件的 Team 组织，projects 将从 12 月 9 日起默认开启，除非 Owner 选择 <em>Keep disabled</em>。在 Enterprise 中，projects 会一直保持关闭，直到 Owner 开启。</p><p class="">一个 project 消耗套餐额度的速度比单个聊天更快。用量按 project 的创建位置计费（从 Chat 标签页创建即视为 Cowork，从 Code 标签页创建即视为 Claude Code），两个套餐的价格均不变。在 Enterprise 中，创建 project 的成员可以为新 project 添加 project 标签（beta），例如成本代码，但有一定限制；11 月 30 日之后升级的 project 会保留其标签。</p><h2 id="getting-started">开始使用</h2><p class="">Owner 为你的组织<a href="https://claude.ai/admin-settings/projects" target="_blank" rel="noopener noreferrer">开启 projects<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>后，在网页端的侧边栏或 Claude 桌面端、移动端应用中打开 Projects，然后选择 New project。<a href="https://code.claude.com/docs/en/claude-projects" target="_blank" rel="noopener noreferrer">Projects 文档<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>涵盖了设置方法和限制。</p></div>
+            </div>
+            <footer class="article-footer">
+              <hr>
+              <p><a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise" target="_blank">查看原文</a> · 翻译由 AI 生成，如有不准确之处请以原文为准</p>
+              <p><a href="/">← 返回首页</a></p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+<footer class="footer">
+    <div class="container">
+      <p>内容来自 <a href="https://claude.com/blog" target="_blank">Claude Blog</a> · 翻译由 AI 生成 · <a href="https://github.com/fanyangyang/claude-blog-cn" target="_blank">GitHub 仓库</a></p>
+      <p class="footer-meta">最后更新：2026/12/1 06:04:53</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function copyText(text, btn, okLabel) {
+        var original = btn.textContent;
+        function done(ok) {
+          btn.textContent = ok ? (okLabel || 'Copied!') : original;
+          setTimeout(function () { btn.textContent = original; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(true); } catch (e) { done(false); }
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll('[data-explore]').forEach(function (root) {
+        var toggle = root.querySelector('[data-explore-toggle]');
+        var menu = root.querySelector('[data-explore-menu]');
+        if (!toggle || !menu) return;
+        toggle.addEventListener('click', function () {
+          var open = menu.hasAttribute('hidden');
+          if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!root.contains(e.target)) {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        var mdBtn = root.querySelector('[data-copy-markdown]');
+        var src = root.querySelector('[data-markdown-source]');
+        if (mdBtn && src) {
+          mdBtn.addEventListener('click', function () {
+            copyText(src.value, mdBtn, 'Copied!');
+          });
+        }
+      });
+      document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var url = btn.getAttribute('data-copy-url') || window.location.href;
+          copyText(url, btn, 'Copied!');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
