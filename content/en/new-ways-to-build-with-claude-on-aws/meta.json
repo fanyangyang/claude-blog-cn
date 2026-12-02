@@ -1,0 +1,23 @@
+{
+  "slug": "new-ways-to-build-with-claude-on-aws",
+  "title": "New ways to build with Claude on AWS",
+  "date": "December 2, 2026",
+  "category": "Enterprise announcements",
+  "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "",
+  "illustrationBg": "heather",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "Claude Managed Agents for Amazon Bedrock and Claude via AWS AI Factories give AWS customers new options for where Claude runs and who operates it.",
+  "authors": [],
+  "readingMinutes": 6,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-02T16:04:41.947Z"
+}

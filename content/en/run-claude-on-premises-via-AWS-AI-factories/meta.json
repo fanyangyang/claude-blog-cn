@@ -1,0 +1,23 @@
+{
+  "slug": "run-claude-on-premises-via-AWS-AI-factories",
+  "title": "Run Claude on premises via AWS AI Factories",
+  "date": "December 2, 2026",
+  "category": "Product updates",
+  "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "",
+  "illustrationBg": "peach",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.",
+  "authors": [],
+  "readingMinutes": 3,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-02T16:04:43.087Z"
+}

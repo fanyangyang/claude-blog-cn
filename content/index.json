@@ -1,6 +1,90 @@
 {
   "articles": [
     {
+      "slug": "new-ways-to-build-with-claude-on-aws",
+      "title": "New ways to build with Claude on AWS",
+      "date": "December 2, 2026",
+      "category": "Enterprise announcements",
+      "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "heather",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Claude Managed Agents for Amazon Bedrock and Claude via AWS AI Factories give AWS customers new options for where Claude runs and who operates it.",
+      "authors": [],
+      "readingMinutes": 6,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-02T16:04:41.947Z",
+      "translated": true,
+      "translatedTitle": "在 AWS 上使用 Claude 构建的新方式",
+      "translatedSubtitle": "Claude Managed Agents for Amazon Bedrock 与通过 AWS AI Factories 使用的 Claude，为 AWS 客户在 Claude 运行位置和运营方选择上提供了新选项。",
+      "translatedAt": "2026-12-02T16:05:53.377Z",
+      "translateLang": "zh"
+    },
+    {
+      "slug": "claude-managed-agents-for-amazon-bedrock",
+      "title": "Claude Managed Agents for Amazon Bedrock is now available in public preview",
+      "date": "December 2, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Teams can build and deploy agents with Claude under the AWS governance controls they already use with Claude Managed Agents for Amazon Bedrock.",
+      "authors": [],
+      "readingMinutes": 4,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-02T16:04:42.672Z",
+      "translated": true,
+      "translatedTitle": "Claude Managed Agents for Amazon Bedrock 现已开放公开预览",
+      "translatedSubtitle": "团队可以在他们已经用于 Claude Managed Agents for Amazon Bedrock 的 AWS 治理控制下，使用 Claude 构建和部署 agent。",
+      "translatedAt": "2026-12-02T16:05:53.377Z",
+      "translateLang": "zh"
+    },
+    {
+      "slug": "run-claude-on-premises-via-AWS-AI-factories",
+      "title": "Run Claude on premises via AWS AI Factories",
+      "date": "December 2, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.",
+      "authors": [],
+      "readingMinutes": 3,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-02T16:04:43.087Z",
+      "translated": true,
+      "translatedTitle": "通过 AWS AI Factories 本地运行 Claude",
+      "translatedSubtitle": "在由 AWS 构建和运营的基础设施上，于你自己的数据中心内访问 Claude 系列模型。",
+      "translatedAt": "2026-12-02T16:05:53.377Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "claude-mythos-5-2-in-aws-govcloud",
       "title": "Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud",
       "date": "November 30, 2026",
@@ -1059,7 +1143,7 @@
       "slug": "agent-observability-on-the-claude-platform",
       "title": "Agent observability on the Claude Platform",
       "date": "October 14, 2026",
-      "category": "General",
+      "category": "Product updates",
       "url": "https://claude.com/resources/articles/agent-observability-on-the-claude-platform",
       "inHero": false,
       "heroIndex": -1,
@@ -9882,5 +9966,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-11-30T22:04:53.474Z"
+  "lastFetched": "2026-12-02T16:04:50.891Z"
 }

@@ -1,0 +1,23 @@
+{
+  "slug": "claude-managed-agents-for-amazon-bedrock",
+  "title": "Claude Managed Agents for Amazon Bedrock is now available in public preview",
+  "date": "December 2, 2026",
+  "category": "Product updates",
+  "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "",
+  "illustrationBg": "peach",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "Teams can build and deploy agents with Claude under the AWS governance controls they already use with Claude Managed Agents for Amazon Bedrock.",
+  "authors": [],
+  "readingMinutes": 4,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-02T16:04:42.672Z"
+}

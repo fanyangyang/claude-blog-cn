@@ -6,7 +6,28 @@
     <description>Anthropic Claude 官方博客的中文翻译</description>
     <atom:link href="https://fanyangyang.github.io/claude-blog-cn/rss.xml" rel="self" type="application/rss+xml"/>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 30 Nov 2026 22:06:04 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 16:05:59 GMT</lastBuildDate>
+    <item>
+      <title>在 AWS 上使用 Claude 构建的新方式</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/new-ways-to-build-with-claude-on-aws/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/new-ways-to-build-with-claude-on-aws/</guid>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Enterprise announcements</category>
+    </item>
+    <item>
+      <title>Claude Managed Agents for Amazon Bedrock 现已开放公开预览</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/claude-managed-agents-for-amazon-bedrock/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/claude-managed-agents-for-amazon-bedrock/</guid>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Product updates</category>
+    </item>
+    <item>
+      <title>通过 AWS AI Factories 本地运行 Claude</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/run-claude-on-premises-via-AWS-AI-factories/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/run-claude-on-premises-via-AWS-AI-factories/</guid>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Product updates</category>
+    </item>
     <item>
       <title>经认证的美国公共部门网络防御者可借助 AWS GovCloud 中的 Claude Mythos 发现并修复隐藏漏洞</title>
       <link>https://fanyangyang.github.io/claude-blog-cn/posts/claude-mythos-5-2-in-aws-govcloud/</link>
@@ -292,7 +313,7 @@
       <link>https://fanyangyang.github.io/claude-blog-cn/posts/agent-observability-on-the-claude-platform/</link>
       <guid>https://fanyangyang.github.io/claude-blog-cn/posts/agent-observability-on-the-claude-platform/</guid>
       <pubDate>Tue, 13 Oct 2026 16:00:00 GMT</pubDate>
-      <category>General</category>
+      <category>Product updates</category>
     </item>
     <item>
       <title>Uber's CISO on building an insider threat program for AI</title>
