@@ -1,10 +1,38 @@
 {
   "articles": [
     {
+      "slug": "how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "title": "How Anthropic's engineers turn ideas into AI agents",
+      "date": "December 7, 2026",
+      "category": "Best practices",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "cactus",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.",
+      "authors": [],
+      "readingMinutes": 28,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-07T16:04:43.644Z",
+      "translated": true,
+      "translatedTitle": "Anthropic 工程师如何把想法变成 AI 智能体",
+      "translatedSubtitle": "我们的前向部署工程师用这套流程，让智能体走完用例立项、设计、评估和签核，最终落地到大型企业的生产环境。",
+      "translatedAt": "2026-12-07T16:07:08.087Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "understanding-the-business-value-of-claude-code",
       "title": "Understanding the business value of Claude Code",
       "date": "December 3, 2026",
-      "category": "General",
+      "category": "Insights",
       "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
       "inHero": false,
       "heroIndex": -1,
@@ -9994,5 +10022,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-12-03T22:04:53.158Z"
+  "lastFetched": "2026-12-07T16:04:51.223Z"
 }

@@ -1,0 +1,23 @@
+{
+  "slug": "how-anthropics-engineers-turn-ideas-into-ai-agents",
+  "title": "How Anthropic's engineers turn ideas into AI agents",
+  "date": "December 7, 2026",
+  "category": "Best practices",
+  "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "",
+  "illustrationBg": "cactus",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.",
+  "authors": [],
+  "readingMinutes": 28,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-07T16:04:43.644Z"
+}
