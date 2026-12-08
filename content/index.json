@@ -1,6 +1,34 @@
 {
   "articles": [
     {
+      "slug": "intuit-quickbooks-in-claude",
+      "title": "Bringing QuickBooks Financial Platform into Claude",
+      "date": "December 8, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/intuit-quickbooks-in-claude",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "heather",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Meet your AI thinking partner. Tackle complex problems, analyze data, write code, and collaborate on challenging projects.",
+      "authors": [],
+      "readingMinutes": 4,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-08T16:04:39.159Z",
+      "translated": true,
+      "translatedTitle": "将 QuickBooks 财务平台带入 Claude",
+      "translatedSubtitle": "把 QuickBooks 的总账能力接入 Claude，让小型企业主和会计师能在对话中完成记账、对账与催款。",
+      "translatedAt": "2026-12-08T16:05:24.080Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "how-anthropics-engineers-turn-ideas-into-ai-agents",
       "title": "How Anthropic's engineers turn ideas into AI agents",
       "date": "December 7, 2026",
@@ -10022,5 +10050,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-12-07T16:04:51.223Z"
+  "lastFetched": "2026-12-08T16:04:47.158Z"
 }
