@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workload Authorization Grant：面向安全 agent 访问的开放标准 — Claude Blog 中文翻译</title>
+  <meta name="description" content="WAG 是基于 OAuth 构建的开放标准，让每个 agent 都拥有可追溯的身份，并以限定范围的权限访问工具和系统。">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="alternate" type="application/rss+xml" title="Claude Blog 中文翻译 RSS" href="/rss.xml">
+  
+</head>
+<body>
+<header class="article-topbar">
+  <div class="container article-topbar-inner">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Blog</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item breadcrumb-current"><span>Workload Authorization Grant：面向安全 agent 访问的开放标准</span></li>
+      </ol>
+    </nav>
+    <div class="explore-dropdown" data-explore>
+      <button type="button" class="explore-toggle" data-explore-toggle aria-expanded="false" aria-haspopup="true">
+        <span>Explore here</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="explore-menu" data-explore-menu hidden>
+        <a class="explore-item" href="https://claude.com/resources/articles/workload-authorization-grant" target="_blank" rel="noopener noreferrer">关于本页提问</a>
+        <button type="button" class="explore-item" data-copy-markdown>复制为 Markdown</button>
+        <a class="explore-item" href="/posts/workload-authorization-grant/en.html">阅读英文原文 →</a>
+      </div>
+      <textarea class="u-sr-only" data-markdown-source readonly aria-hidden="true"># Workload Authorization Grant：面向安全 agent 访问的开放标准
+
+WAG 是基于 OAuth 构建的开放标准，让每个 agent 都拥有可追溯的身份，并以限定范围的权限访问工具和系统。
+
+今天我们宣布支持 Workload Authorization Grant（WAG）——一个基于 OAuth 构建的开放标准，让 agent 能够以可追溯的身份和限定范围的权限访问工具与系统。这为企业提供了对 agent 更多的控制与可见性，使安全地扩展 agent 变得更容易。
+
+WAG 由 Anthropic 联合编写，目前已在 Claude Tag 和 Claude Managed Agents 中以 beta 形式获得支持。
+
+## **Agent 需要自己的凭据，才能安全、可扩展地访问系统**
+
+如今的授权机制往往假定每个请求背后都是一个人。当 agent 代表某个人行动、可以使用该用户的登录凭据时，这套机制可行；但当 agent 代表团队和组织工作时就失效了——它们往往依赖共享的 API key 或服务账号。当凭据没有绑定到单个 agent 时：
+
+- 系统无法分辨是哪个 agent 在调用
+- Agent 往往获得超出所需的权限
+- 要切断某一个 agent，就得为所有 agent 更换密钥
+
+使用 WAG 时，每个 agent 都会从所在平台（例如 Claude Tag 或 Claude Managed Agents）获得自己的短期凭据。Agent 将该凭据提交给系统的授权服务器，服务器验证其来自可信平台后返回访问令牌。这里没有共享密钥，访问范围限定为 agent 的权限。
+
+这种方式让企业拥有更多可见性和控制力。每个 agent 都可跨系统追溯，并且只被授予所需的访问权限。由于没有共享密钥，撤销访问很容易，也不会影响其他部署。
+
+## **Agent 平台、MCP 服务器和身份提供商加入支持**
+
+WAG 是一个开放标准，因此任何 agent 平台、MCP 服务器或身份提供商都可以采用：
+
+- **Agent 平台** 签发 WAG，使 agent 能在组织内运行，其访问权限对安全团队可见且可控。Claude Managed Agents 从凭据保险库签发 WAG，因此长期运行的 agent 无需存储 API key 即可访问 MCP 服务器。在 Claude Tag 中，管理员通过 [联邦 agent 访问](https://claude.com/docs/claude-tag/admins/federated-access/overview)来选择哪些 Slack 频道可以访问某个系统。
+- **MCP 服务器** 接受 WAG，使 agent 能在其中执行操作，每个请求都绑定到特定的 agent。Datadog 和 PostHog 的 MCP 服务器已支持 WAG。Datadog 基于 Claude Managed Agents 构建的 agent 使用 WAG 登录其 MCP 服务器，为用户完成任务。
+- **身份提供商** 位于 agent 与 MCP 服务器之间，这样服务器只需信任企业的身份提供商，而不必分别信任每个 agent 平台。Agentic IdP 厂商 Defakto 现已支持 WAG，Okta 正在构建支持。
+
+CVS Health 使用 WAG 将基于 Claude Managed Agents 构建的 agent 连接到其内部 MCP 服务器。通过将这套方案纳入其支持的参考架构，整个组织的团队无需管理员逐个手工配置，就能构建 agent。
+
+## **作为开放标准构建**
+
+WAG 已作为 [IETF 草案](https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant)提出，由来自 Anthropic、Defakto、Okta、OpenAI 和 Ping Identity 的工程师共同编写。它构建在 OAuth 之上——大多数应用已经用来授予访问权限的标准。我们鼓励 agent 平台和 MCP 服务器的开发者进一步了解如何支持 WAG。
+
+## **开始使用**
+
+WAG 现已在 Claude Tag 中作为公开 beta 提供，并在 Claude Managed Agents 的[托管](https://platform.claude.com/docs/en/managed-agents/overview)和[自托管](https://platform.claude.com/docs/en/managed-agents/self-hosted)部署中作为私有 beta 提供。要开始使用，请查阅 Claude Tag 的[文档](https://claude.com/docs/claude-tag/admins/federated-access/authorization-server)，或为 Claude Managed Agents [申请访问权限](https://claude.com/form/workload-authorization-grants)。
+
+如果你正在构建 MCP 服务器，可以了解如何[接受来自 Claude Managed Agents 的 WAG](https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants)，或使用[协议扩展](https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx)为任何 agent 平台添加支持。
+
+要在 agent 平台或其他工具中采用 WAG，请阅读[规范](https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/)，并在 [GitHub](https://github.com/pcarleton/draft-carleton-workload-authz-grant) 上关注其进展。</textarea>
+    </div>
+  </div>
+</header>
+<main class="main article-main">
+    <section class="hero-blog-post">
+      <div class="container hero-blog-post-contain">
+        <div class="hero-blog-post-layout">
+          <div class="hero-blog-post-content">
+            
+            <h1 class="article-title u-text-style-h1">Workload Authorization Grant：面向安全 agent 访问的开放标准</h1>
+            <div class="hero-subtitle u-text-wrap-pretty"><p>WAG 是基于 OAuth 构建的开放标准，让每个 agent 都拥有可追溯的身份，并以限定范围的权限访问工具和系统。</p></div>
+          </div>
+          <aside class="hero-blog-post-details" aria-label="Article details">
+            <ul class="hero-detail-list">
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 17C12.7761 17 13 17.2239 13 17.5C13 17.7761 12.7761 18 12.5 18H7.5C7.22386 18 7 17.7761 7 17.5C7 17.2239 7.22386 17 7.5 17H12.5ZM10 2C13.3137 2 16 4.68629 16 8C16 9.73776 15.2608 11.3033 14.0811 12.3984L13.8389 12.6113C13.3268 13.0382 13 13.5753 13 14.124V15.5C13 15.7761 12.7761 16 12.5 16H7.5C7.22386 16 7 15.7761 7 15.5V14.124C6.99998 13.6438 6.7495 13.1727 6.34375 12.7764L6.16113 12.6113C4.84147 11.5115 4 9.85368 4 8C4 4.68629 6.68629 2 10 2ZM10 3C7.23858 3 5 5.23858 5 8C5 9.5443 5.69948 10.9248 6.80078 11.8428L7.03711 12.0557C7.57356 12.5787 7.99998 13.2899 8 14.124V15H9.5V11.207L7.14648 8.85352L7.08203 8.77539C6.95387 8.58131 6.97562 8.31735 7.14648 8.14648C7.31735 7.97562 7.58131 7.95387 7.77539 8.08203L7.85352 8.14648L10 10.293L12.1465 8.14648L12.2246 8.08203C12.4187 7.95387 12.6827 7.97562 12.8535 8.14648C13.0244 8.31735 13.0461 8.58131 12.918 8.77539L12.8535 8.85352L10.5 11.207V15H12V14.124C12 13.1706 12.5575 12.3776 13.1992 11.8428L13.4004 11.665C14.3848 10.7513 15 9.44786 15 8C15 5.23858 12.7614 3 10 3Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Category</div>
+                  <div class="hero-detail-value u-text-style-body-3">Product updates</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13.5 3C13.7761 3 14 3.22386 14 3.5V4H16.5C17.3284 4 18 4.67157 18 5.5V14.5C18 15.3284 17.3284 16 16.5 16H3.5C2.67157 16 2 15.3284 2 14.5V5.5C2 4.67157 2.67157 4 3.5 4H6V3.5C6 3.22386 6.22386 3 6.5 3C6.77614 3 7 3.22386 7 3.5V4H13V3.5C13 3.22386 13.2239 3 13.5 3ZM3.5 5C3.22386 5 3 5.22386 3 5.5V14.5C3 14.7761 3.22386 15 3.5 15H16.5C16.7761 15 17 14.7761 17 14.5V5.5C17 5.22386 16.7761 5 16.5 5H14V5.5C14 5.77614 13.7761 6 13.5 6C13.2239 6 13 5.77614 13 5.5V5H7V5.5C7 5.77614 6.77614 6 6.5 6C6.22386 6 6 5.77614 6 5.5V5H3.5ZM13.1162 8.17969C13.293 7.96781 13.6083 7.93951 13.8203 8.11621C14.0322 8.29304 14.0605 8.60827 13.8838 8.82031L11.3838 11.8203C11.2939 11.9281 11.1627 11.9927 11.0225 11.999C10.8822 12.0053 10.7458 11.9528 10.6465 11.8535L9.0332 10.2402L6.88379 12.8203C6.70696 13.0322 6.39173 13.0605 6.17969 12.8838C5.96781 12.707 5.93951 12.3917 6.11621 12.1797L8.61621 9.17969L8.69043 9.10742C8.77188 9.0432 8.87221 9.00575 8.97754 9.00098C9.11781 8.99466 9.25422 9.04719 9.35352 9.14648L10.9658 10.7588L13.1162 8.17969Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Date</div>
+                  <div class="hero-detail-value u-text-style-body-3">December 8, 2026</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11.5 2C11.7761 2 12 2.22386 12 2.5C12 2.77614 11.7761 3 11.5 3H10.5V4.01953C12.0566 4.12942 13.4719 4.74753 14.582 5.70996L15.3037 4.98926C15.499 4.79436 15.8156 4.79412 16.0107 4.98926C16.2059 5.1844 16.2056 5.501 16.0107 5.69629L15.2891 6.41699C16.3542 7.64511 17 9.24674 17 11C17 14.866 13.866 18 10 18C6.13401 18 3 14.866 3 11C3 7.30217 5.86743 4.27597 9.5 4.01953V3H8.5C8.22386 3 8 2.77614 8 2.5C8 2.22386 8.22386 2 8.5 2H11.5ZM10 5C6.68629 5 4 7.68629 4 11C4 14.3137 6.68629 17 10 17C13.3137 17 16 14.3137 16 11C16 7.68629 13.3137 5 10 5ZM7.17188 8.17188C7.29007 8.05368 7.45914 8.0024 7.62305 8.03516H7.62695C7.62846 8.03541 7.63045 8.03566 7.63281 8.03613C7.63847 8.03729 7.64687 8.03982 7.65723 8.04199C7.67822 8.04638 7.70875 8.05315 7.74707 8.06152C7.82438 8.07842 7.93535 8.10307 8.07031 8.13574C8.34023 8.20109 8.7112 8.29808 9.11133 8.42383C9.51008 8.54915 9.94691 8.70603 10.3467 8.89258C10.7387 9.07552 11.132 9.30384 11.4141 9.58594C12.1951 10.367 12.1951 11.633 11.4141 12.4141C10.633 13.1951 9.36699 13.1951 8.58594 12.4141C8.30384 12.132 8.07552 11.7387 7.89258 11.3467C7.70603 10.9469 7.54915 10.5101 7.42383 10.1113C7.29808 9.7112 7.20109 9.34023 7.13574 9.07031C7.10307 8.93535 7.07842 8.82438 7.06152 8.74707C7.05315 8.70876 7.04638 8.67822 7.04199 8.65723C7.03982 8.64687 7.03729 8.63847 7.03613 8.63281C7.03566 8.63045 7.03541 8.62846 7.03516 8.62695V8.62305L7.02637 8.56055C7.01616 8.41702 7.06868 8.27507 7.17188 8.17188ZM8.37793 9.81152C8.49565 10.1861 8.63741 10.5779 8.79883 10.9238C8.96389 11.2775 9.13316 11.5472 9.29297 11.707C9.68349 12.0975 10.3165 12.0975 10.707 11.707C11.0975 11.3165 11.0975 10.6835 10.707 10.293C10.5472 10.1332 10.2775 9.96389 9.92383 9.79883C9.57792 9.63741 9.18607 9.49565 8.81152 9.37793C8.59583 9.31014 8.38783 9.25179 8.20215 9.20215C8.25179 9.38783 8.31014 9.59583 8.37793 9.81152Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Reading time</div>
+                  <div class="hero-detail-value u-text-style-body-3"><span>5</span> min</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 33 32" fill="none"><path d="M19.9047 4.26392C20.2002 3.93606 20.7077 3.90944 21.036 4.20455L29.036 11.4047L29.1485 11.5297C29.2466 11.6649 29.2999 11.8301 29.3 12C29.3 12.2266 29.2043 12.4436 29.036 12.5953L21.036 19.7954L20.9047 19.8907C20.5839 20.0792 20.1634 20.0233 19.9047 19.736C19.6463 19.4486 19.635 19.0243 19.8563 18.7251L19.9641 18.6048L26.4141 12.8H18.9C13.1565 12.8 8.50039 17.4566 8.50002 23.2001V26.4002L8.4844 26.5611C8.40996 26.9259 8.08677 27.2002 7.70002 27.2002C7.31328 27.2002 6.99009 26.9259 6.91565 26.5611L6.90002 26.4002V23.2001C6.90039 16.5729 12.2728 11.2 18.9 11.2H26.4141L19.9641 5.39519C19.6361 5.09956 19.6093 4.5922 19.9047 4.26392Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Share</div>
+                  <button type="button" class="hero-detail-value is-link hero-copy-link u-text-style-body-3 u-rich-text" data-copy-link data-copy-url="https://fanyangyang.github.io/claude-blog-cn/posts/workload-authorization-grant/">Copy link</button>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="article-body-wrap">
+      <div class="container article-body-layout">
+        <div class="article-container">
+          <article class="article">
+            <div class="article-content u-rich-text">
+              <div data-readtime="content" class="u-rich-text-blog u-margin-trim w-richtext"><p class="">今天我们宣布支持 Workload Authorization Grant（WAG）——一个基于 OAuth 构建的开放标准，让 agent 能够以可追溯的身份和限定范围的权限访问工具与系统。这为企业提供了对 agent 更多的控制与可见性，使安全地扩展 agent 变得更容易。</p><p class="">WAG 由 Anthropic 联合编写，目前已在 Claude Tag 和 Claude Managed Agents 中以 beta 形式获得支持。</p><h2 id="agents-need-their-own-credentials-for-scalable-and-secure-access-to-systems"><strong>Agent 需要自己的凭据，才能安全、可扩展地访问系统</strong></h2><p class="">如今的授权机制往往假定每个请求背后都是一个人。当 agent 代表某个人行动、可以使用该用户的登录凭据时，这套机制可行；但当 agent 代表团队和组织工作时就失效了——它们往往依赖共享的 API key 或服务账号。当凭据没有绑定到单个 agent 时：</p><ul><li>系统无法分辨是哪个 agent 在调用</li><li>Agent 往往获得超出所需的权限</li><li>要切断某一个 agent，就得为所有 agent 更换密钥</li></ul><p class="">使用 WAG 时，每个 agent 都会从所在平台（例如 Claude Tag 或 Claude Managed Agents）获得自己的短期凭据。Agent 将该凭据提交给系统的授权服务器，服务器验证其来自可信平台后返回访问令牌。这里没有共享密钥，访问范围限定为 agent 的权限。</p><figure style="--media-natural-width:3840px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/ad97449b42696d0167a462f2a3a7d2a9e41f7530.png" width="3840" height="2160" alt="" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"></figure><p class="">这种方式让企业拥有更多可见性和控制力。每个 agent 都可跨系统追溯，并且只被授予所需的访问权限。由于没有共享密钥，撤销访问很容易，也不会影响其他部署。</p><h2 id="agent-platforms-mcp-servers-and-identity-providers-add-support"><strong>Agent 平台、MCP 服务器和身份提供商加入支持</strong></h2><p class="">WAG 是一个开放标准，因此任何 agent 平台、MCP 服务器或身份提供商都可以采用：</p><ul><li><strong>Agent 平台</strong> 签发 WAG，使 agent 能在组织内运行，其访问权限对安全团队可见且可控。Claude Managed Agents 从凭据保险库签发 WAG，因此长期运行的 agent 无需存储 API key 即可访问 MCP 服务器。在 Claude Tag 中，管理员通过 <a href="https://claude.com/docs/claude-tag/admins/federated-access/overview">联邦 agent 访问</a>来选择哪些 Slack 频道可以访问某个系统。</li><li><strong>MCP 服务器</strong> 接受 WAG，使 agent 能在其中执行操作，每个请求都绑定到特定的 agent。Datadog 和 PostHog 的 MCP 服务器已支持 WAG。Datadog 基于 Claude Managed Agents 构建的 agent 使用 WAG 登录其 MCP 服务器，为用户完成任务。</li><li><strong>身份提供商</strong> 位于 agent 与 MCP 服务器之间，这样服务器只需信任企业的身份提供商，而不必分别信任每个 agent 平台。Agentic IdP 厂商 Defakto 现已支持 WAG，Okta 正在构建支持。</li></ul><p class="">CVS Health 使用 WAG 将基于 Claude Managed Agents 构建的 agent 连接到其内部 MCP 服务器。通过将这套方案纳入其支持的参考架构，整个组织的团队无需管理员逐个手工配置，就能构建 agent。</p><h2 id="built-as-an-open-standard"><strong>作为开放标准构建</strong></h2><p class="">WAG 已作为 <a href="https://datatracker.ietf.org/doc/html/draft-carleton-workload-authz-grant">IETF 草案</a>提出，由来自 Anthropic、Defakto、Okta、OpenAI 和 Ping Identity 的工程师共同编写。它构建在 OAuth 之上——大多数应用已经用来授予访问权限的标准。我们鼓励 agent 平台和 MCP 服务器的开发者进一步了解如何支持 WAG。</p><h2 id="getting-started"><strong>开始使用</strong></h2><p class="">WAG 现已在 Claude Tag 中作为公开 beta 提供，并在 Claude Managed Agents 的<a href="https://platform.claude.com/docs/en/managed-agents/overview">托管</a>和<a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">自托管</a>部署中作为私有 beta 提供。要开始使用，请查阅 Claude Tag 的<a href="https://claude.com/docs/claude-tag/admins/federated-access/authorization-server">文档</a>，或为 Claude Managed Agents <a href="https://claude.com/form/workload-authorization-grants">申请访问权限</a>。</p><p class="">如果你正在构建 MCP 服务器，可以了解如何<a href="https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants">接受来自 Claude Managed Agents 的 WAG</a>，或使用<a href="https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx">协议扩展</a>为任何 agent 平台添加支持。</p><p class="">要在 agent 平台或其他工具中采用 WAG，请阅读<a href="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/">规范</a>，并在 <a href="https://github.com/pcarleton/draft-carleton-workload-authz-grant">GitHub</a> 上关注其进展。</p></div>
+            </div>
+            <footer class="article-footer">
+              <hr>
+              <p><a href="https://claude.com/resources/articles/workload-authorization-grant" target="_blank">查看原文</a> · 翻译由 AI 生成，如有不准确之处请以原文为准</p>
+              <p><a href="/">← 返回首页</a></p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+<footer class="footer">
+    <div class="container">
+      <p>内容来自 <a href="https://claude.com/blog" target="_blank">Claude Blog</a> · 翻译由 AI 生成 · <a href="https://github.com/fanyangyang/claude-blog-cn" target="_blank">GitHub 仓库</a></p>
+      <p class="footer-meta">最后更新：2026/12/9 06:04:47</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function copyText(text, btn, okLabel) {
+        var original = btn.textContent;
+        function done(ok) {
+          btn.textContent = ok ? (okLabel || 'Copied!') : original;
+          setTimeout(function () { btn.textContent = original; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(true); } catch (e) { done(false); }
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll('[data-explore]').forEach(function (root) {
+        var toggle = root.querySelector('[data-explore-toggle]');
+        var menu = root.querySelector('[data-explore-menu]');
+        if (!toggle || !menu) return;
+        toggle.addEventListener('click', function () {
+          var open = menu.hasAttribute('hidden');
+          if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!root.contains(e.target)) {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        var mdBtn = root.querySelector('[data-copy-markdown]');
+        var src = root.querySelector('[data-markdown-source]');
+        if (mdBtn && src) {
+          mdBtn.addEventListener('click', function () {
+            copyText(src.value, mdBtn, 'Copied!');
+          });
+        }
+      });
+      document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var url = btn.getAttribute('data-copy-url') || window.location.href;
+          copyText(url, btn, 'Copied!');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "slug": "workload-authorization-grant",
+  "translatedTitle": "Workload Authorization Grant：面向安全 agent 访问的开放标准",
+  "translatedAt": "2026-12-08T22:06:01.484Z",
+  "lang": "zh",
+  "translatedSubtitle": "WAG 是基于 OAuth 构建的开放标准，让每个 agent 都拥有可追溯的身份，并以限定范围的权限访问工具和系统。"
+}

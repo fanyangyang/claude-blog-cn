@@ -29,6 +29,62 @@
       "translateLang": "zh"
     },
     {
+      "slug": "claude-tag-generally-available-in-slack",
+      "title": "Claude Tag is now generally available in Slack",
+      "date": "December 8, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Claude Tag is now generally available in Slack, so teams can hand Claude work in a thread while admins control access, oversight, and spend.",
+      "authors": [],
+      "readingMinutes": 6,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-08T22:04:39.224Z",
+      "translated": true,
+      "translatedTitle": "Claude Tag 现已在 Slack 中正式可用",
+      "translatedSubtitle": "Claude Tag 现已在 Slack 中正式可用：团队可以在话题串里把工作交给 Claude，管理员则可管控访问、监督和支出。",
+      "translatedAt": "2026-12-08T22:06:01.525Z",
+      "translateLang": "zh"
+    },
+    {
+      "slug": "workload-authorization-grant",
+      "title": "Workload Authorization Grant: an open standard for secure agent access",
+      "date": "December 8, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/workload-authorization-grant",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "WAG is an open standard built on OAuth that gives each agent its own traceable identity and scoped access to tools and systems.",
+      "authors": [],
+      "readingMinutes": 5,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-08T22:04:39.571Z",
+      "translated": true,
+      "translatedTitle": "Workload Authorization Grant：面向安全 agent 访问的开放标准",
+      "translatedSubtitle": "WAG 是基于 OAuth 构建的开放标准，让每个 agent 都拥有可追溯的身份，并以限定范围的权限访问工具和系统。",
+      "translatedAt": "2026-12-08T22:06:01.482Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "how-anthropics-engineers-turn-ideas-into-ai-agents",
       "title": "How Anthropic's engineers turn ideas into AI agents",
       "date": "December 7, 2026",
@@ -10050,5 +10106,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-12-08T16:04:47.158Z"
+  "lastFetched": "2026-12-08T22:04:47.357Z"
 }
