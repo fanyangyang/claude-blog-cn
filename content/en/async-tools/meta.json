@@ -1,0 +1,23 @@
+{
+  "slug": "async-tools",
+  "title": "Keep agents working while they wait for tools",
+  "date": "December 9, 2026",
+  "category": "Product updates",
+  "url": "https://claude.com/resources/articles/async-tools",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "",
+  "illustrationBg": "peach",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "Async tools let Claude keep working while a tool runs. Generally available in the Messages API, and also available in Claude Managed Agents.",
+  "authors": [],
+  "readingMinutes": 3,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-09T22:04:49.435Z"
+}

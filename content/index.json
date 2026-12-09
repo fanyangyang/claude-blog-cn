@@ -1,6 +1,90 @@
 {
   "articles": [
     {
+      "slug": "async-tools",
+      "title": "Keep agents working while they wait for tools",
+      "date": "December 9, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/async-tools",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Async tools let Claude keep working while a tool runs. Generally available in the Messages API, and also available in Claude Managed Agents.",
+      "authors": [],
+      "readingMinutes": 3,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-09T22:04:49.435Z",
+      "translated": true,
+      "translatedTitle": "让智能体在等待工具时继续工作",
+      "translatedSubtitle": "Async tools 让 Claude 在工具运行时继续工作。已在 Messages API 中正式可用，Claude Managed Agents 中也可使用。",
+      "translatedAt": "2026-12-09T22:05:51.926Z",
+      "translateLang": "zh"
+    },
+    {
+      "slug": "explore-artifacts",
+      "title": "Find and build on artifacts your coworkers share",
+      "date": "December 9, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/explore-artifacts",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Explore helps your team find artifacts coworkers share and make their own version. It’s in beta on web and desktop, with a public page for new ideas.",
+      "authors": [],
+      "readingMinutes": 5,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-09T22:04:49.809Z",
+      "translated": true,
+      "translatedTitle": "发现并基于同事分享的 artifacts 继续创作",
+      "translatedSubtitle": "Explore 帮助团队找到同事分享的 artifacts 并做出自己的版本。已在 Web 端和桌面端以 beta 形式推出，另有一个面向新想法的公开页面。",
+      "translatedAt": "2026-12-09T22:05:51.926Z",
+      "translateLang": "zh"
+    },
+    {
+      "slug": "microsoft-purview-sensitivity-labels",
+      "title": "Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)",
+      "date": "December 9, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Apply the classification your company uses for files and email to how your employees use Claude.",
+      "authors": [],
+      "readingMinutes": 5,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-09T22:04:50.118Z",
+      "translated": true,
+      "translatedTitle": "Claude Enterprise 支持 Microsoft Purview 敏感度标签（MIP）",
+      "translatedSubtitle": "把公司对文件和邮件使用的密级分类，同样应用到员工使用 Claude 的方式上。",
+      "translatedAt": "2026-12-09T22:05:51.926Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "intuit-quickbooks-in-claude",
       "title": "Bringing QuickBooks Financial Platform into Claude",
       "date": "December 8, 2026",
@@ -10106,5 +10190,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-12-08T22:04:47.357Z"
+  "lastFetched": "2026-12-09T22:04:57.861Z"
 }

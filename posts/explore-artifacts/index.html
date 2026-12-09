@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发现并基于同事分享的 artifacts 继续创作 — Claude Blog 中文翻译</title>
+  <meta name="description" content="Explore 帮助团队找到同事分享的 artifacts 并做出自己的版本。已在 Web 端和桌面端以 beta 形式推出，另有一个面向新想法的公开页面。">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="alternate" type="application/rss+xml" title="Claude Blog 中文翻译 RSS" href="/rss.xml">
+  
+</head>
+<body>
+<header class="article-topbar">
+  <div class="container article-topbar-inner">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Blog</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item breadcrumb-current"><span>发现并基于同事分享的 artifacts 继续创作</span></li>
+      </ol>
+    </nav>
+    <div class="explore-dropdown" data-explore>
+      <button type="button" class="explore-toggle" data-explore-toggle aria-expanded="false" aria-haspopup="true">
+        <span>Explore here</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="explore-menu" data-explore-menu hidden>
+        <a class="explore-item" href="https://claude.com/resources/articles/explore-artifacts" target="_blank" rel="noopener noreferrer">关于本页提问</a>
+        <button type="button" class="explore-item" data-copy-markdown>复制为 Markdown</button>
+        <a class="explore-item" href="/posts/explore-artifacts/en.html">阅读英文原文 →</a>
+      </div>
+      <textarea class="u-sr-only" data-markdown-source readonly aria-hidden="true"># 发现并基于同事分享的 artifacts 继续创作
+
+Explore 帮助团队找到同事分享的 artifacts 并做出自己的版本。已在 Web 端和桌面端以 beta 形式推出，另有一个面向新想法的公开页面。
+
+从今天起，当同事用 Claude 做出有用的东西并分享到 [Explore 页面 (opens in new tab)](https://claude.ai/explore) 上时，你可以直接拿来用，或者做出自己的版本，而不必从零开始。Team 和 Enterprise 方案的公司会拥有自己的 Explore 页面，任何人都可以浏览公开的那一个。Explore 已在 Web 端和桌面端以 beta 形式推出。在 Enterprise 上它默认关闭，公开页面目前不面向欧盟和英国提供。
+
+artifact 是你用一段描述让 Claude 做出来的东西，比如一个仪表盘或一个定价计算器。artifacts 可以使用实时数据，你可以在其中向 Claude 提问，也可以把 [artifacts 作为应用安装到 Mac 或 Windows (opens in new tab)](https://claude.com/resources/articles/install-as-app) 上。Anthropic 负责构建 artifacts 的团队，每周例会就是在 artifact 里开的。
+
+## 看看同事分享了什么
+
+当某位同事用 Claude 做出了某个东西，它通常只留在自己和直接分享过的几个人手里。另一个团队的人可能会把同样的东西重做一遍。现在，他们可以先去 Explore 上找，再在原始版本的基础上继续做。
+
+举个例子，如果有人做了一个任务跟踪器，他所在的团队可以直接沿用，但另一个团队可能需要不同的阶段或审批流程。那个团队里的人可以选择“Make your own”拿到一份私有副本，然后告诉 Claude 需要改哪些地方。如果你喜欢某个人做的东西，还可以看看他都分享过什么。
+
+随着团队做出的 artifacts 越来越多，找出最有用的那些会变得困难。可以请管理员把它们置顶到页面顶部，比如新员工应该先看到的那些。
+
+Klaviyo 的各个团队今年已经做出了 7000 多个 artifacts，包括跟踪黑色星期五和网络星期一指标的仪表盘、内部计算器，以及处理客户升级事件的 playbook。
+
+“Explore 实实在在地帮我们在整个企业范围内检索和管理 artifacts。Klaviyo 的员工现在能轻松找到其他团队做的有用仪表盘和定制工具，并在它们的基础上做自己的版本，而不用从零开始。”Kyle Jiang Lead AI Architect, AI Apps &amp; Platform, Klaviyo你公司的 Explore 页面只会展示你本来就有权打开的 artifacts。如果同事基于你的作品做了自己的版本，这个版本可能包含原始版本的文件以及他能看到的已保存数据，所以分享前先确认里面有什么。
+
+## 从 Anthropic 的同事和其他创作者那里找灵感
+
+在 Anthropic，我们随时都在分享自己在做的东西，其中也包括 artifacts。有人把东西发到 Slack，往往还没做完，并说明为什么做它。其他人会试用、追问它是怎么实现的，其中一些人会接着做出自己的版本。我们的很多项目都是这样开始的。Claude Code 最初就是一位工程师发出来征求意见的简短演示。看到做类似工作的人做出了什么，能给你自己的项目带来启发。
+
+我们希望公开的 Explore 页面像一个小型展览，所以每个精选 artifact 都是我们亲自挑选的。第一批是来自 Anthropic 同事以及几位我们邀请的创作者的作品。
+
+下面这两个 artifacts 可以先去体验：
+
+- [**A card your whole team can sign** (opens in new tab)](https://claude.ai/artifact/LtfjLCCNdyZCXapJaUf131)，作者是 Anthropic 的 Felix Rieseberg。“想法很简单，但每个团队总有一天用得上。”Felix 说。
+- [**Kudos Garden** (opens in new tab)](https://claude.ai/artifact/FcCuRn2WfASyx1AkWKwETr)，作者是创作者 Kevin Ngo。当队友在 Slack 上被表扬时，Claude 会在他的地块上种花。“现在很多团队都有‘表扬’机制，但大家并不觉得有获得感。”Kevin 说。
+
+不登录也可以浏览 Explore 页面。当某个东西给了你灵感，选择“Make your own”并描述你会怎么改。这需要一个 Claude 账户，但不需要写代码。
+
+原始作品仍然属于它的作者，从公开页面复制出来的副本不包含已保存的数据。我们还没有逐一核实这些 artifacts 都在做什么，所以在连接你的账户之前，先确认这个 artifact 能访问哪些东西。
+
+## 分享你自己的作品
+
+当你准备好把 artifact 分享给公司时，确认“Show on Explore”已打开。在 Ultra 方案上，你可以认领一个用户名并把个人主页设为公开。挑一个你喜欢的用户名，因为之后无法更改。Team 和 Enterprise 的个人主页不能公开。在欧盟和英国，公开页面和公开个人主页不可用，但你仍然可以在 Ultra 方案下认领用户名。
+
+## 开始使用
+
+打开 claude.ai/explore 试用一个 artifact。在 Team 和 Enterprise 上，从侧边栏选择 Explore 即可进入你公司的页面。如果看不到，请所有者到组织设置里开启。
+
+**致管理员：**Team 方案默认开启 Explore。在 Enterprise 上，需要所有者开启后才能使用，目前还不面向 HIPAA-ready 组织提供。所有者、管理员以及他们指定的人，可以精选创作者本人没有添加的作品——除非创作者关闭了“Show on Explore”。任何人都可以下架自己的作品，所有者可以移除任何内容。[了解更多 (opens in new tab)](https://support.claude.com/en/articles/18944548)。</textarea>
+    </div>
+  </div>
+</header>
+<main class="main article-main">
+    <section class="hero-blog-post">
+      <div class="container hero-blog-post-contain">
+        <div class="hero-blog-post-layout">
+          <div class="hero-blog-post-content">
+            
+            <h1 class="article-title u-text-style-h1">发现并基于同事分享的 artifacts 继续创作</h1>
+            <div class="hero-subtitle u-text-wrap-pretty"><p>Explore 帮助团队找到同事分享的 artifacts 并做出自己的版本。已在 Web 端和桌面端以 beta 形式推出，另有一个面向新想法的公开页面。</p></div>
+          </div>
+          <aside class="hero-blog-post-details" aria-label="Article details">
+            <ul class="hero-detail-list">
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 17C12.7761 17 13 17.2239 13 17.5C13 17.7761 12.7761 18 12.5 18H7.5C7.22386 18 7 17.7761 7 17.5C7 17.2239 7.22386 17 7.5 17H12.5ZM10 2C13.3137 2 16 4.68629 16 8C16 9.73776 15.2608 11.3033 14.0811 12.3984L13.8389 12.6113C13.3268 13.0382 13 13.5753 13 14.124V15.5C13 15.7761 12.7761 16 12.5 16H7.5C7.22386 16 7 15.7761 7 15.5V14.124C6.99998 13.6438 6.7495 13.1727 6.34375 12.7764L6.16113 12.6113C4.84147 11.5115 4 9.85368 4 8C4 4.68629 6.68629 2 10 2ZM10 3C7.23858 3 5 5.23858 5 8C5 9.5443 5.69948 10.9248 6.80078 11.8428L7.03711 12.0557C7.57356 12.5787 7.99998 13.2899 8 14.124V15H9.5V11.207L7.14648 8.85352L7.08203 8.77539C6.95387 8.58131 6.97562 8.31735 7.14648 8.14648C7.31735 7.97562 7.58131 7.95387 7.77539 8.08203L7.85352 8.14648L10 10.293L12.1465 8.14648L12.2246 8.08203C12.4187 7.95387 12.6827 7.97562 12.8535 8.14648C13.0244 8.31735 13.0461 8.58131 12.918 8.77539L12.8535 8.85352L10.5 11.207V15H12V14.124C12 13.1706 12.5575 12.3776 13.1992 11.8428L13.4004 11.665C14.3848 10.7513 15 9.44786 15 8C15 5.23858 12.7614 3 10 3Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Category</div>
+                  <div class="hero-detail-value u-text-style-body-3">Product updates</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13.5 3C13.7761 3 14 3.22386 14 3.5V4H16.5C17.3284 4 18 4.67157 18 5.5V14.5C18 15.3284 17.3284 16 16.5 16H3.5C2.67157 16 2 15.3284 2 14.5V5.5C2 4.67157 2.67157 4 3.5 4H6V3.5C6 3.22386 6.22386 3 6.5 3C6.77614 3 7 3.22386 7 3.5V4H13V3.5C13 3.22386 13.2239 3 13.5 3ZM3.5 5C3.22386 5 3 5.22386 3 5.5V14.5C3 14.7761 3.22386 15 3.5 15H16.5C16.7761 15 17 14.7761 17 14.5V5.5C17 5.22386 16.7761 5 16.5 5H14V5.5C14 5.77614 13.7761 6 13.5 6C13.2239 6 13 5.77614 13 5.5V5H7V5.5C7 5.77614 6.77614 6 6.5 6C6.22386 6 6 5.77614 6 5.5V5H3.5ZM13.1162 8.17969C13.293 7.96781 13.6083 7.93951 13.8203 8.11621C14.0322 8.29304 14.0605 8.60827 13.8838 8.82031L11.3838 11.8203C11.2939 11.9281 11.1627 11.9927 11.0225 11.999C10.8822 12.0053 10.7458 11.9528 10.6465 11.8535L9.0332 10.2402L6.88379 12.8203C6.70696 13.0322 6.39173 13.0605 6.17969 12.8838C5.96781 12.707 5.93951 12.3917 6.11621 12.1797L8.61621 9.17969L8.69043 9.10742C8.77188 9.0432 8.87221 9.00575 8.97754 9.00098C9.11781 8.99466 9.25422 9.04719 9.35352 9.14648L10.9658 10.7588L13.1162 8.17969Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Date</div>
+                  <div class="hero-detail-value u-text-style-body-3">December 9, 2026</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11.5 2C11.7761 2 12 2.22386 12 2.5C12 2.77614 11.7761 3 11.5 3H10.5V4.01953C12.0566 4.12942 13.4719 4.74753 14.582 5.70996L15.3037 4.98926C15.499 4.79436 15.8156 4.79412 16.0107 4.98926C16.2059 5.1844 16.2056 5.501 16.0107 5.69629L15.2891 6.41699C16.3542 7.64511 17 9.24674 17 11C17 14.866 13.866 18 10 18C6.13401 18 3 14.866 3 11C3 7.30217 5.86743 4.27597 9.5 4.01953V3H8.5C8.22386 3 8 2.77614 8 2.5C8 2.22386 8.22386 2 8.5 2H11.5ZM10 5C6.68629 5 4 7.68629 4 11C4 14.3137 6.68629 17 10 17C13.3137 17 16 14.3137 16 11C16 7.68629 13.3137 5 10 5ZM7.17188 8.17188C7.29007 8.05368 7.45914 8.0024 7.62305 8.03516H7.62695C7.62846 8.03541 7.63045 8.03566 7.63281 8.03613C7.63847 8.03729 7.64687 8.03982 7.65723 8.04199C7.67822 8.04638 7.70875 8.05315 7.74707 8.06152C7.82438 8.07842 7.93535 8.10307 8.07031 8.13574C8.34023 8.20109 8.7112 8.29808 9.11133 8.42383C9.51008 8.54915 9.94691 8.70603 10.3467 8.89258C10.7387 9.07552 11.132 9.30384 11.4141 9.58594C12.1951 10.367 12.1951 11.633 11.4141 12.4141C10.633 13.1951 9.36699 13.1951 8.58594 12.4141C8.30384 12.132 8.07552 11.7387 7.89258 11.3467C7.70603 10.9469 7.54915 10.5101 7.42383 10.1113C7.29808 9.7112 7.20109 9.34023 7.13574 9.07031C7.10307 8.93535 7.07842 8.82438 7.06152 8.74707C7.05315 8.70876 7.04638 8.67822 7.04199 8.65723C7.03982 8.64687 7.03729 8.63847 7.03613 8.63281C7.03566 8.63045 7.03541 8.62846 7.03516 8.62695V8.62305L7.02637 8.56055C7.01616 8.41702 7.06868 8.27507 7.17188 8.17188ZM8.37793 9.81152C8.49565 10.1861 8.63741 10.5779 8.79883 10.9238C8.96389 11.2775 9.13316 11.5472 9.29297 11.707C9.68349 12.0975 10.3165 12.0975 10.707 11.707C11.0975 11.3165 11.0975 10.6835 10.707 10.293C10.5472 10.1332 10.2775 9.96389 9.92383 9.79883C9.57792 9.63741 9.18607 9.49565 8.81152 9.37793C8.59583 9.31014 8.38783 9.25179 8.20215 9.20215C8.25179 9.38783 8.31014 9.59583 8.37793 9.81152Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Reading time</div>
+                  <div class="hero-detail-value u-text-style-body-3"><span>5</span> min</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 33 32" fill="none"><path d="M19.9047 4.26392C20.2002 3.93606 20.7077 3.90944 21.036 4.20455L29.036 11.4047L29.1485 11.5297C29.2466 11.6649 29.2999 11.8301 29.3 12C29.3 12.2266 29.2043 12.4436 29.036 12.5953L21.036 19.7954L20.9047 19.8907C20.5839 20.0792 20.1634 20.0233 19.9047 19.736C19.6463 19.4486 19.635 19.0243 19.8563 18.7251L19.9641 18.6048L26.4141 12.8H18.9C13.1565 12.8 8.50039 17.4566 8.50002 23.2001V26.4002L8.4844 26.5611C8.40996 26.9259 8.08677 27.2002 7.70002 27.2002C7.31328 27.2002 6.99009 26.9259 6.91565 26.5611L6.90002 26.4002V23.2001C6.90039 16.5729 12.2728 11.2 18.9 11.2H26.4141L19.9641 5.39519C19.6361 5.09956 19.6093 4.5922 19.9047 4.26392Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Share</div>
+                  <button type="button" class="hero-detail-value is-link hero-copy-link u-text-style-body-3 u-rich-text" data-copy-link data-copy-url="https://fanyangyang.github.io/claude-blog-cn/posts/explore-artifacts/">Copy link</button>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="article-body-wrap">
+      <div class="container article-body-layout">
+        <div class="article-container">
+          <article class="article">
+            <div class="article-content u-rich-text">
+              <div data-readtime="content" class="u-rich-text-blog u-margin-trim w-richtext"><p class="">从今天起，当同事用 Claude 做出有用的东西并分享到 <a href="https://claude.ai/explore" target="_blank" rel="noopener noreferrer">Explore 页面<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a> 上时，你可以直接拿来用，或者做出自己的版本，而不必从零开始。Team 和 Enterprise 方案的公司会拥有自己的 Explore 页面，任何人都可以浏览公开的那一个。Explore 已在 Web 端和桌面端以 beta 形式推出。在 Enterprise 上它默认关闭，公开页面目前不面向欧盟和英国提供。</p><figure><div class="Video-module-scss-module__miVj5a__video Video-module-scss-module__miVj5a__youtubeEmbed Media-module-scss-module__7ZZCyW__video" data-youtube-id="fUFePz0A2bs"><iframe src="https://www.youtube-nocookie.com/embed/fUFePz0A2bs?enablejsapi=1&amp;rel=0&amp;playsinline=1&amp;modestbranding=1" title="Video introducing the Explore page in Claude" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups" allowfullscreen="" class="Video-module-scss-module__miVj5a__player"></iframe></div></figure><p class="">artifact 是你用一段描述让 Claude 做出来的东西，比如一个仪表盘或一个定价计算器。artifacts 可以使用实时数据，你可以在其中向 Claude 提问，也可以把 <a href="https://claude.com/resources/articles/install-as-app" target="_blank" rel="noopener noreferrer">artifacts 作为应用安装到 Mac 或 Windows<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a> 上。Anthropic 负责构建 artifacts 的团队，每周例会就是在 artifact 里开的。</p><h2 id="see-what-your-coworkers-have-shared">看看同事分享了什么</h2><p class="">当某位同事用 Claude 做出了某个东西，它通常只留在自己和直接分享过的几个人手里。另一个团队的人可能会把同样的东西重做一遍。现在，他们可以先去 Explore 上找，再在原始版本的基础上继续做。</p><p class="">举个例子，如果有人做了一个任务跟踪器，他所在的团队可以直接沿用，但另一个团队可能需要不同的阶段或审批流程。那个团队里的人可以选择“Make your own”拿到一份私有副本，然后告诉 Claude 需要改哪些地方。如果你喜欢某个人做的东西，还可以看看他都分享过什么。</p><p class="">随着团队做出的 artifacts 越来越多，找出最有用的那些会变得困难。可以请管理员把它们置顶到页面顶部，比如新员工应该先看到的那些。</p><p class="">Klaviyo 的各个团队今年已经做出了 7000 多个 artifacts，包括跟踪黑色星期五和网络星期一指标的仪表盘、内部计算器，以及处理客户升级事件的 playbook。</p><figure style="--media-natural-width:3840px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/0dd1572dac37f5e1c2fe60460c25532074485c7a.png" width="3840" height="2550" alt="Claude 中的 Explore 页面，Klaviyo 的 BFCM 2026 Interface Usage Tracking 显示在 Picked for you 下" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"></figure><figure class="QuoteBlock-module-scss-module__Tgj1jW__quote"><blockquote class="QuoteBlock-module-scss-module__Tgj1jW__text text-body-1-serif">“Explore 实实在在地帮我们在整个企业范围内检索和管理 artifacts。Klaviyo 的员工现在能轻松找到其他团队做的有用仪表盘和定制工具，并在它们的基础上做自己的版本，而不用从零开始。”</blockquote><figcaption class="QuoteBlock-module-scss-module__Tgj1jW__attribution"><span class="text-body-2">Kyle Jiang</span><span class="sr-only" style="white-space:pre;user-select:none;-webkit-user-select:none"> </span><span class="QuoteBlock-module-scss-module__Tgj1jW__role text-caption">Lead AI Architect, AI Apps &amp; Platform, Klaviyo</span></figcaption></figure><p class="">你公司的 Explore 页面只会展示你本来就有权打开的 artifacts。如果同事基于你的作品做了自己的版本，这个版本可能包含原始版本的文件以及他能看到的已保存数据，所以分享前先确认里面有什么。</p><h2 id="get-ideas-from-people-at-anthropic-and-other-creators">从 Anthropic 的同事和其他创作者那里找灵感</h2><p class="">在 Anthropic，我们随时都在分享自己在做的东西，其中也包括 artifacts。有人把东西发到 Slack，往往还没做完，并说明为什么做它。其他人会试用、追问它是怎么实现的，其中一些人会接着做出自己的版本。我们的很多项目都是这样开始的。Claude Code 最初就是一位工程师发出来征求意见的简短演示。看到做类似工作的人做出了什么，能给你自己的项目带来启发。</p><p class="">我们希望公开的 Explore 页面像一个小型展览，所以每个精选 artifact 都是我们亲自挑选的。第一批是来自 Anthropic 同事以及几位我们邀请的创作者的作品。</p><figure style="--media-natural-width:3840px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/956f982a4f47ddefb1f3bafac5d7b3b545625ed4.png" width="3840" height="2160" alt="笔记本上的公开 Explore 页面，标题是“I'm in the mood for anything”" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"></figure><p class="">下面这两个 artifacts 可以先去体验：</p><ul><li><a href="https://claude.ai/artifact/LtfjLCCNdyZCXapJaUf131" target="_blank" rel="noopener noreferrer"><strong>A card your whole team can sign</strong><span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>，作者是 Anthropic 的 Felix Rieseberg。“想法很简单，但每个团队总有一天用得上。”Felix 说。</li><li><a href="https://claude.ai/artifact/FcCuRn2WfASyx1AkWKwETr" target="_blank" rel="noopener noreferrer"><strong>Kudos Garden</strong><span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>，作者是创作者 Kevin Ngo。当队友在 Slack 上被表扬时，Claude 会在他的地块上种花。“现在很多团队都有‘表扬’机制，但大家并不觉得有获得感。”Kevin 说。</li></ul><p class="">不登录也可以浏览 Explore 页面。当某个东西给了你灵感，选择“Make your own”并描述你会怎么改。这需要一个 Claude 账户，但不需要写代码。</p><p class="">原始作品仍然属于它的作者，从公开页面复制出来的副本不包含已保存的数据。我们还没有逐一核实这些 artifacts 都在做什么，所以在连接你的账户之前，先确认这个 artifact 能访问哪些东西。</p><h2 id="share-your-own-work">分享你自己的作品</h2><p class="">当你准备好把 artifact 分享给公司时，确认“Show on Explore”已打开。在 Ultra 方案上，你可以认领一个用户名并把个人主页设为公开。挑一个你喜欢的用户名，因为之后无法更改。Team 和 Enterprise 的个人主页不能公开。在欧盟和英国，公开页面和公开个人主页不可用，但你仍然可以在 Ultra 方案下认领用户名。</p><figure style="--media-natural-width:3840px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/4d298af9ccf11d13c973d099450e95032e458ea5.png" width="3840" height="2160" alt="June 的公开个人主页，上面有三个 artifacts：一个定价计算器、一个排班表和一个股票跟踪器" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"></figure><h2 id="getting-started">开始使用</h2><p class="">打开 claude.ai/explore 试用一个 artifact。在 Team 和 Enterprise 上，从侧边栏选择 Explore 即可进入你公司的页面。如果看不到，请所有者到组织设置里开启。</p><p class=""><strong>致管理员：</strong>Team 方案默认开启 Explore。在 Enterprise 上，需要所有者开启后才能使用，目前还不面向 HIPAA-ready 组织提供。所有者、管理员以及他们指定的人，可以精选创作者本人没有添加的作品——除非创作者关闭了“Show on Explore”。任何人都可以下架自己的作品，所有者可以移除任何内容。<a href="https://support.claude.com/en/articles/18944548" target="_blank" rel="noopener noreferrer">了解更多<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>。</p></div>
+
+            </div>
+            <footer class="article-footer">
+              <hr>
+              <p><a href="https://claude.com/resources/articles/explore-artifacts" target="_blank">查看原文</a> · 翻译由 AI 生成，如有不准确之处请以原文为准</p>
+              <p><a href="/">← 返回首页</a></p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+<footer class="footer">
+    <div class="container">
+      <p>内容来自 <a href="https://claude.com/blog" target="_blank">Claude Blog</a> · 翻译由 AI 生成 · <a href="https://github.com/fanyangyang/claude-blog-cn" target="_blank">GitHub 仓库</a></p>
+      <p class="footer-meta">最后更新：2026/12/10 06:04:57</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function copyText(text, btn, okLabel) {
+        var original = btn.textContent;
+        function done(ok) {
+          btn.textContent = ok ? (okLabel || 'Copied!') : original;
+          setTimeout(function () { btn.textContent = original; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(true); } catch (e) { done(false); }
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll('[data-explore]').forEach(function (root) {
+        var toggle = root.querySelector('[data-explore-toggle]');
+        var menu = root.querySelector('[data-explore-menu]');
+        if (!toggle || !menu) return;
+        toggle.addEventListener('click', function () {
+          var open = menu.hasAttribute('hidden');
+          if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!root.contains(e.target)) {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        var mdBtn = root.querySelector('[data-copy-markdown]');
+        var src = root.querySelector('[data-markdown-source]');
+        if (mdBtn && src) {
+          mdBtn.addEventListener('click', function () {
+            copyText(src.value, mdBtn, 'Copied!');
+          });
+        }
+      });
+      document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var url = btn.getAttribute('data-copy-url') || window.location.href;
+          copyText(url, btn, 'Copied!');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
