@@ -1,6 +1,34 @@
 {
   "articles": [
     {
+      "slug": "claude-duet-waitlist-lifted",
+      "title": "Work has a new rhythm with Claude Duet",
+      "date": "December 10, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "heather",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Claude Duet, a proactive agent for work, is out of research preview with no waitlist. It's available in 150+ countries on Pro, Max, Ultra, and Team plans.",
+      "authors": [],
+      "readingMinutes": 8,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-10T22:04:41.842Z",
+      "translated": true,
+      "translatedTitle": "Claude Duet 让工作有了新的节奏",
+      "translatedSubtitle": "面向工作的主动式智能体 Claude Duet 已结束研究预览并取消候补名单，现已在 150 多个国家的 Pro、Max、Ultra 和 Team 套餐中提供。",
+      "translatedAt": "2026-12-10T22:05:27.729Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "async-tools",
       "title": "Keep agents working while they wait for tools",
       "date": "December 9, 2026",
@@ -1159,7 +1187,7 @@
     },
     {
       "slug": "claude-duet-safety-privacy-and-security",
-      "title": "Claude Duet Safety, Privacy, and Security",
+      "title": "Claude Duet safety, privacy, and security",
       "date": "October 23, 2026",
       "category": "Product updates",
       "url": "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security",
@@ -10190,5 +10218,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-12-09T22:04:57.861Z"
+  "lastFetched": "2026-12-10T22:04:49.815Z"
 }
