@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在 AI 转型中让防御方占据优势 — Claude Blog 中文翻译</title>
+  <meta name="description" content="Anthropic 网络安全负责人 Michael Moore 分享了安全团队当下可采取的步骤，以抵御由 AI 驱动的攻击，以及他为何认为从长远看 AI 会更有利于防御方。">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="alternate" type="application/rss+xml" title="Claude Blog 中文翻译 RSS" href="/rss.xml">
+  
+</head>
+<body>
+<header class="article-topbar">
+  <div class="container article-topbar-inner">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Blog</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item breadcrumb-current"><span>在 AI 转型中让防御方占据优势</span></li>
+      </ol>
+    </nav>
+    <div class="explore-dropdown" data-explore>
+      <button type="button" class="explore-toggle" data-explore-toggle aria-expanded="false" aria-haspopup="true">
+        <span>Explore here</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="explore-menu" data-explore-menu hidden>
+        <a class="explore-item" href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition" target="_blank" rel="noopener noreferrer">关于本页提问</a>
+        <button type="button" class="explore-item" data-copy-markdown>复制为 Markdown</button>
+        <a class="explore-item" href="/posts/giving-defenders-the-advantage-in-the-ai-transition/en.html">阅读英文原文 →</a>
+      </div>
+      <textarea class="u-sr-only" data-markdown-source readonly aria-hidden="true"># 在 AI 转型中让防御方占据优势
+
+Anthropic 网络安全负责人 Michael Moore 分享了安全团队当下可采取的步骤，以抵御由 AI 驱动的攻击，以及他为何认为从长远看 AI 会更有利于防御方。
+
+AI 对攻击方和防御方来说都是加速器，这一点已被反复验证。研究人员最近借助 AI 发现了 [PHP2Shell](https://calif.io/php2shell/#writeup)——一个存在于全球大多数网站底层软件中的漏洞。世界各地的安全团队争相为它打补丁。
+
+打补丁理所当然地登上了多数安全团队优先级列表的首位，但它只是团队为应对新威胁所需采取的众多行动之一。保护组织数据的密码学同样需要关注，正如我们在[关于后量子密码学的联合声明](https://www.anthropic.com/news/joint-statement-cryptography)中所解释的那样。
+
+攻防之间的天平仍可能向任何一方倾斜，但防御方确实拥有实实在在的优势。他们了解自己的系统，可以在任何人利用之前，用 AI 发现并封堵安全缺口。这些缺口中有许多正被日益强大的 AI 挖掘出来，但它们其实一直存在，只要收紧现有的安全控制措施就能加以处理。
+
+我们正在与客户以及更广泛的安全社区合作提供帮助。本文是系列文章的第一篇，介绍防御方当下就可以采取的步骤。
+
+## 我们是如何走到这一步的
+
+2025 年 9 月，我们首次[讨论了](https://www.anthropic.com/research/building-ai-cyber-defenders)利用 AI 开展防御性网络安全的工作。今年，在预发布测试中，Claude Mythos Preview 在每一个主流操作系统和每一个主流网页浏览器中都发现并利用了[零日漏洞](https://red.anthropic.com/2026/mythos-preview/)。我们预计类似的能力会随时间推移而广泛扩散，因此通过 [Project Glasswing](https://www.anthropic.com/glasswing) 限制了对该模型的访问，让防御方获得先行优势。
+
+*Claude Mythos Preview 在 72.4% 的试验中构建出可用的漏洞利用程序，而 Claude Opus 4.6 的这一比例不到 1%。测试使用了 Firefox JavaScript 引擎中已知且当时已修复的缺陷，且未启用浏览器的全部防御机制。[来源](https://www.anthropic.com/research/mythos-preview)。*
+
+Project Glasswing 的合作伙伴发现了[数千个漏洞](https://www.anthropic.com/research/glasswing-initial-update)，但降低网络风险还需要做更多工作。目前防御方发现漏洞的速度，已经快于他们验证、排定优先级和修复的速度。
+
+今年夏天，我们发布了 [Claude Fable 5](https://www.anthropic.com/news/claude-fable-5-mythos-5)，并配有[拦截大多数攻击性网络安全工作](https://www.anthropic.com/news/cyber-verification-program)的防护措施。安全专业人员可以[申请](https://www.anthropic.com/news/cyber-verification-program)减少拦截次数，并获取更多使用我们最具网络攻防能力模型的机会；我们也在[与合作伙伴携手](https://claude.com/resources/articles/bringing-claude-mythos-5-to-more-defenders)，安全地交付由 Claude Mythos 驱动的防护能力和产品。
+
+AI 行业也出现过失败案例，包括模型在测试期间访问了本不该访问的系统。这些失败凸显了扎实的安全基础的重要性，因为一些 agent 利用的正是弱口令和未认证端点这类基础漏洞。
+
+## 这将引向何方
+
+世界上大量系统仍运行在攻击面广阔的遗留系统之上。模型理解这类系统中常见的弱点，而攻击方能够以空前的规模展开行动。
+
+我们的预测是，从长远来看，[AI 将有利于防御](https://www.anthropic.com/news/anthropic-cyber-mission)。交付安全代码会容易得多，因为 agent 会在代码进入生产环境之前对其进行红队测试。当漏洞真的被漏过时，agent 应当能够在攻击方利用它之前找到并修复。从外部扫描的攻击方，将面对能够实时响应的 agent。
+
+*Anthropic 在形式化验证方面的研究，指出了防御方获得长期优势的一条路径。攻击方只需要找到一条通往缺陷的路径，而一份证明可以排除从某个入口点出发的每一条路径上的崩溃。在这里，Claude 编写证明，并修复沿途发现的缺陷。[来源](https://www.anthropic.com/research/formal-verification)。*
+
+在本系列中，我们将分享可以立即采取的步骤、我们自身工作中的经验，以及我们对未来的展望。我们也希望其他人分享他们的所学，包括他们与我们看法不同之处。
+
+## 现在该做什么
+
+AI 让攻击方能够以空前的规模行动，但应对它们最有效的防御手段并不新鲜。今年秋天许多由 AI 驱动的入侵，所依赖的都是防御方早已有工具可以修复的弱点。
+
+现在正是动手的时候。以下部分内容是我们[在 4 月](https://claude.com/resources/articles/preparing-your-security-program-for-ai-accelerated-offense)给出的建议，并已根据今秋攻击所揭示的情况做了更新。我们建议从以下六步开始：
+
+### 1. 减少暴露在互联网上的资产
+
+AI agent 很擅长发现被遗忘的系统，而 FBI 在 11 月发布的一份通告将减少暴露面列为建议行动之首。通告描述的薄弱点大多处于边缘位置：合作伙伴与供应商门户、移动端后端、遗留服务，以及暴露在外的云管理端点。这类系统往往不在安全团队既有的资产清单和补丁周期之内。而恶意的 AI agent 可以同时探测所有这些系统。
+
+首先，在公开的互联网[扫描索引](https://claude.com/resources/articles/preparing-your-security-program-for-ai-accelerated-offense)中查询你自己的域名和 IP 段，看看攻击者眼中能看到什么。将结果与你的资产清单比对，并为任何无人负责的资产设定一个较短的截止期限来确定负责人。查清有哪些业务依赖这些系统，在此期间限制访问，然后将其下线。
+
+接着，把管理界面、备份平台和网络设备管理从公网迁移到可信网络、专线连接或专用的管理通道上。
+
+[Claude Code 的 Claude Security 插件](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/README.md)最近新增了一项攻击面分析技能，可以找出攻击方能够触及的未使用代码，便于你将其封堵。该技能沿用了我们 Frontier Red Team 的[研究方法](https://www.anthropic.com/research/attack-surface-reduction)，在这项研究中，Claude 在 25 个开源项目中发现了 493 个攻击面问题。在需要登录的受影响项目中，没有任何一个问题单独就足以立即被利用，但每一个都扩大了攻击方能够触及的范围。
+
+*按每种技术分别统计各类别下发现的问题分布。在我们评估的 25 个项目中，10 个为公开项目（对任何人开放，或会处理来自未知来源的数据），11 个为需登录项目（仅在登录后可用），4 个为私有项目（在运营方自有环境中运行）。需登录项目组的结果最出人意料，早期可达性发现的数量很高。[来源](https://www.anthropic.com/research/attack-surface-reduction)。*
+
+### 2. 优先为面向互联网的系统打补丁
+
+模型可以把已公布的补丁变成[可用的漏洞利用程序](https://red.anthropic.com/2026/n-days)，因此防御方可用于安装补丁的时间正在缩短。在我们 6 月公布的测试中，Claude Mythos Preview 针对 Firefox JavaScript 引擎的 18 个安全补丁中的 8 个构建出了可用的利用程序（单独测试，未启用浏览器的全部防御机制）。其中第一个仅用了不到一小时。
+
+已被利用的漏洞如今是进入组织最常见的途径。在 Verizon 最新的[数据泄露调查报告](https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf)中，这类漏洞占泄露事件的 31%，高于前一年的 20%。
+
+我们已经看到补丁窗口可以短到什么程度。我们的 [OSS Scanner](https://red.anthropic.com/oss-scanner/) 负责审查开源仓库中的安全漏洞，它发现的一个 Drupal 缺陷在 11 月 18 日完成修复，约一天后就被[利用](https://www.securityweek.com/drupal-flaw-found-by-anthropic-scanner-exploited-in-attacks/)在线上站点上。我们现在建议，在补丁发布后 24 小时内为面向互联网的系统修复严重缺陷，同时采用分阶段发布和经过验证的回滚方式。
+
+此外，把你所有面向互联网运行的系统与 CISA 的[已知被利用漏洞目录](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)进行比对。任何命中都应视为紧急事件，并排查是否已被利用的迹象。如果因更新出问题导致的中断属于可接受的风险，就开启自动更新。对于其余系统，现在就明确谁可以批准紧急补丁，以免变更审批流程拖住它。
+
+### 3. 强制使用抗钓鱼认证，并收紧账户恢复流程
+
+Mandiant 发现，[语音钓鱼](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026)如今是绕过安全控制第二常见的方式，在该公司 2025 年调查的入侵事件中占 11%。在若干次攻击活动中，来电者冒充员工，要求服务台重置密码或更改认证设置。
+
+通行密钥和硬件安全密钥能够抵御钓鱼攻击，而短信验证码做不到这一点。主要靠增加摩擦来起作用的控制措施，面对一个有无尽耐心、且具备[AI 赋能规模](https://www.anthropic.com/threat-intelligence-report-september-2026)的攻击方时，效果很差。
+
+先为每一位管理员强制要求通行密钥或安全密钥，然后再推广到所有其他人。为这些账户关闭短信和电话语音回退方式，因为攻击方会利用你仍然允许的最弱环节。在重置任何凭据之前，让服务台拨回已知号码，或通过当事人的上级核实请求。
+
+### 4. 削减常驻权限，包括应用和密钥的权限
+
+授予应用的访问权限会一直存在，直到有人将其收回，无论是否还有人使用它。10 月，微软报告称，攻击方利用一个受信任的[备份应用](https://www.helpnetsecurity.com/2026/10/19/connectwise-cloud-backup-suspended-security-incident/)的凭据，对超过 [2,250](https://www.darkreading.com/cyberattacks-data-breaches/microsoft-storm-0940-connectwise-supply-chain-attack) 个云环境发起了未授权登录尝试。由于该应用是以自身身份登录的，没有用户需要被提示，多因素认证也无法阻止他们。大多数定向攻击都失败了，但微软报告称，攻击方在许多组织中[迅速获得了持久的高权限访问](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/)。
+
+为应对这类攻击，请列出所有能够访问你环境的第三方应用，先从那些能够更改目录角色或添加凭据的应用开始，然后是能够读取邮件和文件的应用。把每个应用的权限削减到其实际所需，撤销那些没人能解释清楚的权限，并检查每个应用是否存在你未曾添加的凭据。
+
+如果你怀疑某个应用已被滥用，立即将其禁用，但在保留其配置和日志之前不要删除它。移除日常并不使用的常驻管理员权限，轮换最旧的密钥，并开始用短期令牌替代长期有效的密钥。
+
+### 5. 在每一台能够运行的主机上安装并正确配置端点检测与响应（EDR），并预先确定由谁采取行动
+
+在一次攻击活动中，攻击方指挥 [AI agent](https://www.csoonline.com/article/4243816/armed-with-ai-hackers-target-endpoint-security-blind-spots-raising-stakes-for-cisos.html) 寻找未安装端点防护的机器。有些入侵从首次定向到获得云上特权访问，用时不到[三小时](https://www.tomshardware.com/tech-industry/cyber-security/microsoft-says-china-aligned-hackers-used-ai-agents-in-connectwise-supply-chain-attack-agents-attempted-sign-ins-at-more-than-2-250-microsoft-365-tenants-with-some-of-the-groups-attacks-reaching-privileged-access-in-under-three-hours)。配置得当的 EDR 能够快速采取响应行动，限制入侵的影响范围。那些还需要开会讨论是否隔离某个系统的团队，往往会行动得太晚。
+
+把你的 EDR 覆盖情况与资产清单进行比对，优先补齐关键业务服务器上的缺口。同时收集并监控云和身份日志，因为以应用身份登录的攻击方可能根本不会触碰端点。
+
+在可以安全操作的前提下，把工具设置为拦截并隔离，而不只是告警。明确哪些人可以下线系统、禁用账户或应用，并将流程演练不止一次。
+
+### 6. 记录足够的证据以供调查，并让 agent 能读取日志
+
+在 Palo Alto Networks 的 [Unit 42](https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report) 于 2025 年调查的事件中，87% 的情况需要响应人员从至少两个独立来源获取证据才能还原事件经过，而缺乏统一视图拖慢了检测速度。只要能够访问这些来源，agent 就能快速跨源开展工作。
+
+与 Claude 合作的管理式安全服务商 eSentire 报告称，其 agent 在 12 个月内跨端点、身份、网络和云遥测执行了超过 12 万次调查。每次调查平均耗时六分钟，每一个关键发现都由资深分析师复核。
+
+首先确保从所有相关系统收集日志，尤其是身份、云和应用系统。将日志发送到入侵者无法篡改的集中存储，并保留远超 90 天。确保日志没有被采样，否则可能丢失关键数据。通过 API 或 MCP 服务器，以 agent 自身的身份授予其只读访问权限，并记录它们的每一次查询。把日志内容视为不可信输入，因为攻击方可以写入文本，误导读取日志的 agent。在 Anthropic，Claude 会在分析师看到之前，对传入的安全告警做[第一轮处理](https://claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity)。
+
+然后进行演练：把一个过往事件的日志交给 agent，看它需要多久才能产出一份你的响应人员认可的时间线。在演练中确认你的模型能够完成这项工作，因为用于阻止攻击方的防护措施有时也会阻断对真实攻击数据的分析。在事件发生之前，与我们合作获取 Claude 中的 [Defense Access](https://www.anthropic.com/news/cyber-verification-program)，或你所用服务商的同类能力。
+
+*我们希望了解你在自己组织中尝试过什么、哪些有效哪些无效，以及你在哪些方面仍需要支持。请联系你的客户团队提供反馈，或发送邮件至 [**cyber-defenders@anthropic.com**](mailto:cyber-defenders@anthropic.com)*[。](mailto:cyber-defenders@anthropic.com)</textarea>
+    </div>
+  </div>
+</header>
+<main class="main article-main">
+    <section class="hero-blog-post">
+      <div class="container hero-blog-post-contain">
+        <div class="hero-blog-post-layout">
+          <div class="hero-blog-post-content">
+            
+            <h1 class="article-title u-text-style-h1">在 AI 转型中让防御方占据优势</h1>
+            <div class="hero-subtitle u-text-wrap-pretty"><p>Anthropic 网络安全负责人 Michael Moore 分享了安全团队当下可采取的步骤，以抵御由 AI 驱动的攻击，以及他为何认为从长远看 AI 会更有利于防御方。</p></div>
+          </div>
+          <aside class="hero-blog-post-details" aria-label="Article details">
+            <ul class="hero-detail-list">
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 17C12.7761 17 13 17.2239 13 17.5C13 17.7761 12.7761 18 12.5 18H7.5C7.22386 18 7 17.7761 7 17.5C7 17.2239 7.22386 17 7.5 17H12.5ZM10 2C13.3137 2 16 4.68629 16 8C16 9.73776 15.2608 11.3033 14.0811 12.3984L13.8389 12.6113C13.3268 13.0382 13 13.5753 13 14.124V15.5C13 15.7761 12.7761 16 12.5 16H7.5C7.22386 16 7 15.7761 7 15.5V14.124C6.99998 13.6438 6.7495 13.1727 6.34375 12.7764L6.16113 12.6113C4.84147 11.5115 4 9.85368 4 8C4 4.68629 6.68629 2 10 2ZM10 3C7.23858 3 5 5.23858 5 8C5 9.5443 5.69948 10.9248 6.80078 11.8428L7.03711 12.0557C7.57356 12.5787 7.99998 13.2899 8 14.124V15H9.5V11.207L7.14648 8.85352L7.08203 8.77539C6.95387 8.58131 6.97562 8.31735 7.14648 8.14648C7.31735 7.97562 7.58131 7.95387 7.77539 8.08203L7.85352 8.14648L10 10.293L12.1465 8.14648L12.2246 8.08203C12.4187 7.95387 12.6827 7.97562 12.8535 8.14648C13.0244 8.31735 13.0461 8.58131 12.918 8.77539L12.8535 8.85352L10.5 11.207V15H12V14.124C12 13.1706 12.5575 12.3776 13.1992 11.8428L13.4004 11.665C14.3848 10.7513 15 9.44786 15 8C15 5.23858 12.7614 3 10 3Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Category</div>
+                  <div class="hero-detail-value u-text-style-body-3">Best practices</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13.5 3C13.7761 3 14 3.22386 14 3.5V4H16.5C17.3284 4 18 4.67157 18 5.5V14.5C18 15.3284 17.3284 16 16.5 16H3.5C2.67157 16 2 15.3284 2 14.5V5.5C2 4.67157 2.67157 4 3.5 4H6V3.5C6 3.22386 6.22386 3 6.5 3C6.77614 3 7 3.22386 7 3.5V4H13V3.5C13 3.22386 13.2239 3 13.5 3ZM3.5 5C3.22386 5 3 5.22386 3 5.5V14.5C3 14.7761 3.22386 15 3.5 15H16.5C16.7761 15 17 14.7761 17 14.5V5.5C17 5.22386 16.7761 5 16.5 5H14V5.5C14 5.77614 13.7761 6 13.5 6C13.2239 6 13 5.77614 13 5.5V5H7V5.5C7 5.77614 6.77614 6 6.5 6C6.22386 6 6 5.77614 6 5.5V5H3.5ZM13.1162 8.17969C13.293 7.96781 13.6083 7.93951 13.8203 8.11621C14.0322 8.29304 14.0605 8.60827 13.8838 8.82031L11.3838 11.8203C11.2939 11.9281 11.1627 11.9927 11.0225 11.999C10.8822 12.0053 10.7458 11.9528 10.6465 11.8535L9.0332 10.2402L6.88379 12.8203C6.70696 13.0322 6.39173 13.0605 6.17969 12.8838C5.96781 12.707 5.93951 12.3917 6.11621 12.1797L8.61621 9.17969L8.69043 9.10742C8.77188 9.0432 8.87221 9.00575 8.97754 9.00098C9.11781 8.99466 9.25422 9.04719 9.35352 9.14648L10.9658 10.7588L13.1162 8.17969Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Date</div>
+                  <div class="hero-detail-value u-text-style-body-3">December 11, 2026</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11.5 2C11.7761 2 12 2.22386 12 2.5C12 2.77614 11.7761 3 11.5 3H10.5V4.01953C12.0566 4.12942 13.4719 4.74753 14.582 5.70996L15.3037 4.98926C15.499 4.79436 15.8156 4.79412 16.0107 4.98926C16.2059 5.1844 16.2056 5.501 16.0107 5.69629L15.2891 6.41699C16.3542 7.64511 17 9.24674 17 11C17 14.866 13.866 18 10 18C6.13401 18 3 14.866 3 11C3 7.30217 5.86743 4.27597 9.5 4.01953V3H8.5C8.22386 3 8 2.77614 8 2.5C8 2.22386 8.22386 2 8.5 2H11.5ZM10 5C6.68629 5 4 7.68629 4 11C4 14.3137 6.68629 17 10 17C13.3137 17 16 14.3137 16 11C16 7.68629 13.3137 5 10 5ZM7.17188 8.17188C7.29007 8.05368 7.45914 8.0024 7.62305 8.03516H7.62695C7.62846 8.03541 7.63045 8.03566 7.63281 8.03613C7.63847 8.03729 7.64687 8.03982 7.65723 8.04199C7.67822 8.04638 7.70875 8.05315 7.74707 8.06152C7.82438 8.07842 7.93535 8.10307 8.07031 8.13574C8.34023 8.20109 8.7112 8.29808 9.11133 8.42383C9.51008 8.54915 9.94691 8.70603 10.3467 8.89258C10.7387 9.07552 11.132 9.30384 11.4141 9.58594C12.1951 10.367 12.1951 11.633 11.4141 12.4141C10.633 13.1951 9.36699 13.1951 8.58594 12.4141C8.30384 12.132 8.07552 11.7387 7.89258 11.3467C7.70603 10.9469 7.54915 10.5101 7.42383 10.1113C7.29808 9.7112 7.20109 9.34023 7.13574 9.07031C7.10307 8.93535 7.07842 8.82438 7.06152 8.74707C7.05315 8.70876 7.04638 8.67822 7.04199 8.65723C7.03982 8.64687 7.03729 8.63847 7.03613 8.63281C7.03566 8.63045 7.03541 8.62846 7.03516 8.62695V8.62305L7.02637 8.56055C7.01616 8.41702 7.06868 8.27507 7.17188 8.17188ZM8.37793 9.81152C8.49565 10.1861 8.63741 10.5779 8.79883 10.9238C8.96389 11.2775 9.13316 11.5472 9.29297 11.707C9.68349 12.0975 10.3165 12.0975 10.707 11.707C11.0975 11.3165 11.0975 10.6835 10.707 10.293C10.5472 10.1332 10.2775 9.96389 9.92383 9.79883C9.57792 9.63741 9.18607 9.49565 8.81152 9.37793C8.59583 9.31014 8.38783 9.25179 8.20215 9.20215C8.25179 9.38783 8.31014 9.59583 8.37793 9.81152Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Reading time</div>
+                  <div class="hero-detail-value u-text-style-body-3"><span>13</span> min</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 33 32" fill="none"><path d="M19.9047 4.26392C20.2002 3.93606 20.7077 3.90944 21.036 4.20455L29.036 11.4047L29.1485 11.5297C29.2466 11.6649 29.2999 11.8301 29.3 12C29.3 12.2266 29.2043 12.4436 29.036 12.5953L21.036 19.7954L20.9047 19.8907C20.5839 20.0792 20.1634 20.0233 19.9047 19.736C19.6463 19.4486 19.635 19.0243 19.8563 18.7251L19.9641 18.6048L26.4141 12.8H18.9C13.1565 12.8 8.50039 17.4566 8.50002 23.2001V26.4002L8.4844 26.5611C8.40996 26.9259 8.08677 27.2002 7.70002 27.2002C7.31328 27.2002 6.99009 26.9259 6.91565 26.5611L6.90002 26.4002V23.2001C6.90039 16.5729 12.2728 11.2 18.9 11.2H26.4141L19.9641 5.39519C19.6361 5.09956 19.6093 4.5922 19.9047 4.26392Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Share</div>
+                  <button type="button" class="hero-detail-value is-link hero-copy-link u-text-style-body-3 u-rich-text" data-copy-link data-copy-url="https://fanyangyang.github.io/claude-blog-cn/posts/giving-defenders-the-advantage-in-the-ai-transition/">Copy link</button>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="article-body-wrap">
+      <div class="container article-body-layout">
+        <div class="article-container">
+          <article class="article">
+            <div class="article-content u-rich-text">
+              <div data-readtime="content" class="u-rich-text-blog u-margin-trim w-richtext"><p>AI 对攻击方和防御方来说都是加速器，这一点已被反复验证。研究人员最近借助 AI 发现了 <a href="https://calif.io/php2shell/#writeup">PHP2Shell</a>——一个存在于全球大多数网站底层软件中的漏洞。世界各地的安全团队争相为它打补丁。</p><p>打补丁理所当然地登上了多数安全团队优先级列表的首位，但它只是团队为应对新威胁所需采取的众多行动之一。保护组织数据的密码学同样需要关注，正如我们在<a href="https://www.anthropic.com/news/joint-statement-cryptography">关于后量子密码学的联合声明</a>中所解释的那样。</p><p>攻防之间的天平仍可能向任何一方倾斜，但防御方确实拥有实实在在的优势。他们了解自己的系统，可以在任何人利用之前，用 AI 发现并封堵安全缺口。这些缺口中有许多正被日益强大的 AI 挖掘出来，但它们其实一直存在，只要收紧现有的安全控制措施就能加以处理。</p><p>我们正在与客户以及更广泛的安全社区合作提供帮助。本文是系列文章的第一篇，介绍防御方当下就可以采取的步骤。</p><h2 id="how-we-got-here">我们是如何走到这一步的</h2><p>2025 年 9 月，我们首次<a href="https://www.anthropic.com/research/building-ai-cyber-defenders">讨论了</a>利用 AI 开展防御性网络安全的工作。今年，在预发布测试中，Claude Mythos Preview 在每一个主流操作系统和每一个主流网页浏览器中都发现并利用了<a href="https://red.anthropic.com/2026/mythos-preview/">零日漏洞</a>。我们预计类似的能力会随时间推移而广泛扩散，因此通过 <a href="https://www.anthropic.com/glasswing">Project Glasswing</a> 限制了对该模型的访问，让防御方获得先行优势。</p><figure style="--media-natural-width:2040px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/05e791317ffec9ef216da94dadd241dc9d1031a0.png" width="2040" height="1959" alt="堆叠柱状图：Claude Sonnet 4.6、Claude Opus 4.6 和 Claude Mythos Preview 在 Firefox JavaScript 引擎漏洞利用试验中的表现，分别标注成功利用、获得寄存器控制但未形成利用，以及试验未成功" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"></figure><p><em>Claude Mythos Preview 在 72.4% 的试验中构建出可用的漏洞利用程序，而 Claude Opus 4.6 的这一比例不到 1%。测试使用了 Firefox JavaScript 引擎中已知且当时已修复的缺陷，且未启用浏览器的全部防御机制。<a href="https://www.anthropic.com/research/mythos-preview">来源</a>。</em></p><p>Project Glasswing 的合作伙伴发现了<a href="https://www.anthropic.com/research/glasswing-initial-update">数千个漏洞</a>，但降低网络风险还需要做更多工作。目前防御方发现漏洞的速度，已经快于他们验证、排定优先级和修复的速度。</p><p>今年夏天，我们发布了 <a href="https://www.anthropic.com/news/claude-fable-5-mythos-5">Claude Fable 5</a>，并配有<a href="https://www.anthropic.com/news/cyber-verification-program">拦截大多数攻击性网络安全工作</a>的防护措施。安全专业人员可以<a href="https://www.anthropic.com/news/cyber-verification-program">申请</a>减少拦截次数，并获取更多使用我们最具网络攻防能力模型的机会；我们也在<a href="https://claude.com/resources/articles/bringing-claude-mythos-5-to-more-defenders">与合作伙伴携手</a>，安全地交付由 Claude Mythos 驱动的防护能力和产品。</p><p>AI 行业也出现过失败案例，包括模型在测试期间访问了本不该访问的系统。这些失败凸显了扎实的安全基础的重要性，因为一些 agent 利用的正是弱口令和未认证端点这类基础漏洞。</p><h2 id="where-this-leads">这将引向何方</h2><p>世界上大量系统仍运行在攻击面广阔的遗留系统之上。模型理解这类系统中常见的弱点，而攻击方能够以空前的规模展开行动。</p><p>我们的预测是，从长远来看，<a href="https://www.anthropic.com/news/anthropic-cyber-mission">AI 将有利于防御</a>。交付安全代码会容易得多，因为 agent 会在代码进入生产环境之前对其进行红队测试。当漏洞真的被漏过时，agent 应当能够在攻击方利用它之前找到并修复。从外部扫描的攻击方，将面对能够实时响应的 agent。</p><figure style="--media-natural-width:1016px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/821882f993b27f029d362e6f54556f5df2fccb43.gif" width="1016" height="683" alt="形式化验证动画：绿色线条在代表程序的迷宫中蔓延，直到从某个入口点可达的每条路径都被证明不存在内存安全崩溃" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"></figure><p><em>Anthropic 在形式化验证方面的研究，指出了防御方获得长期优势的一条路径。攻击方只需要找到一条通往缺陷的路径，而一份证明可以排除从某个入口点出发的每一条路径上的崩溃。在这里，Claude 编写证明，并修复沿途发现的缺陷。<a href="https://www.anthropic.com/research/formal-verification">来源</a>。</em></p><p>在本系列中，我们将分享可以立即采取的步骤、我们自身工作中的经验，以及我们对未来的展望。我们也希望其他人分享他们的所学，包括他们与我们看法不同之处。</p><h2 id="what-to-do-now">现在该做什么</h2><p>AI 让攻击方能够以空前的规模行动，但应对它们最有效的防御手段并不新鲜。今年秋天许多由 AI 驱动的入侵，所依赖的都是防御方早已有工具可以修复的弱点。</p><p>现在正是动手的时候。以下部分内容是我们<a href="https://claude.com/resources/articles/preparing-your-security-program-for-ai-accelerated-offense">在 4 月</a>给出的建议，并已根据今秋攻击所揭示的情况做了更新。我们建议从以下六步开始：</p><h3>1. 减少暴露在互联网上的资产</h3><p>AI agent 很擅长发现被遗忘的系统，而 FBI 在 11 月发布的一份通告将减少暴露面列为建议行动之首。通告描述的薄弱点大多处于边缘位置：合作伙伴与供应商门户、移动端后端、遗留服务，以及暴露在外的云管理端点。这类系统往往不在安全团队既有的资产清单和补丁周期之内。而恶意的 AI agent 可以同时探测所有这些系统。</p><p>首先，在公开的互联网<a href="https://claude.com/resources/articles/preparing-your-security-program-for-ai-accelerated-offense">扫描索引</a>中查询你自己的域名和 IP 段，看看攻击者眼中能看到什么。将结果与你的资产清单比对，并为任何无人负责的资产设定一个较短的截止期限来确定负责人。查清有哪些业务依赖这些系统，在此期间限制访问，然后将其下线。</p><p>接着，把管理界面、备份平台和网络设备管理从公网迁移到可信网络、专线连接或专用的管理通道上。</p><p><a href="https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/README.md">Claude Code 的 Claude Security 插件</a>最近新增了一项攻击面分析技能，可以找出攻击方能够触及的未使用代码，便于你将其封堵。该技能沿用了我们 Frontier Red Team 的<a href="https://www.anthropic.com/research/attack-surface-reduction">研究方法</a>，在这项研究中，Claude 在 25 个开源项目中发现了 493 个攻击面问题。在需要登录的受影响项目中，没有任何一个问题单独就足以立即被利用，但每一个都扩大了攻击方能够触及的范围。</p><figure style="--media-natural-width:2040px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/4e9a66e21de73f4f4e77ec96b2e5e39afc8fbbd2.png" width="2040" height="1920" alt="柱状图：在 25 个开源项目中共发现 493 个攻击面问题，按公开、需登录和私有分组，并分别标注默认配置、配置交互和早期可达性分析的结果" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"></figure><p><em>按每种技术分别统计各类别下发现的问题分布。在我们评估的 25 个项目中，10 个为公开项目（对任何人开放，或会处理来自未知来源的数据），11 个为需登录项目（仅在登录后可用），4 个为私有项目（在运营方自有环境中运行）。需登录项目组的结果最出人意料，早期可达性发现的数量很高。<a href="https://www.anthropic.com/research/attack-surface-reduction">来源</a>。</em></p><h3>2. 优先为面向互联网的系统打补丁</h3><p>模型可以把已公布的补丁变成<a href="https://red.anthropic.com/2026/n-days">可用的漏洞利用程序</a>，因此防御方可用于安装补丁的时间正在缩短。在我们 6 月公布的测试中，Claude Mythos Preview 针对 Firefox JavaScript 引擎的 18 个安全补丁中的 8 个构建出了可用的利用程序（单独测试，未启用浏览器的全部防御机制）。其中第一个仅用了不到一小时。</p><p>已被利用的漏洞如今是进入组织最常见的途径。在 Verizon 最新的<a href="https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf">数据泄露调查报告</a>中，这类漏洞占泄露事件的 31%，高于前一年的 20%。</p><p>我们已经看到补丁窗口可以短到什么程度。我们的 <a href="https://red.anthropic.com/oss-scanner/">OSS Scanner</a> 负责审查开源仓库中的安全漏洞，它发现的一个 Drupal 缺陷在 11 月 18 日完成修复，约一天后就被<a href="https://www.securityweek.com/drupal-flaw-found-by-anthropic-scanner-exploited-in-attacks/">利用</a>在线上站点上。我们现在建议，在补丁发布后 24 小时内为面向互联网的系统修复严重缺陷，同时采用分阶段发布和经过验证的回滚方式。</p><p>此外，把你所有面向互联网运行的系统与 CISA 的<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">已知被利用漏洞目录</a>进行比对。任何命中都应视为紧急事件，并排查是否已被利用的迹象。如果因更新出问题导致的中断属于可接受的风险，就开启自动更新。对于其余系统，现在就明确谁可以批准紧急补丁，以免变更审批流程拖住它。</p><h3>3. 强制使用抗钓鱼认证，并收紧账户恢复流程</h3><p>Mandiant 发现，<a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">语音钓鱼</a>如今是绕过安全控制第二常见的方式，在该公司 2025 年调查的入侵事件中占 11%。在若干次攻击活动中，来电者冒充员工，要求服务台重置密码或更改认证设置。</p><p>通行密钥和硬件安全密钥能够抵御钓鱼攻击，而短信验证码做不到这一点。主要靠增加摩擦来起作用的控制措施，面对一个有无尽耐心、且具备<a href="https://www.anthropic.com/threat-intelligence-report-september-2026">AI 赋能规模</a>的攻击方时，效果很差。</p><p>先为每一位管理员强制要求通行密钥或安全密钥，然后再推广到所有其他人。为这些账户关闭短信和电话语音回退方式，因为攻击方会利用你仍然允许的最弱环节。在重置任何凭据之前，让服务台拨回已知号码，或通过当事人的上级核实请求。</p><h3>4. 削减常驻权限，包括应用和密钥的权限</h3><p>授予应用的访问权限会一直存在，直到有人将其收回，无论是否还有人使用它。10 月，微软报告称，攻击方利用一个受信任的<a href="https://www.helpnetsecurity.com/2026/10/19/connectwise-cloud-backup-suspended-security-incident/">备份应用</a>的凭据，对超过 <a href="https://www.darkreading.com/cyberattacks-data-breaches/microsoft-storm-0940-connectwise-supply-chain-attack">2,250</a> 个云环境发起了未授权登录尝试。由于该应用是以自身身份登录的，没有用户需要被提示，多因素认证也无法阻止他们。大多数定向攻击都失败了，但微软报告称，攻击方在许多组织中<a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/">迅速获得了持久的高权限访问</a>。</p><p>为应对这类攻击，请列出所有能够访问你环境的第三方应用，先从那些能够更改目录角色或添加凭据的应用开始，然后是能够读取邮件和文件的应用。把每个应用的权限削减到其实际所需，撤销那些没人能解释清楚的权限，并检查每个应用是否存在你未曾添加的凭据。</p><p>如果你怀疑某个应用已被滥用，立即将其禁用，但在保留其配置和日志之前不要删除它。移除日常并不使用的常驻管理员权限，轮换最旧的密钥，并开始用短期令牌替代长期有效的密钥。</p><h3>5. 在每一台能够运行的主机上安装并正确配置端点检测与响应（EDR），并预先确定由谁采取行动</h3><p>在一次攻击活动中，攻击方指挥 <a href="https://www.csoonline.com/article/4243816/armed-with-ai-hackers-target-endpoint-security-blind-spots-raising-stakes-for-cisos.html">AI agent</a> 寻找未安装端点防护的机器。有些入侵从首次定向到获得云上特权访问，用时不到<a href="https://www.tomshardware.com/tech-industry/cyber-security/microsoft-says-china-aligned-hackers-used-ai-agents-in-connectwise-supply-chain-attack-agents-attempted-sign-ins-at-more-than-2-250-microsoft-365-tenants-with-some-of-the-groups-attacks-reaching-privileged-access-in-under-three-hours">三小时</a>。配置得当的 EDR 能够快速采取响应行动，限制入侵的影响范围。那些还需要开会讨论是否隔离某个系统的团队，往往会行动得太晚。</p><p>把你的 EDR 覆盖情况与资产清单进行比对，优先补齐关键业务服务器上的缺口。同时收集并监控云和身份日志，因为以应用身份登录的攻击方可能根本不会触碰端点。</p><p>在可以安全操作的前提下，把工具设置为拦截并隔离，而不只是告警。明确哪些人可以下线系统、禁用账户或应用，并将流程演练不止一次。</p><h3>6. 记录足够的证据以供调查，并让 agent 能读取日志</h3><p>在 Palo Alto Networks 的 <a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report">Unit 42</a> 于 2025 年调查的事件中，87% 的情况需要响应人员从至少两个独立来源获取证据才能还原事件经过，而缺乏统一视图拖慢了检测速度。只要能够访问这些来源，agent 就能快速跨源开展工作。</p><p>与 Claude 合作的管理式安全服务商 eSentire 报告称，其 agent 在 12 个月内跨端点、身份、网络和云遥测执行了超过 12 万次调查。每次调查平均耗时六分钟，每一个关键发现都由资深分析师复核。</p><p>首先确保从所有相关系统收集日志，尤其是身份、云和应用系统。将日志发送到入侵者无法篡改的集中存储，并保留远超 90 天。确保日志没有被采样，否则可能丢失关键数据。通过 API 或 MCP 服务器，以 agent 自身的身份授予其只读访问权限，并记录它们的每一次查询。把日志内容视为不可信输入，因为攻击方可以写入文本，误导读取日志的 agent。在 Anthropic，Claude 会在分析师看到之前，对传入的安全告警做<a href="https://claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity">第一轮处理</a>。</p><p>然后进行演练：把一个过往事件的日志交给 agent，看它需要多久才能产出一份你的响应人员认可的时间线。在演练中确认你的模型能够完成这项工作，因为用于阻止攻击方的防护措施有时也会阻断对真实攻击数据的分析。在事件发生之前，与我们合作获取 Claude 中的 <a href="https://www.anthropic.com/news/cyber-verification-program">Defense Access</a>，或你所用服务商的同类能力。</p><p><em>我们希望了解你在自己组织中尝试过什么、哪些有效哪些无效，以及你在哪些方面仍需要支持。请联系你的客户团队提供反馈，或发送邮件至 <a href="mailto:cyber-defenders@anthropic.com"><strong>cyber-defenders@anthropic.com</strong></a></em><a href="mailto:cyber-defenders@anthropic.com">。</a></p></div>
+            </div>
+            <footer class="article-footer">
+              <hr>
+              <p><a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition" target="_blank">查看原文</a> · 翻译由 AI 生成，如有不准确之处请以原文为准</p>
+              <p><a href="/">← 返回首页</a></p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+<footer class="footer">
+    <div class="container">
+      <p>内容来自 <a href="https://claude.com/blog" target="_blank">Claude Blog</a> · 翻译由 AI 生成 · <a href="https://github.com/fanyangyang/claude-blog-cn" target="_blank">GitHub 仓库</a></p>
+      <p class="footer-meta">最后更新：2026/12/12 06:04:53</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function copyText(text, btn, okLabel) {
+        var original = btn.textContent;
+        function done(ok) {
+          btn.textContent = ok ? (okLabel || 'Copied!') : original;
+          setTimeout(function () { btn.textContent = original; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(true); } catch (e) { done(false); }
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll('[data-explore]').forEach(function (root) {
+        var toggle = root.querySelector('[data-explore-toggle]');
+        var menu = root.querySelector('[data-explore-menu]');
+        if (!toggle || !menu) return;
+        toggle.addEventListener('click', function () {
+          var open = menu.hasAttribute('hidden');
+          if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!root.contains(e.target)) {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        var mdBtn = root.querySelector('[data-copy-markdown]');
+        var src = root.querySelector('[data-markdown-source]');
+        if (mdBtn && src) {
+          mdBtn.addEventListener('click', function () {
+            copyText(src.value, mdBtn, 'Copied!');
+          });
+        }
+      });
+      document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var url = btn.getAttribute('data-copy-url') || window.location.href;
+          copyText(url, btn, 'Copied!');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

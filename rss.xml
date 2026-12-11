@@ -6,7 +6,14 @@
     <description>Anthropic Claude 官方博客的中文翻译</description>
     <atom:link href="https://fanyangyang.github.io/claude-blog-cn/rss.xml" rel="self" type="application/rss+xml"/>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 10 Dec 2026 22:05:30 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 22:06:24 GMT</lastBuildDate>
+    <item>
+      <title>在 AI 转型中让防御方占据优势</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/giving-defenders-the-advantage-in-the-ai-transition/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/giving-defenders-the-advantage-in-the-ai-transition/</guid>
+      <pubDate>Thu, 10 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Best practices</category>
+    </item>
     <item>
       <title>Claude Duet 让工作有了新的节奏</title>
       <link>https://fanyangyang.github.io/claude-blog-cn/posts/claude-duet-waitlist-lifted/</link>

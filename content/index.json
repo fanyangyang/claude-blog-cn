@@ -1,6 +1,34 @@
 {
   "articles": [
     {
+      "slug": "giving-defenders-the-advantage-in-the-ai-transition",
+      "title": "Giving defenders the advantage in the AI transition",
+      "date": "December 11, 2026",
+      "category": "Best practices",
+      "url": "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "cactus",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.",
+      "authors": [],
+      "readingMinutes": 13,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-11T22:04:45.220Z",
+      "translated": true,
+      "translatedTitle": "在 AI 转型中让防御方占据优势",
+      "translatedSubtitle": "Anthropic 网络安全负责人 Michael Moore 分享了安全团队当下可采取的步骤，以抵御由 AI 驱动的攻击，以及他为何认为从长远看 AI 会更有利于防御方。",
+      "translatedAt": "2026-12-11T22:10:00.000Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "claude-duet-waitlist-lifted",
       "title": "Work has a new rhythm with Claude Duet",
       "date": "December 10, 2026",
@@ -10218,5 +10246,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-12-10T22:04:49.815Z"
+  "lastFetched": "2026-12-11T22:04:53.236Z"
 }
