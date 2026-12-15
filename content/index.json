@@ -1,6 +1,68 @@
 {
   "articles": [
     {
+      "slug": "salesforce-in-claude",
+      "title": "Bringing Salesforce into Claude",
+      "date": "December 15, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/salesforce-in-claude",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "assets/illustrations/salesforce-in-claude.svg",
+      "illustrationBg": "cactus",
+      "facets": {
+        "category": [
+          "Enterprise AI"
+        ],
+        "product": [
+          "Claude Enterprise"
+        ],
+        "usecase": [
+          "Sales"
+        ]
+      },
+      "subtitle": "Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.",
+      "authors": [],
+      "readingMinutes": 5,
+      "categoryUrl": "https://claude.com/blog/category/enterprise-ai",
+      "productUrl": "https://claude.com/solutions/enterprise",
+      "fetchedAt": "2026-09-15T16:11:50.589Z",
+      "translated": true,
+      "translatedTitle": "将 Salesforce 引入 Claude",
+      "translatedSubtitle": "通过我们全新的 Salesforce in Claude 插件，销售人员现在可以研究公司、准备电话、审查管道，并草拟 CRM 更新。",
+      "translatedAt": "2026-09-16T10:08:03.181Z",
+      "translateLang": "zh"
+    },
+    {
+      "slug": "claude-science-easier-to-use-and-share",
+      "title": "Making Claude Science easier to use and share",
+      "date": "December 15, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Researchers can now use Claude Science alongside their other projects and tools in Claude.",
+      "authors": [],
+      "readingMinutes": 4,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-15T22:04:37.295Z",
+      "translated": true,
+      "translatedTitle": "让 Claude Science 更易使用与共享",
+      "translatedSubtitle": "研究人员现在可以在 Claude 中将 Claude Science 与其他项目和工具搭配使用。",
+      "translatedAt": "2026-12-15T22:10:00.000Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "dont-let-infrastructure-slow-down-your-agent-build",
       "title": "Don't let infrastructure slow down your agent build",
       "date": "December 14, 2026",
@@ -2236,40 +2298,6 @@
       "productUrl": "https://claude.com/product/cowork",
       "fetchedAt": "2026-09-16T22:03:57.148Z",
       "translated": true
-    },
-    {
-      "slug": "salesforce-in-claude",
-      "title": "Bringing Salesforce into Claude",
-      "date": "September 15, 2026",
-      "category": "Product updates",
-      "url": "https://claude.com/resources/articles/salesforce-in-claude",
-      "inHero": false,
-      "heroIndex": -1,
-      "inGrid": true,
-      "illustration": "assets/illustrations/salesforce-in-claude.svg",
-      "illustrationBg": "cactus",
-      "facets": {
-        "category": [
-          "Enterprise AI"
-        ],
-        "product": [
-          "Claude Enterprise"
-        ],
-        "usecase": [
-          "Sales"
-        ]
-      },
-      "subtitle": "Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.",
-      "authors": [],
-      "readingMinutes": 5,
-      "categoryUrl": "https://claude.com/blog/category/enterprise-ai",
-      "productUrl": "https://claude.com/solutions/enterprise",
-      "fetchedAt": "2026-09-15T16:11:50.589Z",
-      "translated": true,
-      "translatedTitle": "将 Salesforce 引入 Claude",
-      "translatedSubtitle": "通过我们全新的 Salesforce in Claude 插件，销售人员现在可以研究公司、准备电话、审查管道，并草拟 CRM 更新。",
-      "translatedAt": "2026-09-16T10:08:03.181Z",
-      "translateLang": "zh"
     },
     {
       "slug": "building-an-ai-native-revenue-organization",
@@ -10358,5 +10386,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-12-15T00:11:49.583Z"
+  "lastFetched": "2026-12-15T22:04:45.323Z"
 }
