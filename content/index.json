@@ -1,6 +1,118 @@
 {
   "articles": [
     {
+      "slug": "dont-let-infrastructure-slow-down-your-agent-build",
+      "title": "Don't let infrastructure slow down your agent build",
+      "date": "December 14, 2026",
+      "category": "Best practices",
+      "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "heather",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "What to request before you build an enterprise AI agent: backend access, test data, an MCP gateway, an agent runtime, observability, and an evaluation harness.",
+      "authors": [],
+      "readingMinutes": 20,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-14T16:04:56.707Z",
+      "translated": true,
+      "translatedTitle": "别让基础设施拖慢你的 Agent 开发",
+      "translatedSubtitle": "构建企业级 AI Agent 之前该申请什么：后端访问、测试数据、MCP 网关、Agent 运行时、可观测性与评测框架。",
+      "translatedAt": "2026-12-15T00:15:03.646Z",
+      "translateLang": "zh"
+    },
+    {
+      "slug": "auto-model-router",
+      "title": "Introducing a model router for Claude Enterprise",
+      "date": "December 14, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/auto-model-router",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "A model router for the unified Claude experience, which brings chat and Cowork together, is available today in beta for Claude Enterprise.",
+      "authors": [],
+      "readingMinutes": 5,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-14T22:04:36.779Z",
+      "translated": true,
+      "translatedTitle": "为 Claude Enterprise 推出模型路由器",
+      "translatedSubtitle": "为统一的 Claude 体验（把聊天与 Cowork 整合到一起）打造的模型路由器，今天起在 Claude Enterprise 中以测试版形式提供。",
+      "translatedAt": "2026-12-15T00:15:03.646Z",
+      "translateLang": "zh"
+    },
+    {
+      "slug": "introducing-reseller-program",
+      "title": "Introducing the reseller program for the Claude Partner Network",
+      "date": "December 14, 2026",
+      "category": "Enterprise announcements",
+      "url": "https://claude.com/resources/articles/introducing-reseller-program",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "heather",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Anthropic's dedicated reseller program helps businesses work with authorized partners in their local languages and currencies.",
+      "authors": [],
+      "readingMinutes": 4,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-14T22:04:37.135Z",
+      "translated": true,
+      "translatedTitle": "推出 Claude 合作伙伴网络经销商计划",
+      "translatedSubtitle": "Anthropic 的经销商专项计划帮助企业与获得授权的本地合作伙伴合作，用本地语言和本地货币开展业务。",
+      "translatedAt": "2026-12-15T00:15:03.646Z",
+      "translateLang": "zh"
+    },
+    {
+      "slug": "make-widgets",
+      "title": "Make your own phone widgets with Claude",
+      "date": "December 14, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/make-widgets",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Available in beta on Pro, Max, and Ultra plans.",
+      "authors": [],
+      "readingMinutes": 4,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-14T22:04:37.535Z",
+      "translated": true,
+      "translatedTitle": "用 Claude 制作你自己的手机小组件",
+      "translatedSubtitle": "现在你可以在 iPhone 和 Android 上构建个人小组件，把最常查看的信息放在主屏幕上。",
+      "translatedAt": "2026-12-15T00:15:03.646Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "giving-defenders-the-advantage-in-the-ai-transition",
       "title": "Giving defenders the advantage in the AI transition",
       "date": "December 11, 2026",
@@ -10246,5 +10358,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-12-11T22:04:53.236Z"
+  "lastFetched": "2026-12-15T00:11:49.583Z"
 }

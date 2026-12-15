@@ -1,0 +1,23 @@
+{
+  "slug": "auto-model-router",
+  "title": "Introducing a model router for Claude Enterprise",
+  "date": "December 14, 2026",
+  "category": "Product updates",
+  "url": "https://claude.com/resources/articles/auto-model-router",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "",
+  "illustrationBg": "peach",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "A model router for the unified Claude experience, which brings chat and Cowork together, is available today in beta for Claude Enterprise.",
+  "authors": [],
+  "readingMinutes": 5,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-14T22:04:36.779Z"
+}

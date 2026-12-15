@@ -6,7 +6,35 @@
     <description>Anthropic Claude 官方博客的中文翻译</description>
     <atom:link href="https://fanyangyang.github.io/claude-blog-cn/rss.xml" rel="self" type="application/rss+xml"/>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 11 Dec 2026 22:06:24 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:15:07 GMT</lastBuildDate>
+    <item>
+      <title>别让基础设施拖慢你的 Agent 开发</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/dont-let-infrastructure-slow-down-your-agent-build/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/dont-let-infrastructure-slow-down-your-agent-build/</guid>
+      <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Best practices</category>
+    </item>
+    <item>
+      <title>为 Claude Enterprise 推出模型路由器</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/auto-model-router/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/auto-model-router/</guid>
+      <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Product updates</category>
+    </item>
+    <item>
+      <title>推出 Claude 合作伙伴网络经销商计划</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/introducing-reseller-program/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/introducing-reseller-program/</guid>
+      <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Enterprise announcements</category>
+    </item>
+    <item>
+      <title>用 Claude 制作你自己的手机小组件</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/make-widgets/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/make-widgets/</guid>
+      <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Product updates</category>
+    </item>
     <item>
       <title>在 AI 转型中让防御方占据优势</title>
       <link>https://fanyangyang.github.io/claude-blog-cn/posts/giving-defenders-the-advantage-in-the-ai-transition/</link>
