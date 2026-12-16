@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How the Claude Code team uses Artifacts — Claude Blog 中文翻译</title>
+  <meta name="description" content="How the Claude Code team uses short-term, or ephemeral artifacts, and living artifacts that provide lasting value and are maintained or connected to live data.">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="alternate" type="application/rss+xml" title="Claude Blog 中文翻译 RSS" href="/rss.xml">
+  
+</head>
+<body>
+<header class="article-topbar">
+  <div class="container article-topbar-inner">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Blog</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item breadcrumb-current"><span>How the Claude Code team uses Artifacts</span></li>
+      </ol>
+    </nav>
+    <div class="explore-dropdown" data-explore>
+      <button type="button" class="explore-toggle" data-explore-toggle aria-expanded="false" aria-haspopup="true">
+        <span>Explore here</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="explore-menu" data-explore-menu hidden>
+        <a class="explore-item" href="https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts" target="_blank" rel="noopener noreferrer">关于本页提问</a>
+        <button type="button" class="explore-item" data-copy-markdown>复制为 Markdown</button>
+        <a class="explore-item" href="/posts/how-the-claude-code-team-uses-artifacts/en.html">阅读英文原文 →</a>
+      </div>
+      <textarea class="u-sr-only" data-markdown-source readonly aria-hidden="true"># How the Claude Code team uses Artifacts
+
+How the Claude Code team uses short-term, or ephemeral artifacts, and living artifacts that provide lasting value and are maintained or connected to live data.
+
+今年 10 月，Claude Code 团队创建并分享了一个「项目追踪器」Artifact，里面记录了团队的总体目标、里程碑、负责人和规则。同一天，我们又让 Claude 做了一个 Artifact——一份会议简报，用来帮我们为项目的第一阶段做准备。那次会议之后，我们再没打开过那份会议简报，但项目追踪器却一直在更新和引用。它是一份活的真相来源。
+
+一个项目追踪器 Artifact，展示了团队的目标、里程碑、负责人和规则。在 Claude 动手做一个 Artifact 之前，我们会先问它：这个东西能保持多久的相关性。活的 Artifact——团队真正依赖的那种——需要有负责人维护，我们通常通过「例程」（routine，即 Claude 按计划运行的任务）把它交给 Claude 打理。而临时的 Artifact，下周就不会有人打开，不需要这种程度的关注。
+
+一个用于准备项目第一阶段的会议简报 Artifact。本文介绍我们团队会做的两类 Artifact、各自的示例、例程与实时数据如何让活的 Artifact 保持最新，以及在丢弃临时 Artifact 之前应该保留什么。
+
+## 先问：这个 Artifact 能保持多久的相关性
+
+[Artifact（在新标签页中打开）](https://claude.com/features/artifacts) 是 Claude 为你生成的任何东西，可以是一份文档、一个仪表盘、一个原型，或一个小型交互工具。虽然可以创建的 Artifact 类型很多，但我们发现它们通常分为两类：
+
+- **临时 Artifact**只在短期内有用，无人维护，随着时间推移被搁置。
+- **活的 Artifact**在很长时间内持续提供价值，会被频繁维护或接入实时数据，并被经常引用和查看。
+
+要快速判断一个 Artifact 属于哪一类，只需问一句：「这个 Artifact 能保持多久的相关性？」
+
+两类 Artifact 我们都会做很多，有时它们还会从一类演变成另一类。下表展示了它们的差异：
+
+临时 Artifact 与活的 Artifact 对比临时活的用途服务于某个时刻，比如一次会议或评审服务于持续进行的工作，比如一个项目或一次产品发布谁会打开你和少数几个人，只在那个时间点有人会持续回来看，哪怕只有你自己数据一份快照通过 Claude Data 实时获取，或由例程刷新，并显示最后刷新时间维护无指定负责人，或一个例程结束时机有人据此采取了行动该 Artifact 所支持的项目结束示例会议简报或页面、发布排期、评审简报、原型稿项目或计划追踪器、常设仪表盘、参考页面
+## 临时 Artifact 服务于短期目的
+
+我们创建临时 Artifact，通常只为一个短期目的，比如验证一个假设，或给评审人做一次简报。以下是几个例子：
+
+### 验证假设
+
+我们团队的一位工程师想搞清楚产品铺开时时间都花在了哪里。Claude 为此做了一个时间线 Artifact 帮他可视化。有些横条比其他的长得多，这让这位工程师提出了一个假设，但当他让 Claude 去验证时，结果证明假设不成立。
+
+这个 Artifact 在 Claude 验证假设时更新过一次，然后就到此为止了。
+
+一个时间线 Artifact，展示产品铺开过程中时间的分配情况。
+### 一个临时的汇总处
+
+10 月，我们邀请了一些 Claude Code 社区成员到办公室。我们希望直接听取用户如何使用 Claude Code，以及产品在哪些方面可以改进。当客人给出反馈时，我们让 Claude 把它们记进同一个 Artifact。到当晚结束时，所有反馈都按类别整理在同一处，我们得以识别出共同主题并着手推进。
+
+一个用于收集社区活动反馈的 Artifact。我们在 Claude Meetings（测试版）里的白板上也是同样的做法。当我们带着 Claude 加入通话时，会让它开一块白板，方便我们把正在进行的讨论可视化，并记录集体思路。白板往往会成为另一次工作会的原始素材，处理完之后就被我们丢弃。
+
+Claude Meetings（测试版）白板，在通话中可视化讨论内容。
+### 评审简报
+
+有时我们会让 Claude 做一个 Artifact，用来解释一批提交评审的改动。它会从基本原理出发介绍这些改动，面向的往往是几乎没有背景信息的评审人。这批改动合并之后，这个 Artifact 就被丢弃。
+
+一个可视化一批改动的评审简报。
+### Midput：介于输入与输出之间的产物
+
+我们的用户研究（UXR）团队把 Claude 在输入与输出之间产出的半成品称为「midput」。
+
+在软件开发中，输入通常是一个想法或假设，midput 是一个原型 Artifact，而输出则是一份正式的 CR——前提是原型站得住脚。
+
+一个帮助团队检验想法的原型 midput。在动手做一个设计选项很多的东西之前，我们团队的一位工程师让 Claude 把所有设计决策列进同一个 Artifact。每项决策都包含描述、示意图、示例，以及 Claude 给出的建议和支撑证据。
+
+第二天早上，这位工程师提交了自己的选择，在几处推翻了 Claude 的建议，随后 Claude 就开始在代码仓库里动手实现。midput 完成了它的使命，而这位工程师很喜欢这个格式，于是让 Claude 把它保存成一个 skill，方便日后重复运行。
+
+一个设计决策 Artifact，为每个选项附上 Claude 的建议，后来被保存为 skill。
+## 活的 Artifact 让人有理由回来
+
+有些 Artifact 只要其所支持的工作还在继续，就一直有用。下面每个例子都通过例程或连接器的实时数据保持最新。
+
+### 一份始终最新的文档
+
+当团队讨论某个项目或计划的进展时，他们会指向它的追踪器。他们用编号引用行动项，并在每周回顾中回链到它。Claude Tag 中的例程让它保持最新，我们记录每一次改动，因此能回溯事情随时间变化的历史。
+
+### 一个常设仪表盘
+
+产品发布时，我们的数据科学团队会用 Claude Data 做一个仪表盘 Artifact。仪表盘通过连接器拉取实时数据，方便我们跟踪 KPI 和趋势线。这个仪表盘 Artifact 成为团队了解该产品的参考，大家会不断回来看。当我们需要跟踪另一个指标时，就让 Claude 加上去。
+
+一个通过连接器拉取实时数据的常设仪表盘 Artifact。
+### 个人评审队列
+
+我们团队里一位要评审大量关键改动的工程师，维护着一个 Artifact，列出每一项等待他评审的改动。这个 Artifact 会展示每项改动的前后状态，甚至包括 UX 流程的小视频。Claude 通过定时任务（原称例程，处于研究预览阶段）让它保持最新。
+
+一个个人评审队列，展示每项改动的前后状态。
+### 让活的 Artifact 保持最新
+
+- **一个链接。**[每次发布更新（在新标签页中打开）](https://code.claude.com/docs/en/artifacts)都会在同一个 URL 上生成新版本，新的会话也可以更新已有的 Artifact。
+- **实时数据。**Artifact 可以在每次有人访问时[调用连接器（在新标签页中打开）](https://code.claude.com/docs/en/artifacts#pull-live-data-with-mcp-connectors)。默认情况下，这些调用使用每位查看者自己的连接器，而不是发布者的。
+- **存储数据。**Artifact 可以[在多次访问之间保存信息（在新标签页中打开）](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)，既可以是每位查看者私有的，也可以在队友之间共享。存储默认上限为 100MB。如果需要更多空间，我们建议使用独立的后端，并通过连接器暴露出来。
+- **定时任务（原称例程）。**你可以让[定时任务（在新标签页中打开）](https://code.claude.com/docs/en/routines)指向一个已经发布过的 Artifact，让它保持最新。请在[云端（在新标签页中打开）](https://code.claude.com/docs/en/claude-code-on-the-web)运行该例程，这样即使负责人的笔记本合上，它也能继续运行。
+
+上述大多功能在 Claude Code 以及 Web 和桌面端的 Claude 应用中均可使用（需付费套餐）。
+
+## 丢弃临时 Artifact 之前，先保存提示词或版式
+
+在上面列举的几个例子中，Artifact 的寿命有限，但我们保留了其中一部分，以便日后复用。
+
+那位让 Claude 把所有设计决策列进同一个 Artifact 的工程师（见「Midput」一节），把格式保存成了可以重复运行的 skill。一位用户研究员做了一个 Artifact 来探索开放式问卷的回答。它起初只是一份快照，但主题列表和筛选器值得保留，于是第二天他们就把它迁移进了团队长期使用的研究工具里。
+
+一个按主题探索开放式问卷回答的 Artifact。在你放手一个临时 Artifact 之前，先检查一下提示词或版式是否值得保留。
+
+## 开始使用
+
+要做一个 Artifact，直接让 Claude 做一个，并描述你想看到什么。拿到第一个版本之后，你可以用日常语言提出修改。
+
+如果你从没做过，可以从这里开始：
+
+复制`做一个 Artifact，展示[你想看到的内容]。`活的 Artifact 同样需要维护。有两种方式可以设置：
+
+- **连接器**在每次有人打开 Artifact 时引入[实时数据（在新标签页中打开）](https://code.claude.com/docs/en/artifacts#pull-live-data-with-mcp-connectors)。
+- **定时任务**让 Claude 按固定节奏[更新 Artifact（在新标签页中打开）](https://code.claude.com/docs/en/routines)。
+
+请求一个活的 Artifact，可以这样说：
+
+复制`做一个我团队每天都会用的 Artifact。从[连接器]拉取实时数据，并显示数据的最后刷新时间。`如果你的团队也在做 Artifact，欢迎告诉我们哪些你留下了、哪些丢掉了，以及我们怎样才能让 Artifact 对你和你的团队更有用。
+
+*感谢 Erik Olesund、Jane Leibrock、Celeste Ridlen、JB Lau、Euan Lau 和 Lily Zhao 允许我描述他们的工作，也感谢 Aleksandra Todorova、Addy Osmani 和 Lydia Hallie 的审阅。*
+
+*本博客中的所有图片仅作示意，不包含真实数据或信息。*</textarea>
+    </div>
+  </div>
+</header>
+<main class="main article-main">
+    <section class="hero-blog-post">
+      <div class="container hero-blog-post-contain">
+        <div class="hero-blog-post-layout">
+          <div class="hero-blog-post-content">
+            
+            <h1 class="article-title u-text-style-h1">How the Claude Code team uses Artifacts</h1>
+            <div class="hero-subtitle u-text-wrap-pretty"><p>How the Claude Code team uses short-term, or ephemeral artifacts, and living artifacts that provide lasting value and are maintained or connected to live data.</p></div>
+          </div>
+          <aside class="hero-blog-post-details" aria-label="Article details">
+            <ul class="hero-detail-list">
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 17C12.7761 17 13 17.2239 13 17.5C13 17.7761 12.7761 18 12.5 18H7.5C7.22386 18 7 17.7761 7 17.5C7 17.2239 7.22386 17 7.5 17H12.5ZM10 2C13.3137 2 16 4.68629 16 8C16 9.73776 15.2608 11.3033 14.0811 12.3984L13.8389 12.6113C13.3268 13.0382 13 13.5753 13 14.124V15.5C13 15.7761 12.7761 16 12.5 16H7.5C7.22386 16 7 15.7761 7 15.5V14.124C6.99998 13.6438 6.7495 13.1727 6.34375 12.7764L6.16113 12.6113C4.84147 11.5115 4 9.85368 4 8C4 4.68629 6.68629 2 10 2ZM10 3C7.23858 3 5 5.23858 5 8C5 9.5443 5.69948 10.9248 6.80078 11.8428L7.03711 12.0557C7.57356 12.5787 7.99998 13.2899 8 14.124V15H9.5V11.207L7.14648 8.85352L7.08203 8.77539C6.95387 8.58131 6.97562 8.31735 7.14648 8.14648C7.31735 7.97562 7.58131 7.95387 7.77539 8.08203L7.85352 8.14648L10 10.293L12.1465 8.14648L12.2246 8.08203C12.4187 7.95387 12.6827 7.97562 12.8535 8.14648C13.0244 8.31735 13.0461 8.58131 12.918 8.77539L12.8535 8.85352L10.5 11.207V15H12V14.124C12 13.1706 12.5575 12.3776 13.1992 11.8428L13.4004 11.665C14.3848 10.7513 15 9.44786 15 8C15 5.23858 12.7614 3 10 3Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Category</div>
+                  <div class="hero-detail-value u-text-style-body-3">Best practices</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13.5 3C13.7761 3 14 3.22386 14 3.5V4H16.5C17.3284 4 18 4.67157 18 5.5V14.5C18 15.3284 17.3284 16 16.5 16H3.5C2.67157 16 2 15.3284 2 14.5V5.5C2 4.67157 2.67157 4 3.5 4H6V3.5C6 3.22386 6.22386 3 6.5 3C6.77614 3 7 3.22386 7 3.5V4H13V3.5C13 3.22386 13.2239 3 13.5 3ZM3.5 5C3.22386 5 3 5.22386 3 5.5V14.5C3 14.7761 3.22386 15 3.5 15H16.5C16.7761 15 17 14.7761 17 14.5V5.5C17 5.22386 16.7761 5 16.5 5H14V5.5C14 5.77614 13.7761 6 13.5 6C13.2239 6 13 5.77614 13 5.5V5H7V5.5C7 5.77614 6.77614 6 6.5 6C6.22386 6 6 5.77614 6 5.5V5H3.5ZM13.1162 8.17969C13.293 7.96781 13.6083 7.93951 13.8203 8.11621C14.0322 8.29304 14.0605 8.60827 13.8838 8.82031L11.3838 11.8203C11.2939 11.9281 11.1627 11.9927 11.0225 11.999C10.8822 12.0053 10.7458 11.9528 10.6465 11.8535L9.0332 10.2402L6.88379 12.8203C6.70696 13.0322 6.39173 13.0605 6.17969 12.8838C5.96781 12.707 5.93951 12.3917 6.11621 12.1797L8.61621 9.17969L8.69043 9.10742C8.77188 9.0432 8.87221 9.00575 8.97754 9.00098C9.11781 8.99466 9.25422 9.04719 9.35352 9.14648L10.9658 10.7588L13.1162 8.17969Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Date</div>
+                  <div class="hero-detail-value u-text-style-body-3">December 16, 2026</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11.5 2C11.7761 2 12 2.22386 12 2.5C12 2.77614 11.7761 3 11.5 3H10.5V4.01953C12.0566 4.12942 13.4719 4.74753 14.582 5.70996L15.3037 4.98926C15.499 4.79436 15.8156 4.79412 16.0107 4.98926C16.2059 5.1844 16.2056 5.501 16.0107 5.69629L15.2891 6.41699C16.3542 7.64511 17 9.24674 17 11C17 14.866 13.866 18 10 18C6.13401 18 3 14.866 3 11C3 7.30217 5.86743 4.27597 9.5 4.01953V3H8.5C8.22386 3 8 2.77614 8 2.5C8 2.22386 8.22386 2 8.5 2H11.5ZM10 5C6.68629 5 4 7.68629 4 11C4 14.3137 6.68629 17 10 17C13.3137 17 16 14.3137 16 11C16 7.68629 13.3137 5 10 5ZM7.17188 8.17188C7.29007 8.05368 7.45914 8.0024 7.62305 8.03516H7.62695C7.62846 8.03541 7.63045 8.03566 7.63281 8.03613C7.63847 8.03729 7.64687 8.03982 7.65723 8.04199C7.67822 8.04638 7.70875 8.05315 7.74707 8.06152C7.82438 8.07842 7.93535 8.10307 8.07031 8.13574C8.34023 8.20109 8.7112 8.29808 9.11133 8.42383C9.51008 8.54915 9.94691 8.70603 10.3467 8.89258C10.7387 9.07552 11.132 9.30384 11.4141 9.58594C12.1951 10.367 12.1951 11.633 11.4141 12.4141C10.633 13.1951 9.36699 13.1951 8.58594 12.4141C8.30384 12.132 8.07552 11.7387 7.89258 11.3467C7.70603 10.9469 7.54915 10.5101 7.42383 10.1113C7.29808 9.7112 7.20109 9.34023 7.13574 9.07031C7.10307 8.93535 7.07842 8.82438 7.06152 8.74707C7.05315 8.70876 7.04638 8.67822 7.04199 8.65723C7.03982 8.64687 7.03729 8.63847 7.03613 8.63281C7.03566 8.63045 7.03541 8.62846 7.03516 8.62695V8.62305L7.02637 8.56055C7.01616 8.41702 7.06868 8.27507 7.17188 8.17188ZM8.37793 9.81152C8.49565 10.1861 8.63741 10.5779 8.79883 10.9238C8.96389 11.2775 9.13316 11.5472 9.29297 11.707C9.68349 12.0975 10.3165 12.0975 10.707 11.707C11.0975 11.3165 11.0975 10.6835 10.707 10.293C10.5472 10.1332 10.2775 9.96389 9.92383 9.79883C9.57792 9.63741 9.18607 9.49565 8.81152 9.37793C8.59583 9.31014 8.38783 9.25179 8.20215 9.20215C8.25179 9.38783 8.31014 9.59583 8.37793 9.81152Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Reading time</div>
+                  <div class="hero-detail-value u-text-style-body-3"><span>9</span> min</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 33 32" fill="none"><path d="M19.9047 4.26392C20.2002 3.93606 20.7077 3.90944 21.036 4.20455L29.036 11.4047L29.1485 11.5297C29.2466 11.6649 29.2999 11.8301 29.3 12C29.3 12.2266 29.2043 12.4436 29.036 12.5953L21.036 19.7954L20.9047 19.8907C20.5839 20.0792 20.1634 20.0233 19.9047 19.736C19.6463 19.4486 19.635 19.0243 19.8563 18.7251L19.9641 18.6048L26.4141 12.8H18.9C13.1565 12.8 8.50039 17.4566 8.50002 23.2001V26.4002L8.4844 26.5611C8.40996 26.9259 8.08677 27.2002 7.70002 27.2002C7.31328 27.2002 6.99009 26.9259 6.91565 26.5611L6.90002 26.4002V23.2001C6.90039 16.5729 12.2728 11.2 18.9 11.2H26.4141L19.9641 5.39519C19.6361 5.09956 19.6093 4.5922 19.9047 4.26392Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Share</div>
+                  <button type="button" class="hero-detail-value is-link hero-copy-link u-text-style-body-3 u-rich-text" data-copy-link data-copy-url="https://fanyangyang.github.io/claude-blog-cn/posts/how-the-claude-code-team-uses-artifacts/">Copy link</button>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="article-body-wrap">
+      <div class="container article-body-layout">
+        <div class="article-container">
+          <article class="article">
+            <div class="article-content u-rich-text">
+              <div data-readtime="content" class="u-rich-text-blog u-margin-trim w-richtext"><p class="">今年 10 月，Claude Code 团队创建并分享了一个「项目追踪器」Artifact，里面记录了团队的总体目标、里程碑、负责人和规则。同一天，我们又让 Claude 做了一个 Artifact——一份会议简报，用来帮我们为项目的第一阶段做准备。那次会议之后，我们再没打开过那份会议简报，但项目追踪器却一直在更新和引用。它是一份活的真相来源。</p><figure style="--media-natural-width:2240px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/e2fcc9186bdc2f2b2212997db50350b89891e7d3.png" width="2240" height="1400" alt="项目追踪器 Artifact 的截图" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"><figcaption>一个项目追踪器 Artifact，展示了团队的目标、里程碑、负责人和规则。</figcaption></figure><p class="">在 Claude 动手做一个 Artifact 之前，我们会先问它：这个东西能保持多久的相关性。活的 Artifact——团队真正依赖的那种——需要有负责人维护，我们通常通过「例程」（routine，即 Claude 按计划运行的任务）把它交给 Claude 打理。而临时的 Artifact，下周就不会有人打开，不需要这种程度的关注。</p><figure style="--media-natural-width:2240px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/4fa8c10794e03b1cc40a102c50116d676accedd5.png" width="2240" height="1400" alt="会议简报 Artifact 的截图" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"><figcaption>一个用于准备项目第一阶段的会议简报 Artifact。</figcaption></figure><p class="">本文介绍我们团队会做的两类 Artifact、各自的示例、例程与实时数据如何让活的 Artifact 保持最新，以及在丢弃临时 Artifact 之前应该保留什么。</p><h2 id="ask-how-long-an-artifact-will-stay-relevant">先问：这个 Artifact 能保持多久的相关性</h2><p class=""><a href="https://claude.com/features/artifacts" target="_blank" rel="noopener noreferrer">Artifact<span class="sr-only" lang="en" data-export-skip="">（在新标签页中打开）</span></a> 是 Claude 为你生成的任何东西，可以是一份文档、一个仪表盘、一个原型，或一个小型交互工具。虽然可以创建的 Artifact 类型很多，但我们发现它们通常分为两类：</p><ol><li><strong>临时 Artifact</strong>只在短期内有用，无人维护，随着时间推移被搁置。</li><li><strong>活的 Artifact</strong>在很长时间内持续提供价值，会被频繁维护或接入实时数据，并被经常引用和查看。</li></ol><p class="">要快速判断一个 Artifact 属于哪一类，只需问一句：「这个 Artifact 能保持多久的相关性？」</p><p class="">两类 Artifact 我们都会做很多，有时它们还会从一类演变成另一类。下表展示了它们的差异：</p><div class="DataTable-module-scss-module__1wNx5a__wrap DataTable-module-scss-module__1wNx5a__fullWidth DataTable-module-scss-module__1wNx5a__wide" data-article-wide="true"><div class="DataTable-module-scss-module__1wNx5a__scroll"><table class="DataTable-module-scss-module__1wNx5a__table"><caption class="sr-only">临时 Artifact 与活的 Artifact 对比</caption><thead><tr><th scope="col" class="DataTable-module-scss-module__1wNx5a__cell DataTable-module-scss-module__1wNx5a__headerCell text-body-2-serif"></th><th scope="col" class="DataTable-module-scss-module__1wNx5a__cell DataTable-module-scss-module__1wNx5a__headerCell text-body-2-serif"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">临时</span></th><th scope="col" class="DataTable-module-scss-module__1wNx5a__cell DataTable-module-scss-module__1wNx5a__headerCell text-body-2-serif"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">活的</span></th></tr></thead><tbody><tr><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">用途</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">服务于某个时刻，比如一次会议或评审</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">服务于持续进行的工作，比如一个项目或一次产品发布</span></td></tr><tr><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">谁会打开</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">你和少数几个人，只在那个时间点</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">有人会持续回来看，哪怕只有你自己</span></td></tr><tr><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">数据</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">一份快照</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">通过 Claude Data 实时获取，或由例程刷新，并显示最后刷新时间</span></td></tr><tr><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">维护</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">无</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">指定负责人，或一个例程</span></td></tr><tr><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">结束时机</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">有人据此采取了行动</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">该 Artifact 所支持的项目结束</span></td></tr><tr><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">示例</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">会议简报或页面、发布排期、评审简报、原型稿</span></td><td class="DataTable-module-scss-module__1wNx5a__cell text-body-3"><span class="DataTable-module-scss-module__1wNx5a__cellBlock">项目或计划追踪器、常设仪表盘、参考页面</span></td></tr></tbody></table></div></div><h2 id="ephemeral-artifacts-serve-a-short-term-purpose">临时 Artifact 服务于短期目的</h2><p class="">我们创建临时 Artifact，通常只为一个短期目的，比如验证一个假设，或给评审人做一次简报。以下是几个例子：</p><h3>验证假设</h3><p class="">我们团队的一位工程师想搞清楚产品铺开时时间都花在了哪里。Claude 为此做了一个时间线 Artifact 帮他可视化。有些横条比其他的长得多，这让这位工程师提出了一个假设，但当他让 Claude 去验证时，结果证明假设不成立。</p><p class="">这个 Artifact 在 Claude 验证假设时更新过一次，然后就到此为止了。</p><figure style="--media-natural-width:2240px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/16488e0498f9fab2ca3e1ad00c307e39734886ce.png" width="2240" height="1400" alt="时间线 Artifact 的截图" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"><figcaption>一个时间线 Artifact，展示产品铺开过程中时间的分配情况。</figcaption></figure><h3>一个临时的汇总处</h3><p class="">10 月，我们邀请了一些 Claude Code 社区成员到办公室。我们希望直接听取用户如何使用 Claude Code，以及产品在哪些方面可以改进。当客人给出反馈时，我们让 Claude 把它们记进同一个 Artifact。到当晚结束时，所有反馈都按类别整理在同一处，我们得以识别出共同主题并着手推进。</p><figure style="--media-natural-width:2240px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/1de8a379ee0c74915e9c8e2837d17fe96867002a.png" width="2240" height="1400" alt="活动反馈 Artifact 的截图" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"><figcaption>一个用于收集社区活动反馈的 Artifact。</figcaption></figure><p class="">我们在 Claude Meetings（测试版）里的白板上也是同样的做法。当我们带着 Claude 加入通话时，会让它开一块白板，方便我们把正在进行的讨论可视化，并记录集体思路。白板往往会成为另一次工作会的原始素材，处理完之后就被我们丢弃。</p><figure style="--media-natural-width:2240px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/f21c90d1f3eeefb1a55d530766ff18c6e48ad515.png" width="2240" height="1400" alt="可视化会议讨论的 Artifact 截图" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"><figcaption>Claude Meetings（测试版）白板，在通话中可视化讨论内容。</figcaption></figure><h3>评审简报</h3><p class="">有时我们会让 Claude 做一个 Artifact，用来解释一批提交评审的改动。它会从基本原理出发介绍这些改动，面向的往往是几乎没有背景信息的评审人。这批改动合并之后，这个 Artifact 就被丢弃。</p><figure style="--media-natural-width:2240px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/c62292ee8033878b1645ee41ef7d6e30e471820d.png" width="2240" height="1400" alt="评审简报 Artifact 的截图" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"><figcaption>一个可视化一批改动的评审简报。</figcaption></figure><h3>Midput：介于输入与输出之间的产物</h3><p class="">我们的用户研究（UXR）团队把 Claude 在输入与输出之间产出的半成品称为「midput」。</p><p class="">在软件开发中，输入通常是一个想法或假设，midput 是一个原型 Artifact，而输出则是一份正式的 CR——前提是原型站得住脚。</p><figure style="--media-natural-width:2240px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/7b5425dc4435ba6050e5108bf582102db2a034c0.png" width="2240" height="1400" alt="原型 Artifact 的截图" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"><figcaption>一个帮助团队检验想法的原型 midput。</figcaption></figure><p class="">在动手做一个设计选项很多的东西之前，我们团队的一位工程师让 Claude 把所有设计决策列进同一个 Artifact。每项决策都包含描述、示意图、示例，以及 Claude 给出的建议和支撑证据。</p><p class="">第二天早上，这位工程师提交了自己的选择，在几处推翻了 Claude 的建议，随后 Claude 就开始在代码仓库里动手实现。midput 完成了它的使命，而这位工程师很喜欢这个格式，于是让 Claude 把它保存成一个 skill，方便日后重复运行。</p><figure style="--media-natural-width:2240px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/7db1f577a6345349ad038086c92e769f23858891.png" width="2240" height="1400" alt="设计决策 Artifact 的截图" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"><figcaption>一个设计决策 Artifact，为每个选项附上 Claude 的建议，后来被保存为 skill。</figcaption></figure><h2 id="living-artifacts-give-people-a-reason-to-come-back">活的 Artifact 让人有理由回来</h2><p class="">有些 Artifact 只要其所支持的工作还在继续，就一直有用。下面每个例子都通过例程或连接器的实时数据保持最新。</p><h3>一份始终最新的文档</h3><p class="">当团队讨论某个项目或计划的进展时，他们会指向它的追踪器。他们用编号引用行动项，并在每周回顾中回链到它。Claude Tag 中的例程让它保持最新，我们记录每一次改动，因此能回溯事情随时间变化的历史。</p><h3>一个常设仪表盘</h3><p class="">产品发布时，我们的数据科学团队会用 Claude Data 做一个仪表盘 Artifact。仪表盘通过连接器拉取实时数据，方便我们跟踪 KPI 和趋势线。这个仪表盘 Artifact 成为团队了解该产品的参考，大家会不断回来看。当我们需要跟踪另一个指标时，就让 Claude 加上去。</p><figure style="--media-natural-width:2240px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/55ab6a2765a9e474685bcdbf444ab83bc56f6436.png" width="2240" height="1400" alt="常设仪表盘 Artifact 的截图" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"><figcaption>一个通过连接器拉取实时数据的常设仪表盘 Artifact。</figcaption></figure><h3>个人评审队列</h3><p class="">我们团队里一位要评审大量关键改动的工程师，维护着一个 Artifact，列出每一项等待他评审的改动。这个 Artifact 会展示每项改动的前后状态，甚至包括 UX 流程的小视频。Claude 通过定时任务（原称例程，处于研究预览阶段）让它保持最新。</p><figure style="--media-natural-width:2240px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/c672828e7f12748d0e91474c9fb1db135c35bfad.png" width="2240" height="1400" alt="个人评审 Artifact 的截图" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"><figcaption>一个个人评审队列，展示每项改动的前后状态。</figcaption></figure><h3>让活的 Artifact 保持最新</h3><ul><li><strong>一个链接。</strong><a href="https://code.claude.com/docs/en/artifacts" target="_blank" rel="noopener noreferrer">每次发布更新<span class="sr-only" lang="en" data-export-skip="">（在新标签页中打开）</span></a>都会在同一个 URL 上生成新版本，新的会话也可以更新已有的 Artifact。</li><li><strong>实时数据。</strong>Artifact 可以在每次有人访问时<a href="https://code.claude.com/docs/en/artifacts#pull-live-data-with-mcp-connectors" target="_blank" rel="noopener noreferrer">调用连接器<span class="sr-only" lang="en" data-export-skip="">（在新标签页中打开）</span></a>。默认情况下，这些调用使用每位查看者自己的连接器，而不是发布者的。</li><li><strong>存储数据。</strong>Artifact 可以<a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them" target="_blank" rel="noopener noreferrer">在多次访问之间保存信息<span class="sr-only" lang="en" data-export-skip="">（在新标签页中打开）</span></a>，既可以是每位查看者私有的，也可以在队友之间共享。存储默认上限为 100MB。如果需要更多空间，我们建议使用独立的后端，并通过连接器暴露出来。</li><li><strong>定时任务（原称例程）。</strong>你可以让<a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener noreferrer">定时任务<span class="sr-only" lang="en" data-export-skip="">（在新标签页中打开）</span></a>指向一个已经发布过的 Artifact，让它保持最新。请在<a href="https://code.claude.com/docs/en/claude-code-on-the-web" target="_blank" rel="noopener noreferrer">云端<span class="sr-only" lang="en" data-export-skip="">（在新标签页中打开）</span></a>运行该例程，这样即使负责人的笔记本合上，它也能继续运行。</li></ul><p class="">上述大多功能在 Claude Code 以及 Web 和桌面端的 Claude 应用中均可使用（需付费套餐）。</p><h2 id="before-you-discard-an-ephemeral-artifact-save-the-prompt-or-layout">丢弃临时 Artifact 之前，先保存提示词或版式</h2><p class="">在上面列举的几个例子中，Artifact 的寿命有限，但我们保留了其中一部分，以便日后复用。</p><p class="">那位让 Claude 把所有设计决策列进同一个 Artifact 的工程师（见「Midput」一节），把格式保存成了可以重复运行的 skill。一位用户研究员做了一个 Artifact 来探索开放式问卷的回答。它起初只是一份快照，但主题列表和筛选器值得保留，于是第二天他们就把它迁移进了团队长期使用的研究工具里。</p><figure style="--media-natural-width:2240px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/38486f8517bb2bebcf4c164c28c07a7aeed274e5.png" width="2240" height="1400" alt="问卷探索 Artifact 的截图" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"><figcaption>一个按主题探索开放式问卷回答的 Artifact。</figcaption></figure><p class="">在你放手一个临时 Artifact 之前，先检查一下提示词或版式是否值得保留。</p><h2 id="getting-started">开始使用</h2><p class="">要做一个 Artifact，直接让 Claude 做一个，并描述你想看到什么。拿到第一个版本之后，你可以用日常语言提出修改。</p><p class="">如果你从没做过，可以从这里开始：</p><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy" aria-label="复制代码">复制<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="_base-module-scss-module__SsgDWW__vector" aria-hidden="true"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-typescript">做一个 Artifact，展示[你想看到的内容]。</code></pre></div><p class="">活的 Artifact 同样需要维护。有两种方式可以设置：</p><ul><li><strong>连接器</strong>在每次有人打开 Artifact 时引入<a href="https://code.claude.com/docs/en/artifacts#pull-live-data-with-mcp-connectors" target="_blank" rel="noopener noreferrer">实时数据<span class="sr-only" lang="en" data-export-skip="">（在新标签页中打开）</span></a>。</li><li><strong>定时任务</strong>让 Claude 按固定节奏<a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener noreferrer">更新 Artifact<span class="sr-only" lang="en" data-export-skip="">（在新标签页中打开）</span></a>。</li></ul><p class="">请求一个活的 Artifact，可以这样说：</p><div class="CodeBlock-module-scss-module__aqLerq__block" data-cta-ignore=""><button class="Button-module-scss-module__1SItCG__button Button-module-scss-module__1SItCG__variant-secondary Button-module-scss-module__1SItCG__size-small Button-module-scss-module__1SItCG__hasTrailingIcon text-caption CodeBlock-module-scss-module__aqLerq__copy" aria-label="复制代码">复制<span class="Button-module-scss-module__1SItCG__icon"><div class="_base-module-scss-module__SsgDWW__wrapper" style="width:16px;height:16px"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="_base-module-scss-module__SsgDWW__vector" aria-hidden="true"><path d="M12.5 3C13.3284 3 14 3.67157 14 4.5V6H15.5C16.3284 6 17 6.67157 17 7.5V15.5C17 16.3284 16.3284 17 15.5 17H7.5C6.67157 17 6 16.3284 6 15.5V14H4.5C3.67157 14 3 13.3284 3 12.5V4.5C3 3.67157 3.67157 3 4.5 3H12.5ZM14 12.5C14 13.3284 13.3284 14 12.5 14H7V15.5C7 15.7761 7.22386 16 7.5 16H15.5C15.7761 16 16 15.7761 16 15.5V7.5C16 7.22386 15.7761 7 15.5 7H14V12.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V12.5C4 12.7761 4.22386 13 4.5 13H12.5C12.7761 13 13 12.7761 13 12.5V4.5C13 4.22386 12.7761 4 12.5 4H4.5Z"></path></svg></div></span></button><pre class="CodeBlock-module-scss-module__aqLerq__pre"><code class="CodeBlock-module-scss-module__aqLerq__code language-text">做一个我团队每天都会用的 Artifact。从[连接器]拉取实时数据，并显示数据的最后刷新时间。</code></pre></div><p class="">如果你的团队也在做 Artifact，欢迎告诉我们哪些你留下了、哪些丢掉了，以及我们怎样才能让 Artifact 对你和你的团队更有用。</p><p class=""><em>感谢 Erik Olesund、Jane Leibrock、Celeste Ridlen、JB Lau、Euan Lau 和 Lily Zhao 允许我描述他们的工作，也感谢 Aleksandra Todorova、Addy Osmani 和 Lydia Hallie 的审阅。</em></p><p class=""><em>本博客中的所有图片仅作示意，不包含真实数据或信息。</em></p></div>
+            </div>
+            <footer class="article-footer">
+              <hr>
+              <p><a href="https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts" target="_blank">查看原文</a> · 翻译由 AI 生成，如有不准确之处请以原文为准</p>
+              <p><a href="/">← 返回首页</a></p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+<footer class="footer">
+    <div class="container">
+      <p>内容来自 <a href="https://claude.com/blog" target="_blank">Claude Blog</a> · 翻译由 AI 生成 · <a href="https://github.com/fanyangyang/claude-blog-cn" target="_blank">GitHub 仓库</a></p>
+      <p class="footer-meta">最后更新：2026/12/17 02:52:49</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function copyText(text, btn, okLabel) {
+        var original = btn.textContent;
+        function done(ok) {
+          btn.textContent = ok ? (okLabel || 'Copied!') : original;
+          setTimeout(function () { btn.textContent = original; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(true); } catch (e) { done(false); }
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll('[data-explore]').forEach(function (root) {
+        var toggle = root.querySelector('[data-explore-toggle]');
+        var menu = root.querySelector('[data-explore-menu]');
+        if (!toggle || !menu) return;
+        toggle.addEventListener('click', function () {
+          var open = menu.hasAttribute('hidden');
+          if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!root.contains(e.target)) {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        var mdBtn = root.querySelector('[data-copy-markdown]');
+        var src = root.querySelector('[data-markdown-source]');
+        if (mdBtn && src) {
+          mdBtn.addEventListener('click', function () {
+            copyText(src.value, mdBtn, 'Copied!');
+          });
+        }
+      });
+      document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var url = btn.getAttribute('data-copy-url') || window.location.href;
+          copyText(url, btn, 'Copied!');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "slug": "connect-plugins-with-claude-account",
+  "title": "Let users sign up and connect to your plugin with their Claude account",
+  "date": "December 16, 2026",
+  "category": "Product updates",
+  "url": "https://claude.com/resources/articles/connect-plugins-with-claude-account",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "",
+  "illustrationBg": "peach",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "Developers can now add Claude as a sign in option for their plugin. Available today in beta.",
+  "authors": [],
+  "readingMinutes": 3,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-16T18:19:40.592Z"
+}

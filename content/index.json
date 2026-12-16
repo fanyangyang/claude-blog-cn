@@ -1,6 +1,78 @@
 {
   "articles": [
     {
+      "slug": "how-the-claude-code-team-uses-artifacts",
+      "title": "How the Claude Code team uses Artifacts",
+      "date": "December 16, 2026",
+      "category": "Best practices",
+      "url": "https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "gray",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "How the Claude Code team uses short-term, or ephemeral artifacts, and living artifacts that provide lasting value and are maintained or connected to live data.",
+      "authors": [],
+      "readingMinutes": 9,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-16T18:52:41.834Z",
+      "translated": true
+    },
+    {
+      "slug": "connect-plugins-with-claude-account",
+      "title": "Let users sign up and connect to your plugin with their Claude account",
+      "date": "December 16, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/connect-plugins-with-claude-account",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "peach",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Developers can now add Claude as a sign in option for their plugin. Available today in beta.",
+      "authors": [],
+      "readingMinutes": 3,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-16T18:52:41.890Z",
+      "translated": true
+    },
+    {
+      "slug": "claude-for-microsoft-365-enterprise",
+      "title": "Advancing Claude for Microsoft 365",
+      "date": "December 16, 2026",
+      "category": "Product updates",
+      "url": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "",
+      "illustrationBg": "cactus",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Claude for Outlook is now generally available on all paid plans, joining Claude for Excel, PowerPoint, and Word.",
+      "authors": [],
+      "readingMinutes": 3,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-16T18:52:41.946Z",
+      "translated": true
+    },
+    {
       "slug": "salesforce-in-claude",
       "title": "Bringing Salesforce into Claude",
       "date": "December 15, 2026",
@@ -824,7 +896,7 @@
     },
     {
       "slug": "j-crew-style-advisor-with-claude",
-      "title": "J. Crew brings its signature approach to styling to life with Claude",
+      "title": "J.Crew brings its signature approach to styling to life with Claude",
       "date": "November 12, 2026",
       "category": "Enterprise announcements",
       "url": "https://claude.com/resources/articles/j-crew-style-advisor-with-claude",
@@ -10386,5 +10458,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-12-16T10:23:21.857Z"
+  "lastFetched": "2026-12-16T18:52:49.753Z"
 }

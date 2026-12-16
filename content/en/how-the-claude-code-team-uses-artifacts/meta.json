@@ -1,0 +1,23 @@
+{
+  "slug": "how-the-claude-code-team-uses-artifacts",
+  "title": "How the Claude Code team uses Artifacts",
+  "date": "December 16, 2026",
+  "category": "Best practices",
+  "url": "https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "",
+  "illustrationBg": "gray",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "How the Claude Code team uses short-term, or ephemeral artifacts, and living artifacts that provide lasting value and are maintained or connected to live data.",
+  "authors": [],
+  "readingMinutes": 9,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-16T18:19:39.973Z"
+}
