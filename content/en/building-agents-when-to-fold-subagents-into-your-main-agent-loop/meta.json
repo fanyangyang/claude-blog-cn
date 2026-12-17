@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/building-agents-when-to-fold-subagents-into-your-main-agent-loop.svg",
   "illustrationBg": "cactus",
   "facets": {
     "category": [],

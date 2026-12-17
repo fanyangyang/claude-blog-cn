@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/jpmorganchase-expands-claude-code.svg",
   "illustrationBg": "cactus",
   "facets": {
     "category": [],

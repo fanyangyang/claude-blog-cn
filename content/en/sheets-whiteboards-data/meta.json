@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/sheets-whiteboards-data.svg",
   "illustrationBg": "peach",
   "facets": {
     "category": [],

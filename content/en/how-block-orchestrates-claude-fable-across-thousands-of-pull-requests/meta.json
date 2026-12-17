@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/how-block-orchestrates-claude-fable-across-thousands-of-pull-requests.svg",
   "illustrationBg": "peach",
   "facets": {
     "category": [],

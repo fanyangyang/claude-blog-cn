@@ -7,8 +7,8 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
-  "illustrationBg": "heather",
+  "illustration": "assets/illustrations/dont-let-infrastructure-slow-down-your-agent-build.svg",
+  "illustrationBg": "peach",
   "facets": {
     "category": [],
     "product": [],

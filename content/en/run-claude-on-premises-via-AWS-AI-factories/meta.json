@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/run-claude-on-premises-via-AWS-AI-factories.svg",
   "illustrationBg": "cactus",
   "facets": {
     "category": [],

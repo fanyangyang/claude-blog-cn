@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/message-threads.svg",
   "illustrationBg": "peach",
   "facets": {
     "category": [],

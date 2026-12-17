@@ -7,8 +7,8 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
-  "illustrationBg": "peach",
+  "illustration": "assets/illustrations/zero-data-retention-with-enterprise-frontier-safeguards.svg",
+  "illustrationBg": "gray",
   "facets": {
     "category": [],
     "product": [],

@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/hcltech-joins-claude-partner-network.svg",
   "illustrationBg": "heather",
   "facets": {
     "category": [],

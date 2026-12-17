@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/introducing-reseller-program.svg",
   "illustrationBg": "heather",
   "facets": {
     "category": [],

@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/understanding-the-business-value-of-claude-code.svg",
   "illustrationBg": "gray",
   "facets": {
     "category": [],

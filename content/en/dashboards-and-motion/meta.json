@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/dashboards-and-motion.svg",
   "illustrationBg": "peach",
   "facets": {
     "category": [],

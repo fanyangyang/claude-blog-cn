@@ -7,8 +7,8 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
-  "illustrationBg": "peach",
+  "illustration": "assets/illustrations/self-hosted-claude-managed-agents.svg",
+  "illustrationBg": "cactus",
   "facets": {
     "category": [],
     "product": [],

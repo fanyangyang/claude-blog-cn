@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/claude-now-works-in-google-docs-sheets-and-slides.svg",
   "illustrationBg": "peach",
   "facets": {
     "category": [

@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/claude-mythos-5-2-in-aws-govcloud.svg",
   "illustrationBg": "peach",
   "facets": {
     "category": [],

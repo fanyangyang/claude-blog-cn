@@ -560,6 +560,15 @@ function illustrationExtension(url) {
   return ext && /^\.[a-z0-9]{2,5}$/.test(ext) ? ext : '.svg';
 }
 
+// The search API used to expose `illustration` as a plain URL string; it now
+// returns an object ({ url, svgFile, ... }). Normalise both shapes to a URL
+// string so callers never hand a non-string to `new URL()`.
+function normalizeIllustrationUrl(value) {
+  if (!value) return '';
+  if (typeof value === 'string') return value;
+  return value.url || value.svgFile || '';
+}
+
 /* ===== New site (Next.js /resources/articles) =====
  * claude.com/blog was migrated to /resources/articles, a Next.js app.
  * Listing data comes from the JSON search API; article pages use a new
@@ -636,7 +645,7 @@ function extractNewListingFromApi(payload) {
       inHero: false,
       inGrid: true,
       heroIndex: -1,
-      illustrationUrl: item.illustration || '',
+      illustrationUrl: normalizeIllustrationUrl(item.illustration),
       illustrationBg: item.illustrationBackground || '',
       facets: {
         category: Array.isArray(item.categorySlugs) ? item.categorySlugs : (category ? [category] : []),
@@ -669,7 +678,7 @@ function isNewSiteArticle(html) {
 const illoStats = { downloaded: 0, skipped: 0, failed: 0 };
 
 async function downloadIllustration(slug, url) {
-  if (!url) return '';
+  if (!url || typeof url !== 'string') return '';
   const ext = illustrationExtension(url);
   const fileName = `${slug}${ext}`;
   const dest = path.join(ILLUSTRATION_DIR, fileName);

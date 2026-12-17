@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/j-crew-style-advisor-with-claude.svg",
   "illustrationBg": "heather",
   "facets": {
     "category": [],

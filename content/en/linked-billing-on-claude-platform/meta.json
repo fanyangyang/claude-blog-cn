@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/linked-billing-on-claude-platform.svg",
   "illustrationBg": "peach",
   "facets": {
     "category": [],

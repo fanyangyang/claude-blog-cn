@@ -7,8 +7,8 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
-  "illustrationBg": "peach",
+  "illustration": "assets/illustrations/microsoft-purview-sensitivity-labels.svg",
+  "illustrationBg": "heather",
   "facets": {
     "category": [],
     "product": [],

@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/connect-plugins-with-claude-account.svg",
   "illustrationBg": "peach",
   "facets": {
     "category": [],

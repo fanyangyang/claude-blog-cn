@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/how-anthropics-engineers-turn-ideas-into-ai-agents.svg",
   "illustrationBg": "cactus",
   "facets": {
     "category": [],

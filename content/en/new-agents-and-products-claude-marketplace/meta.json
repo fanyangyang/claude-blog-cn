@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/new-agents-and-products-claude-marketplace.svg",
   "illustrationBg": "peach",
   "facets": {
     "category": [],

@@ -7,8 +7,8 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
-  "illustrationBg": "peach",
+  "illustration": "assets/illustrations/skills-over-mcp-tasks-and-more.svg",
+  "illustrationBg": "heather",
   "facets": {
     "category": [],
     "product": [],

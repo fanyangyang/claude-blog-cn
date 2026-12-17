@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/claude-duet-waitlist-lifted.svg",
   "illustrationBg": "heather",
   "facets": {
     "category": [],

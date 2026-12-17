@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/claude-duet-safety-privacy-and-security.svg",
   "illustrationBg": "peach",
   "facets": {
     "category": [],

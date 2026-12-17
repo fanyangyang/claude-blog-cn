@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/claude-models-on-google-cloud-anthropic-managed.svg",
   "illustrationBg": "gray",
   "facets": {
     "category": [],

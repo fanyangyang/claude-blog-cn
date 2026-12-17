@@ -7,8 +7,8 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
-  "illustrationBg": "peach",
+  "illustration": "assets/illustrations/claude-tag-generally-available-in-slack.svg",
+  "illustrationBg": "cactus",
   "facets": {
     "category": [],
     "product": [],

@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/building-always-on-agents.svg",
   "illustrationBg": "gray",
   "facets": {
     "category": [],

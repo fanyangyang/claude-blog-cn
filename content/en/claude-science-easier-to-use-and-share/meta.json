@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/claude-science-easier-to-use-and-share.svg",
   "illustrationBg": "peach",
   "facets": {
     "category": [],

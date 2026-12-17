@@ -7,8 +7,8 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
-  "illustrationBg": "peach",
+  "illustration": "assets/illustrations/make-widgets.svg",
+  "illustrationBg": "gray",
   "facets": {
     "category": [],
     "product": [],

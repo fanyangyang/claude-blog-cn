@@ -9,7 +9,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/how-the-claude-code-team-uses-artifacts.svg",
       "illustrationBg": "gray",
       "facets": {
         "category": [],
@@ -33,7 +33,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/connect-plugins-with-claude-account.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -57,7 +57,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-for-microsoft-365-enterprise.svg",
       "illustrationBg": "cactus",
       "facets": {
         "category": [],
@@ -115,7 +115,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-science-easier-to-use-and-share.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -143,8 +143,8 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
-      "illustrationBg": "heather",
+      "illustration": "assets/illustrations/dont-let-infrastructure-slow-down-your-agent-build.svg",
+      "illustrationBg": "peach",
       "facets": {
         "category": [],
         "product": [],
@@ -171,7 +171,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/auto-model-router.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -199,7 +199,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/introducing-reseller-program.svg",
       "illustrationBg": "heather",
       "facets": {
         "category": [],
@@ -227,8 +227,8 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
-      "illustrationBg": "peach",
+      "illustration": "assets/illustrations/make-widgets.svg",
+      "illustrationBg": "gray",
       "facets": {
         "category": [],
         "product": [],
@@ -255,7 +255,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/giving-defenders-the-advantage-in-the-ai-transition.svg",
       "illustrationBg": "cactus",
       "facets": {
         "category": [],
@@ -283,7 +283,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-duet-waitlist-lifted.svg",
       "illustrationBg": "heather",
       "facets": {
         "category": [],
@@ -311,8 +311,8 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
-      "illustrationBg": "peach",
+      "illustration": "assets/illustrations/async-tools.svg",
+      "illustrationBg": "cactus",
       "facets": {
         "category": [],
         "product": [],
@@ -339,7 +339,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/explore-artifacts.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -367,8 +367,8 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
-      "illustrationBg": "peach",
+      "illustration": "assets/illustrations/microsoft-purview-sensitivity-labels.svg",
+      "illustrationBg": "heather",
       "facets": {
         "category": [],
         "product": [],
@@ -395,7 +395,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/intuit-quickbooks-in-claude.svg",
       "illustrationBg": "heather",
       "facets": {
         "category": [],
@@ -423,8 +423,8 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
-      "illustrationBg": "peach",
+      "illustration": "assets/illustrations/claude-tag-generally-available-in-slack.svg",
+      "illustrationBg": "cactus",
       "facets": {
         "category": [],
         "product": [],
@@ -451,8 +451,8 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
-      "illustrationBg": "peach",
+      "illustration": "assets/illustrations/workload-authorization-grant.svg",
+      "illustrationBg": "gray",
       "facets": {
         "category": [],
         "product": [],
@@ -479,7 +479,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/how-anthropics-engineers-turn-ideas-into-ai-agents.svg",
       "illustrationBg": "cactus",
       "facets": {
         "category": [],
@@ -507,7 +507,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/understanding-the-business-value-of-claude-code.svg",
       "illustrationBg": "gray",
       "facets": {
         "category": [],
@@ -535,7 +535,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/new-ways-to-build-with-claude-on-aws.svg",
       "illustrationBg": "heather",
       "facets": {
         "category": [],
@@ -563,7 +563,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-managed-agents-for-amazon-bedrock.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -591,7 +591,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/run-claude-on-premises-via-AWS-AI-factories.svg",
       "illustrationBg": "cactus",
       "facets": {
         "category": [],
@@ -619,7 +619,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-mythos-5-2-in-aws-govcloud.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -647,8 +647,8 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
-      "illustrationBg": "peach",
+      "illustration": "assets/illustrations/claude-projects-beta-on-team-and-enterprise.svg",
+      "illustrationBg": "gray",
       "facets": {
         "category": [],
         "product": [],
@@ -675,8 +675,8 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
-      "illustrationBg": "peach",
+      "illustration": "assets/illustrations/install-as-app.svg",
+      "illustrationBg": "cactus",
       "facets": {
         "category": [],
         "product": [],
@@ -703,8 +703,8 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
-      "illustrationBg": "peach",
+      "illustration": "assets/illustrations/skills-over-mcp-tasks-and-more.svg",
+      "illustrationBg": "heather",
       "facets": {
         "category": [],
         "product": [],
@@ -731,7 +731,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data.svg",
       "illustrationBg": "cactus",
       "facets": {
         "category": [],
@@ -755,8 +755,8 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
-      "illustrationBg": "peach",
+      "illustration": "assets/illustrations/zero-data-retention-with-enterprise-frontier-safeguards.svg",
+      "illustrationBg": "gray",
       "facets": {
         "category": [],
         "product": [],
@@ -779,7 +779,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/enterprise-guide-to-securing-coding-agents.svg",
       "illustrationBg": "cactus",
       "facets": {
         "category": [],
@@ -803,7 +803,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/introducing-claude-ship.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -827,7 +827,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/linked-billing-on-claude-platform.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -855,7 +855,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-tag-guide-for-startups.svg",
       "illustrationBg": "heather",
       "facets": {
         "category": [],
@@ -879,7 +879,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/building-always-on-agents.svg",
       "illustrationBg": "gray",
       "facets": {
         "category": [],
@@ -903,7 +903,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/j-crew-style-advisor-with-claude.svg",
       "illustrationBg": "heather",
       "facets": {
         "category": [],
@@ -927,8 +927,8 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
-      "illustrationBg": "peach",
+      "illustration": "assets/illustrations/self-hosted-claude-managed-agents.svg",
+      "illustrationBg": "cactus",
       "facets": {
         "category": [],
         "product": [],
@@ -951,7 +951,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-for-manufacturing.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -975,8 +975,8 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
-      "illustrationBg": "peach",
+      "illustration": "assets/illustrations/claude-meetings.svg",
+      "illustrationBg": "gray",
       "facets": {
         "category": [],
         "product": [],
@@ -999,7 +999,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work.svg",
       "illustrationBg": "cactus",
       "facets": {
         "category": [],
@@ -1023,7 +1023,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/interactive-connectors-full-tool.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1051,7 +1051,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/how-curative-is-building-a-national-provider-network-with-agents-on-claude.svg",
       "illustrationBg": "heather",
       "facets": {
         "category": [],
@@ -1079,7 +1079,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1107,7 +1107,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/sheets-whiteboards-data.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1135,7 +1135,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/jpmorganchase-expands-claude-code.svg",
       "illustrationBg": "cactus",
       "facets": {
         "category": [],
@@ -1160,7 +1160,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/introducing-personal-finance-in-claude.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1188,7 +1188,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-enterprise-security-updates.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1216,7 +1216,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/new-agents-and-products-claude-marketplace.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1244,7 +1244,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/message-threads.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1272,7 +1272,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/introducing-artifacts-for-legal-work.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1296,7 +1296,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/smart-reports-surveys-pooled-budgets.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1324,7 +1324,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/idc-brings-quanta-into-claude-and-adopts-claude-across-the-company.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1384,7 +1384,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/how-to-manage-costs-and-demonstrate-roi-for-claude-code-on-google-cloud.svg",
       "illustrationBg": "gray",
       "facets": {
         "category": [],
@@ -1412,7 +1412,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/expanding-claude-for-nonprofits.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1440,7 +1440,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/unified-claude-enterprise.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1468,7 +1468,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-duet-safety-privacy-and-security.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1494,7 +1494,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/building-agents-when-to-fold-subagents-into-your-main-agent-loop.svg",
       "illustrationBg": "cactus",
       "facets": {
         "category": [],
@@ -1518,7 +1518,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-models-on-google-cloud-anthropic-managed.svg",
       "illustrationBg": "gray",
       "facets": {
         "category": [],
@@ -1546,7 +1546,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/hcltech-joins-claude-partner-network.svg",
       "illustrationBg": "heather",
       "facets": {
         "category": [],
@@ -1572,7 +1572,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-duet.svg",
       "illustrationBg": "heather",
       "facets": {
         "category": [],
@@ -1600,7 +1600,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-security-now-scans-continuously-and-tracks-fixes.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1626,7 +1626,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/how-an-anthropic-japan-business-development-representative-runs-his-day.svg",
       "illustrationBg": "heather",
       "facets": {
         "category": [],
@@ -1650,7 +1650,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/code-review-is-now-generally-available.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1674,7 +1674,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/agent-observability-on-the-claude-platform.svg",
       "illustrationBg": "",
       "facets": {
         "category": [],
@@ -1698,7 +1698,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/uber-s-ciso-on-building-an-insider-threat-program-for-ai.svg",
       "illustrationBg": "cactus",
       "facets": {
         "category": [],
@@ -1722,7 +1722,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/how-block-orchestrates-claude-fable-across-thousands-of-pull-requests.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1750,7 +1750,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/dashboards-and-motion.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [],
@@ -1778,7 +1778,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/claude-now-works-in-google-docs-sheets-and-slides.svg",
       "illustrationBg": "peach",
       "facets": {
         "category": [
@@ -1810,7 +1810,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases.svg",
       "illustrationBg": "heather",
       "facets": {
         "category": [
@@ -1840,7 +1840,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/were-expanding-the-claude-startups-program-to-help-founders-build.svg",
       "illustrationBg": "cactus",
       "facets": {
         "category": [
@@ -4426,7 +4426,7 @@
       "inHero": false,
       "heroIndex": -1,
       "inGrid": true,
-      "illustration": "",
+      "illustration": "assets/illustrations/how-anthropics-marketing-operations-team-uses-claude-to-automate-reporting-and-campaign-builds.svg",
       "illustrationBg": "heather",
       "facets": {
         "category": [],
@@ -10458,5 +10458,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-12-16T18:52:49.753Z"
+  "lastFetched": "2026-12-17T04:06:06.688Z"
 }

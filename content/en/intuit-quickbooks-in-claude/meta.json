@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/intuit-quickbooks-in-claude.svg",
   "illustrationBg": "heather",
   "facets": {
     "category": [],

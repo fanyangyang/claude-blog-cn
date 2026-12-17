@@ -7,7 +7,7 @@
   "inHero": false,
   "heroIndex": -1,
   "inGrid": true,
-  "illustration": "",
+  "illustration": "assets/illustrations/agent-observability-on-the-claude-platform.svg",
   "illustrationBg": "",
   "facets": {
     "category": [],
