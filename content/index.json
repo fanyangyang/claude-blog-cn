@@ -1,6 +1,34 @@
 {
   "articles": [
     {
+      "slug": "morgan-stanley-works-with-claude",
+      "title": "Morgan Stanley works with Claude to investigate financial differences and help fund administration",
+      "date": "December 18, 2026",
+      "category": "Enterprise announcements",
+      "url": "https://claude.com/resources/articles/morgan-stanley-works-with-claude",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "assets/illustrations/morgan-stanley-works-with-claude.svg",
+      "illustrationBg": "heather",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Morgan Stanley worked with Anthropic to create agents that trace information and investigate exceptions, giving finance and fund specialists more time for work that requires their judgment.",
+      "authors": [],
+      "readingMinutes": 4,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-18T16:04:37.622Z",
+      "translated": true,
+      "translatedTitle": "Morgan Stanley 与 Claude 合作调查财务差异，助力基金管理业务",
+      "translatedSubtitle": "Morgan Stanley 与 Anthropic 合作打造智能体，用于追踪信息、调查异常，让财务与基金专业人员有更多时间专注于需要判断力的工作。",
+      "translatedAt": "2026-12-18T16:05:15.686Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "how-t-mobile-uses-claude",
       "title": "How T-Mobile uses Claude to reimagine the customer experience",
       "date": "December 17, 2026",
@@ -10598,5 +10626,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-12-18T04:04:46.874Z"
+  "lastFetched": "2026-12-18T16:04:45.800Z"
 }

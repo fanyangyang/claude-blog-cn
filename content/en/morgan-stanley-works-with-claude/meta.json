@@ -1,0 +1,23 @@
+{
+  "slug": "morgan-stanley-works-with-claude",
+  "title": "Morgan Stanley works with Claude to investigate financial differences and help fund administration",
+  "date": "December 18, 2026",
+  "category": "Enterprise announcements",
+  "url": "https://claude.com/resources/articles/morgan-stanley-works-with-claude",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "assets/illustrations/morgan-stanley-works-with-claude.svg",
+  "illustrationBg": "heather",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "Morgan Stanley worked with Anthropic to create agents that trace information and investigate exceptions, giving finance and fund specialists more time for work that requires their judgment.",
+  "authors": [],
+  "readingMinutes": 4,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-18T16:04:37.622Z"
+}
