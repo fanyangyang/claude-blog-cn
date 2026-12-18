@@ -6,7 +6,42 @@
     <description>Anthropic Claude 官方博客的中文翻译</description>
     <atom:link href="https://fanyangyang.github.io/claude-blog-cn/rss.xml" rel="self" type="application/rss+xml"/>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 17 Dec 2026 04:06:19 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 04:09:05 GMT</lastBuildDate>
+    <item>
+      <title>T-Mobile 如何借助 Claude 重塑客户体验</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/how-t-mobile-uses-claude/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/how-t-mobile-uses-claude/</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Enterprise announcements</category>
+    </item>
+    <item>
+      <title>用说的，不用打字：Claude 现已在更多应用和语言中支持语音</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/talk-instead-of-type/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/talk-instead-of-type/</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Product updates</category>
+    </item>
+    <item>
+      <title>通往 AI 原生 SDLC 的路径：从哪里开始、如何开始</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/the-path-to-an-ai-native-sdlc-where-and-how-to-start/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/the-path-to-an-ai-native-sdlc-where-and-how-to-start/</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Best practices</category>
+    </item>
+    <item>
+      <title>如何评估新模型：来自六个团队的四项最佳实践</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/how-teams-evaluate-new-models/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/how-teams-evaluate-new-models/</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Best practices</category>
+    </item>
+    <item>
+      <title>为符合条件的客户提供零数据保留与 Enterprise Frontier Safeguards</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/offer-zero-data-retention-with-enterprise-frontier-safeguards/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/offer-zero-data-retention-with-enterprise-frontier-safeguards/</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Product updates</category>
+    </item>
     <item>
       <title>How the Claude Code team uses Artifacts</title>
       <link>https://fanyangyang.github.io/claude-blog-cn/posts/how-the-claude-code-team-uses-artifacts/</link>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T-Mobile 如何借助 Claude 重塑客户体验 — Claude Blog 中文翻译</title>
+  <meta name="description" content="T-Mobile 的工程师使用 Claude 更快地为 T-Life 带来新功能、在几个月内推出 T-Mix，并更快地定位软件问题的根本原因。">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="alternate" type="application/rss+xml" title="Claude Blog 中文翻译 RSS" href="/rss.xml">
+  
+</head>
+<body>
+<header class="article-topbar">
+  <div class="container article-topbar-inner">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Blog</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item breadcrumb-current"><span>T-Mobile 如何借助 Claude 重塑客户体验</span></li>
+      </ol>
+    </nav>
+    <div class="explore-dropdown" data-explore>
+      <button type="button" class="explore-toggle" data-explore-toggle aria-expanded="false" aria-haspopup="true">
+        <span>Explore here</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="explore-menu" data-explore-menu hidden>
+        <a class="explore-item" href="https://claude.com/resources/articles/how-t-mobile-uses-claude" target="_blank" rel="noopener noreferrer">关于本页提问</a>
+        <button type="button" class="explore-item" data-copy-markdown>复制为 Markdown</button>
+        <a class="explore-item" href="/posts/how-t-mobile-uses-claude/en.html">阅读英文原文 →</a>
+      </div>
+      <textarea class="u-sr-only" data-markdown-source readonly aria-hidden="true"># T-Mobile 如何借助 Claude 重塑客户体验
+
+T-Mobile 的工程师使用 Claude 更快地为 T-Life 带来新功能、在几个月内推出 T-Mix，并更快地定位软件问题的根本原因。
+
+[T-Mobile (opens in new tab)](https://claude.com/customers/t-mobile) 已扩大 Claude 在其软件工程团队中的使用范围，从根本上改变其构建技术的方式，更快地为客户带来新体验，并改善客户已经依赖的现有体验。随着 Claude 在软件开发生命周期中发挥越来越大的作用，该公司正以新的方式应对复杂的工程挑战、加速创新，并让客户拥有更多选择。
+
+T-Mix 是最清晰的例子之一。T-Mix 于 11 月 5 日在全国推出，让客户可以更自由地个性化其无线套餐，并选择对自己最重要的权益。这标志着 T-Mobile 向客户交付无线套餐和权益方式的重大演进。但实现这种灵活性远不只是改变套餐包含的内容。每一次客户交互背后都是数千个相互连接的系统，从商务和订单到合作伙伴集成和开通配置。让这些系统协同工作十分复杂，尤其是在引入改变客户购买和管理无线服务方式的新体验时。
+
+T-Mobile 服务超过 1.4 亿客户，正在推进技术现代化，将更多工程能力收归内部，并借助 Claude 帮助团队进行设计、构建、测试和改进。在 Claude 帮助工程师跨复杂系统协作并加速开发的助力下，T-Mobile 仅用几个月就将 T-Mix 落地。
+
+T-Mobile 执行副总裁兼首席信息官 Jeff Simon 表示：“我们使用 Claude 最令人兴奋的方式之一，是比以往任何时候都更快、更轻松地为客户交付新的价值主张。”
+
+## 更好的客户体验，始于幕后
+
+对客户而言，无线交易背后的技术应当是隐形的。无论是增加线路、升级设备还是选择权益，客户都应该能顺利获得所需服务，而无需考虑背后支撑的所有系统。对 T-Mobile 的工程师来说，这意味着要理解数千个系统如何交互，其中许多系统是在不同时期、为不同目的构建的。即便看似简单的改动，也可能对多个应用产生影响。
+
+Claude 正在帮助管理这种复杂性。团队不再仅依赖工程师对单个系统的了解，而是先让 Claude 构建知识图谱——一张描绘系统如何运作、与哪些系统相连的地图。在改动任何代码之前，他们用这张地图理解相邻应用的行为并识别依赖关系。这些工作大多在 Claude Code 中完成，直接发生在工程师日常使用的终端里。有一个案例中，T-Mobile 用 Claude 在一个周末内梳理了其最复杂的系统之一，并针对客户近期遇到的问题提出修复方案。随着 T-Mobile 推出更多个性化体验，这种能力愈发重要。在 T-Mix 项目中，团队必须重新思考套餐和权益如何配置、订单如何处理，以及不同系统如何在数字渠道和门店之间协同。
+
+在 T-Mix 项目中，Claude 帮助产品和设计团队评审需求、塑造体验，也帮助工程师编写、修改、测试和优化代码。结合 T-Mobile 现代化的技术和工程专长，这些能力让一个雄心勃勃的发布在几个月内成为可能。同样的方法也正在改变 T-Mobile 在整个 T-Life 中开发和改进体验的方式——T-Life 是客户用来管理无线服务和获取权益的应用。
+
+## 借助 NexCode，应用体验开发速度提升三倍
+
+借助 T-Mobile 自研的 AI 开发平台 NexCode，工程师使用 Claude 更快地从产品需求和设计走向可运行的软件。Claude 帮助将需求转化为符合 T-Mobile 标准的代码，并生成单元测试以验证各部分按预期工作。它还会在代码编写过程中进行审查，在客户遇到问题之前就发现它们。这让团队减少重复性任务的时间，把更多时间用于解决复杂问题和改善客户体验。
+
+自推出 NexCode 以来，T-Mobile 在 T-Life 中交付新功能的速度提升了一倍，70% 的关键问题现在在初审阶段即被发现，客户不会接触到。借助 NexCode，工程师将界面和分析功能的开发速度提升了 3 倍，过去约需三天的工作现在约需一天。NexCode 还帮助 T-Mobile 将应用软件发布频率提升了一倍，为向客户带来新功能和改进创造了更多机会。
+
+Simon 表示：“在 T-Mobile，我们始终把客户置于一切工作的中心。我们从他们的体验出发，然后倒推回去。”
+
+## 借助 MIRA，将定位软件问题的时间缩短一半以上
+
+交付出色的客户体验并不止于新软件上线。确保客户每天依赖的技术按预期运行同样重要。借助 MIRA——T-Mobile 用于调查客户问题的 AI 驱动系统——工程师可以跨复杂应用追踪问题，识别潜在根本原因并提出待评审的修复方案。
+
+过去，调查一个问题可能意味着手动搜索日志，并在多个系统中追踪客户的交易。对于特别复杂的问题，这一过程可能耗时数小时甚至数天，尤其当涉及多个应用时。由 Claude 驱动的 MIRA 智能体会在 T-Mobile 的系统和代码中搜索根本原因，找到错误并编写建议的修复方案。它们将修复方案发送给拥有该代码的开发者，由工程师评审并批准后才上线。对于直接明了的 API 故障，MIRA 将找到根本原因的时间缩短了一半以上。
+
+Simon 表示：“在我们开始与 Claude 合作之前，在交易流程中追踪问题通常要花数小时甚至数天。工程师必须手动查阅日志、追踪系统和交易，但现在借助 Claude 和 AI，我们可以在几分钟内完成。”
+
+有些问题只影响少数人，追踪起来尤其困难。通过减少调查所需的时间和精力，MIRA 帮助工程师处理更多问题，包括那些原本可能难以排定优先级或诊断的问题。
+
+## 改变 T-Mobile 构建技术的方式
+
+随着 AI 更深入地融入 T-Mobile 的工程流程，人的专业能力仍然是核心。工程师评审并验证 AI 生成的代码，评估建议的修复方案，并就哪些内容进入生产环境作出决策。T-Mobile 还在扩大 Claude 在软件工程团队中的使用范围之前，完成了安全与治理评审。
+
+借助 Claude，工程师可以承担过去因太慢或太复杂而无法尝试的工作，这为他们留出更多时间，为客户打造更好的产品和体验。
+
+通过在技术、工程人才和 AI 驱动能力上的投入，T-Mobile 正在构建基础，以提供更多选择、更大灵活性和更好的客户体验。
+
+*阅读 T-Mobile 的 [客户案例 (opens in new tab)](https://claude.com/customers/t-mobile)，了解更多。*</textarea>
+    </div>
+  </div>
+</header>
+<main class="main article-main">
+    <section class="hero-blog-post">
+      <div class="container hero-blog-post-contain">
+        <div class="hero-blog-post-layout">
+          <div class="hero-blog-post-content">
+            <div class="hero-illo-wrap" style="background-color: var(--illo-heather);">
+            <img class="hero-illo-img" src="/assets/illustrations/how-t-mobile-uses-claude.svg" alt="" loading="lazy">
+          </div>
+            <h1 class="article-title u-text-style-h1">T-Mobile 如何借助 Claude 重塑客户体验</h1>
+            <div class="hero-subtitle u-text-wrap-pretty"><p>T-Mobile 的工程师使用 Claude 更快地为 T-Life 带来新功能、在几个月内推出 T-Mix，并更快地定位软件问题的根本原因。</p></div>
+          </div>
+          <aside class="hero-blog-post-details" aria-label="Article details">
+            <ul class="hero-detail-list">
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 17C12.7761 17 13 17.2239 13 17.5C13 17.7761 12.7761 18 12.5 18H7.5C7.22386 18 7 17.7761 7 17.5C7 17.2239 7.22386 17 7.5 17H12.5ZM10 2C13.3137 2 16 4.68629 16 8C16 9.73776 15.2608 11.3033 14.0811 12.3984L13.8389 12.6113C13.3268 13.0382 13 13.5753 13 14.124V15.5C13 15.7761 12.7761 16 12.5 16H7.5C7.22386 16 7 15.7761 7 15.5V14.124C6.99998 13.6438 6.7495 13.1727 6.34375 12.7764L6.16113 12.6113C4.84147 11.5115 4 9.85368 4 8C4 4.68629 6.68629 2 10 2ZM10 3C7.23858 3 5 5.23858 5 8C5 9.5443 5.69948 10.9248 6.80078 11.8428L7.03711 12.0557C7.57356 12.5787 7.99998 13.2899 8 14.124V15H9.5V11.207L7.14648 8.85352L7.08203 8.77539C6.95387 8.58131 6.97562 8.31735 7.14648 8.14648C7.31735 7.97562 7.58131 7.95387 7.77539 8.08203L7.85352 8.14648L10 10.293L12.1465 8.14648L12.2246 8.08203C12.4187 7.95387 12.6827 7.97562 12.8535 8.14648C13.0244 8.31735 13.0461 8.58131 12.918 8.77539L12.8535 8.85352L10.5 11.207V15H12V14.124C12 13.1706 12.5575 12.3776 13.1992 11.8428L13.4004 11.665C14.3848 10.7513 15 9.44786 15 8C15 5.23858 12.7614 3 10 3Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Category</div>
+                  <div class="hero-detail-value u-text-style-body-3">Enterprise announcements</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13.5 3C13.7761 3 14 3.22386 14 3.5V4H16.5C17.3284 4 18 4.67157 18 5.5V14.5C18 15.3284 17.3284 16 16.5 16H3.5C2.67157 16 2 15.3284 2 14.5V5.5C2 4.67157 2.67157 4 3.5 4H6V3.5C6 3.22386 6.22386 3 6.5 3C6.77614 3 7 3.22386 7 3.5V4H13V3.5C13 3.22386 13.2239 3 13.5 3ZM3.5 5C3.22386 5 3 5.22386 3 5.5V14.5C3 14.7761 3.22386 15 3.5 15H16.5C16.7761 15 17 14.7761 17 14.5V5.5C17 5.22386 16.7761 5 16.5 5H14V5.5C14 5.77614 13.7761 6 13.5 6C13.2239 6 13 5.77614 13 5.5V5H7V5.5C7 5.77614 6.77614 6 6.5 6C6.22386 6 6 5.77614 6 5.5V5H3.5ZM13.1162 8.17969C13.293 7.96781 13.6083 7.93951 13.8203 8.11621C14.0322 8.29304 14.0605 8.60827 13.8838 8.82031L11.3838 11.8203C11.2939 11.9281 11.1627 11.9927 11.0225 11.999C10.8822 12.0053 10.7458 11.9528 10.6465 11.8535L9.0332 10.2402L6.88379 12.8203C6.70696 13.0322 6.39173 13.0605 6.17969 12.8838C5.96781 12.707 5.93951 12.3917 6.11621 12.1797L8.61621 9.17969L8.69043 9.10742C8.77188 9.0432 8.87221 9.00575 8.97754 9.00098C9.11781 8.99466 9.25422 9.04719 9.35352 9.14648L10.9658 10.7588L13.1162 8.17969Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Date</div>
+                  <div class="hero-detail-value u-text-style-body-3">December 17, 2026</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11.5 2C11.7761 2 12 2.22386 12 2.5C12 2.77614 11.7761 3 11.5 3H10.5V4.01953C12.0566 4.12942 13.4719 4.74753 14.582 5.70996L15.3037 4.98926C15.499 4.79436 15.8156 4.79412 16.0107 4.98926C16.2059 5.1844 16.2056 5.501 16.0107 5.69629L15.2891 6.41699C16.3542 7.64511 17 9.24674 17 11C17 14.866 13.866 18 10 18C6.13401 18 3 14.866 3 11C3 7.30217 5.86743 4.27597 9.5 4.01953V3H8.5C8.22386 3 8 2.77614 8 2.5C8 2.22386 8.22386 2 8.5 2H11.5ZM10 5C6.68629 5 4 7.68629 4 11C4 14.3137 6.68629 17 10 17C13.3137 17 16 14.3137 16 11C16 7.68629 13.3137 5 10 5ZM7.17188 8.17188C7.29007 8.05368 7.45914 8.0024 7.62305 8.03516H7.62695C7.62846 8.03541 7.63045 8.03566 7.63281 8.03613C7.63847 8.03729 7.64687 8.03982 7.65723 8.04199C7.67822 8.04638 7.70875 8.05315 7.74707 8.06152C7.82438 8.07842 7.93535 8.10307 8.07031 8.13574C8.34023 8.20109 8.7112 8.29808 9.11133 8.42383C9.51008 8.54915 9.94691 8.70603 10.3467 8.89258C10.7387 9.07552 11.132 9.30384 11.4141 9.58594C12.1951 10.367 12.1951 11.633 11.4141 12.4141C10.633 13.1951 9.36699 13.1951 8.58594 12.4141C8.30384 12.132 8.07552 11.7387 7.89258 11.3467C7.70603 10.9469 7.54915 10.5101 7.42383 10.1113C7.29808 9.7112 7.20109 9.34023 7.13574 9.07031C7.10307 8.93535 7.07842 8.82438 7.06152 8.74707C7.05315 8.70876 7.04638 8.67822 7.04199 8.65723C7.03982 8.64687 7.03729 8.63847 7.03613 8.63281C7.03566 8.63045 7.03541 8.62846 7.03516 8.62695V8.62305L7.02637 8.56055C7.01616 8.41702 7.06868 8.27507 7.17188 8.17188ZM8.37793 9.81152C8.49565 10.1861 8.63741 10.5779 8.79883 10.9238C8.96389 11.2775 9.13316 11.5472 9.29297 11.707C9.68349 12.0975 10.3165 12.0975 10.707 11.707C11.0975 11.3165 11.0975 10.6835 10.707 10.293C10.5472 10.1332 10.2775 9.96389 9.92383 9.79883C9.57792 9.63741 9.18607 9.49565 8.81152 9.37793C8.59583 9.31014 8.38783 9.25179 8.20215 9.20215C8.25179 9.38783 8.31014 9.59583 8.37793 9.81152Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Reading time</div>
+                  <div class="hero-detail-value u-text-style-body-3"><span>8</span> min</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 33 32" fill="none"><path d="M19.9047 4.26392C20.2002 3.93606 20.7077 3.90944 21.036 4.20455L29.036 11.4047L29.1485 11.5297C29.2466 11.6649 29.2999 11.8301 29.3 12C29.3 12.2266 29.2043 12.4436 29.036 12.5953L21.036 19.7954L20.9047 19.8907C20.5839 20.0792 20.1634 20.0233 19.9047 19.736C19.6463 19.4486 19.635 19.0243 19.8563 18.7251L19.9641 18.6048L26.4141 12.8H18.9C13.1565 12.8 8.50039 17.4566 8.50002 23.2001V26.4002L8.4844 26.5611C8.40996 26.9259 8.08677 27.2002 7.70002 27.2002C7.31328 27.2002 6.99009 26.9259 6.91565 26.5611L6.90002 26.4002V23.2001C6.90039 16.5729 12.2728 11.2 18.9 11.2H26.4141L19.9641 5.39519C19.6361 5.09956 19.6093 4.5922 19.9047 4.26392Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Share</div>
+                  <button type="button" class="hero-detail-value is-link hero-copy-link u-text-style-body-3 u-rich-text" data-copy-link data-copy-url="https://fanyangyang.github.io/claude-blog-cn/posts/how-t-mobile-uses-claude/">Copy link</button>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="article-body-wrap">
+      <div class="container article-body-layout">
+        <div class="article-container">
+          <article class="article">
+            <div class="article-content u-rich-text">
+              <div data-readtime="content" class="u-rich-text-blog u-margin-trim w-richtext"><p class=""><a href="https://claude.com/customers/t-mobile" target="_blank" rel="noopener noreferrer">T-Mobile<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a> 已扩大 Claude 在其软件工程团队中的使用范围，从根本上改变其构建技术的方式，更快地为客户带来新体验，并改善客户已经依赖的现有体验。随着 Claude 在软件开发生命周期中发挥越来越大的作用，该公司正以新的方式应对复杂的工程挑战、加速创新，并让客户拥有更多选择。</p><p class="">T-Mix 是最清晰的例子之一。T-Mix 于 11 月 5 日在全国推出，让客户可以更自由地个性化其无线套餐，并选择对自己最重要的权益。这标志着 T-Mobile 向客户交付无线套餐和权益方式的重大演进。但实现这种灵活性远不只是改变套餐包含的内容。每一次客户交互背后都是数千个相互连接的系统，从商务和订单到合作伙伴集成和开通配置。让这些系统协同工作十分复杂，尤其是在引入改变客户购买和管理无线服务方式的新体验时。</p><p class="">T-Mobile 服务超过 1.4 亿客户，正在推进技术现代化，将更多工程能力收归内部，并借助 Claude 帮助团队进行设计、构建、测试和改进。在 Claude 帮助工程师跨复杂系统协作并加速开发的助力下，T-Mobile 仅用几个月就将 T-Mix 落地。</p><p class="">T-Mobile 执行副总裁兼首席信息官 Jeff Simon 表示：“我们使用 Claude 最令人兴奋的方式之一，是比以往任何时候都更快、更轻松地为客户交付新的价值主张。”</p><h2 id="building-better-customer-experiences-starts-behind-the-scenes">更好的客户体验，始于幕后</h2><p class="">对客户而言，无线交易背后的技术应当是隐形的。无论是增加线路、升级设备还是选择权益，客户都应该能顺利获得所需服务，而无需考虑背后支撑的所有系统。对 T-Mobile 的工程师来说，这意味着要理解数千个系统如何交互，其中许多系统是在不同时期、为不同目的构建的。即便看似简单的改动，也可能对多个应用产生影响。</p><p class="">Claude 正在帮助管理这种复杂性。团队不再仅依赖工程师对单个系统的了解，而是先让 Claude 构建知识图谱——一张描绘系统如何运作、与哪些系统相连的地图。在改动任何代码之前，他们用这张地图理解相邻应用的行为并识别依赖关系。这些工作大多在 Claude Code 中完成，直接发生在工程师日常使用的终端里。有一个案例中，T-Mobile 用 Claude 在一个周末内梳理了其最复杂的系统之一，并针对客户近期遇到的问题提出修复方案。随着 T-Mobile 推出更多个性化体验，这种能力愈发重要。在 T-Mix 项目中，团队必须重新思考套餐和权益如何配置、订单如何处理，以及不同系统如何在数字渠道和门店之间协同。</p><p class="">在 T-Mix 项目中，Claude 帮助产品和设计团队评审需求、塑造体验，也帮助工程师编写、修改、测试和优化代码。结合 T-Mobile 现代化的技术和工程专长，这些能力让一个雄心勃勃的发布在几个月内成为可能。同样的方法也正在改变 T-Mobile 在整个 T-Life 中开发和改进体验的方式——T-Life 是客户用来管理无线服务和获取权益的应用。</p><h2 id="building-app-experiences-three-times-faster-with-nexcode">借助 NexCode，应用体验开发速度提升三倍</h2><p class="">借助 T-Mobile 自研的 AI 开发平台 NexCode，工程师使用 Claude 更快地从产品需求和设计走向可运行的软件。Claude 帮助将需求转化为符合 T-Mobile 标准的代码，并生成单元测试以验证各部分按预期工作。它还会在代码编写过程中进行审查，在客户遇到问题之前就发现它们。这让团队减少重复性任务的时间，把更多时间用于解决复杂问题和改善客户体验。</p><p class="">自推出 NexCode 以来，T-Mobile 在 T-Life 中交付新功能的速度提升了一倍，70% 的关键问题现在在初审阶段即被发现，客户不会接触到。借助 NexCode，工程师将界面和分析功能的开发速度提升了 3 倍，过去约需三天的工作现在约需一天。NexCode 还帮助 T-Mobile 将应用软件发布频率提升了一倍，为向客户带来新功能和改进创造了更多机会。</p><p class="">Simon 表示：“在 T-Mobile，我们始终把客户置于一切工作的中心。我们从他们的体验出发，然后倒推回去。”</p><h2 id="cutting-the-time-to-identify-software-issues-by-more-than-half-with-mira">借助 MIRA，将定位软件问题的时间缩短一半以上</h2><p class="">交付出色的客户体验并不止于新软件上线。确保客户每天依赖的技术按预期运行同样重要。借助 MIRA——T-Mobile 用于调查客户问题的 AI 驱动系统——工程师可以跨复杂应用追踪问题，识别潜在根本原因并提出待评审的修复方案。</p><p class="">过去，调查一个问题可能意味着手动搜索日志，并在多个系统中追踪客户的交易。对于特别复杂的问题，这一过程可能耗时数小时甚至数天，尤其当涉及多个应用时。由 Claude 驱动的 MIRA 智能体会在 T-Mobile 的系统和代码中搜索根本原因，找到错误并编写建议的修复方案。它们将修复方案发送给拥有该代码的开发者，由工程师评审并批准后才上线。对于直接明了的 API 故障，MIRA 将找到根本原因的时间缩短了一半以上。</p><p class="">Simon 表示：“在我们开始与 Claude 合作之前，在交易流程中追踪问题通常要花数小时甚至数天。工程师必须手动查阅日志、追踪系统和交易，但现在借助 Claude 和 AI，我们可以在几分钟内完成。”</p><p class="">有些问题只影响少数人，追踪起来尤其困难。通过减少调查所需的时间和精力，MIRA 帮助工程师处理更多问题，包括那些原本可能难以排定优先级或诊断的问题。</p><h2 id="transforming-how-t-mobile-builds-technology">改变 T-Mobile 构建技术的方式</h2><p class="">随着 AI 更深入地融入 T-Mobile 的工程流程，人的专业能力仍然是核心。工程师评审并验证 AI 生成的代码，评估建议的修复方案，并就哪些内容进入生产环境作出决策。T-Mobile 还在扩大 Claude 在软件工程团队中的使用范围之前，完成了安全与治理评审。</p><p class="">借助 Claude，工程师可以承担过去因太慢或太复杂而无法尝试的工作，这为他们留出更多时间，为客户打造更好的产品和体验。</p><p class="">通过在技术、工程人才和 AI 驱动能力上的投入，T-Mobile 正在构建基础，以提供更多选择、更大灵活性和更好的客户体验。</p><p class=""><em>阅读 T-Mobile 的 <a href="https://claude.com/customers/t-mobile" target="_blank" rel="noopener noreferrer">客户案例<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>，了解更多。</em></p></div>
+            </div>
+            <footer class="article-footer">
+              <hr>
+              <p><a href="https://claude.com/resources/articles/how-t-mobile-uses-claude" target="_blank">查看原文</a> · 翻译由 AI 生成，如有不准确之处请以原文为准</p>
+              <p><a href="/">← 返回首页</a></p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+<footer class="footer">
+    <div class="container">
+      <p>内容来自 <a href="https://claude.com/blog" target="_blank">Claude Blog</a> · 翻译由 AI 生成 · <a href="https://github.com/fanyangyang/claude-blog-cn" target="_blank">GitHub 仓库</a></p>
+      <p class="footer-meta">最后更新：2026/12/18 12:04:46</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function copyText(text, btn, okLabel) {
+        var original = btn.textContent;
+        function done(ok) {
+          btn.textContent = ok ? (okLabel || 'Copied!') : original;
+          setTimeout(function () { btn.textContent = original; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(true); } catch (e) { done(false); }
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll('[data-explore]').forEach(function (root) {
+        var toggle = root.querySelector('[data-explore-toggle]');
+        var menu = root.querySelector('[data-explore-menu]');
+        if (!toggle || !menu) return;
+        toggle.addEventListener('click', function () {
+          var open = menu.hasAttribute('hidden');
+          if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!root.contains(e.target)) {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        var mdBtn = root.querySelector('[data-copy-markdown]');
+        var src = root.querySelector('[data-markdown-source]');
+        if (mdBtn && src) {
+          mdBtn.addEventListener('click', function () {
+            copyText(src.value, mdBtn, 'Copied!');
+          });
+        }
+      });
+      document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var url = btn.getAttribute('data-copy-url') || window.location.href;
+          copyText(url, btn, 'Copied!');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

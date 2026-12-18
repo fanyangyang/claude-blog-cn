@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>为符合条件的客户提供零数据保留与 Enterprise Frontier Safeguards — Claude Blog 中文翻译</title>
+  <meta name="description" content="基于 Claude 构建产品的公司，现在可以为符合条件的客户提供零数据保留与 Enterprise Frontier Safeguards，该功能已进入公开测试阶段。">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="alternate" type="application/rss+xml" title="Claude Blog 中文翻译 RSS" href="/rss.xml">
+  
+</head>
+<body>
+<header class="article-topbar">
+  <div class="container article-topbar-inner">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Blog</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item breadcrumb-current"><span>为符合条件的客户提供零数据保留与 Enterprise Frontier Safeguards</span></li>
+      </ol>
+    </nav>
+    <div class="explore-dropdown" data-explore>
+      <button type="button" class="explore-toggle" data-explore-toggle aria-expanded="false" aria-haspopup="true">
+        <span>Explore here</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="explore-menu" data-explore-menu hidden>
+        <a class="explore-item" href="https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards" target="_blank" rel="noopener noreferrer">关于本页提问</a>
+        <button type="button" class="explore-item" data-copy-markdown>复制为 Markdown</button>
+        <a class="explore-item" href="/posts/offer-zero-data-retention-with-enterprise-frontier-safeguards/en.html">阅读英文原文 →</a>
+      </div>
+      <textarea class="u-sr-only" data-markdown-source readonly aria-hidden="true"># 为符合条件的客户提供零数据保留与 Enterprise Frontier Safeguards
+
+基于 Claude 构建产品的公司，现在可以为符合条件的客户提供零数据保留与 Enterprise Frontier Safeguards，该功能已进入公开测试阶段。
+
+基于 Claude 构建产品的公司，现在可以为符合条件的客户提供零数据保留（ZDR）与 [Enterprise Frontier Safeguards（EFS）](https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards)，该功能已于今日进入公开测试阶段。你的客户可以在你的产品中*在 ZDR 之下*使用我们最强大的模型（例如 Claude Fable 5.2），并配合自动化安全监控，帮助识别复杂的滥用行为。
+
+我们与 100 多家客户共同开发 EFS，其中包括四分之一的《财富》100 强企业。此前，EFS ZDR 只覆盖公司对 Claude 的内部使用。Blitzy、Grok Build 和 Harvey 等客户一直在私测中努力将其扩展到*他们自己的*客户。现在，你可以在基于 Claude Platform 构建的产品中向客户提供这一能力，无论是编码智能体、分析工具、面向法务团队的合同审查工具，还是面向财务团队的研究工具。
+
+## 为你的客户提供 ZDR
+
+为了安全地提供旧版 ZDR，我们过去依赖[分类器](https://www.anthropic.com/research/next-generation-constitutional-classifiers)来筛查单个请求是否被滥用。但复杂的攻击通常跨越多个查询，因此任何单个请求单独来看都可能是无害的。为了捕捉这类攻击，我们使用了一个额外的防御层，称为自动化安全监控。该层会在大量请求中寻找滥用模式。通过 EFS，Anthropic 可以在不存储任何客户数据的情况下提供自动化安全监控。自动化安全监控所分析的数据完全存储在由你的客户或你的公司控制的基础设施上。
+
+自动化安全监控可以帮助企业发现可能导致严重危害的故意滥用（例如攻击性网络行动）。它还可以帮助发现超出用户意图行事的智能体。
+
+使用 EFS 时，由你的客户或你的公司提供输入和输出的存储，Anthropic 和你的云服务商在数据交付后都不会保留副本。这提供以下保证：
+
+- **零数据保留。**Anthropic 和你的云服务商均不保留你客户的数据。存储所有者（你的客户或你的公司）配置访问策略和审计日志，并使用自己的密钥加密安全数据。
+- **Anthropic 和你的云服务商均不进行人工审查。**只有自动化安全监控和存储所有者可以访问已存储的输入和输出。
+- **我们绝不用你的数据训练。**输入和输出仅用于自动化安全监控，绝不用于模型或分类器训练。
+
+要提供 EFS ZDR，你的公司和你的客户都需要符合条件。有关资格的详细信息，请参阅[文档](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility)。
+
+如果你或你的客户尚不符合条件，可以[登记意向](https://claude.com/form/enterprise-frontier-safeguards)或联系你的客户团队。在此期间，这些客户可以在你的产品中按照默认[数据保留政策](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models)使用 Claude 最强大的模型。
+
+## 工作原理
+
+使用 EFS ZDR 时，由你控制谁管理存储，并为每位客户分配一个 User Profile（用户配置文件）。随后自动化安全监控会寻找滥用行为，并将潜在风险标记为安全案例（Safety Case），供存储所有者审查。
+
+### 选择由谁管理存储和审查
+
+对于由谁管理存储并响应安全案例，你有两个选项：
+
+- **由你的客户管理。**你的客户将安全数据存储在自己的云账户中，并由其团队审查案例。这需要更多设置，但给客户更多控制权。你的团队只能看到安全案例，其中不包含你客户的输入和输出。选择此选项时，你的客户拥有 EFS ZDR。
+- **由你管理。**你的团队代表客户存储安全数据并审查案例，这意味着每位客户的设置更少。你的团队可以访问被标记的输入和输出。选择此选项时，你的公司拥有 EFS ZDR。
+
+无论选择哪种方式，存储所有者都可以在自己的账户中使用 Amazon S3 或 Google Cloud Storage，并照常由云服务商对存储、读取、写入、密钥操作和任何网络传输计费。
+
+### 为每位客户分配 User Profile
+
+[User Profile](https://platform.claude.com/docs/en/manage-claude/user-profiles) 是每位客户的 ID，你在代表其发出的每个请求中都会附带该 ID，以便我们区分不同客户的流量。它不需要包含客户名称，你也不必向我们发送。你标记哪些客户符合条件，然后将其请求路由到 EFS 工作区。如果我们将来需要根据使用政策对滥用行为采取行动，User Profile 让我们能够限制单个客户，而不是你的整个组织。对于你公司内部使用 Claude，不需要 User Profile。
+
+### 审查安全案例
+
+当自动化安全监控发现风险时，会根据你的实施方案，为你的客户或你的团队创建安全案例以供审查。管理存储的客户可以从其云存储访问案例。你可以通过 API（在支持的情况下）读取，或者如果你管理存储，则从你的云存储读取。安全案例还可以与安全信息与事件管理系统集成。只有管理存储的团队才能访问被标记的输入和输出。Anthropic 或云服务商的任何人都看不到输入和输出。
+
+## 开始使用
+
+你可以在原生 Claude Platform、AWS 上的 Claude Platform、Amazon Bedrock 以及 Google Cloud 上的 Claude 上，以公开测试版形式为符合条件的客户提供 EFS ZDR。对 Microsoft Foundry 的支持即将推出。
+
+符合提供 EFS ZDR 条件的公司将收到通知，并附有开始使用的说明。请阅读[开发者文档](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms)了解如何设置 EFS，并阅读[安全白皮书](https://trust.anthropic.com/resources?s=a7lwkeieqk3ggz29k954j&amp;name=enterprise-frontier-safeguards:-technical-overview)了解架构如何运作。你也可以通过 Accenture、KPMG 和 PwC 等[咨询合作伙伴](https://partnerhub.claude.com/directory/)部署 EFS。</textarea>
+    </div>
+  </div>
+</header>
+<main class="main article-main">
+    <section class="hero-blog-post">
+      <div class="container hero-blog-post-contain">
+        <div class="hero-blog-post-layout">
+          <div class="hero-blog-post-content">
+            <div class="hero-illo-wrap" style="background-color: var(--illo-peach);">
+            <img class="hero-illo-img" src="/assets/illustrations/offer-zero-data-retention-with-enterprise-frontier-safeguards.svg" alt="" loading="lazy">
+          </div>
+            <h1 class="article-title u-text-style-h1">为符合条件的客户提供零数据保留与 Enterprise Frontier Safeguards</h1>
+            <div class="hero-subtitle u-text-wrap-pretty"><p>基于 Claude 构建产品的公司，现在可以为符合条件的客户提供零数据保留与 Enterprise Frontier Safeguards，该功能已进入公开测试阶段。</p></div>
+          </div>
+          <aside class="hero-blog-post-details" aria-label="Article details">
+            <ul class="hero-detail-list">
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 17C12.7761 17 13 17.2239 13 17.5C13 17.7761 12.7761 18 12.5 18H7.5C7.22386 18 7 17.7761 7 17.5C7 17.2239 7.22386 17 7.5 17H12.5ZM10 2C13.3137 2 16 4.68629 16 8C16 9.73776 15.2608 11.3033 14.0811 12.3984L13.8389 12.6113C13.3268 13.0382 13 13.5753 13 14.124V15.5C13 15.7761 12.7761 16 12.5 16H7.5C7.22386 16 7 15.7761 7 15.5V14.124C6.99998 13.6438 6.7495 13.1727 6.34375 12.7764L6.16113 12.6113C4.84147 11.5115 4 9.85368 4 8C4 4.68629 6.68629 2 10 2ZM10 3C7.23858 3 5 5.23858 5 8C5 9.5443 5.69948 10.9248 6.80078 11.8428L7.03711 12.0557C7.57356 12.5787 7.99998 13.2899 8 14.124V15H9.5V11.207L7.14648 8.85352L7.08203 8.77539C6.95387 8.58131 6.97562 8.31735 7.14648 8.14648C7.31735 7.97562 7.58131 7.95387 7.77539 8.08203L7.85352 8.14648L10 10.293L12.1465 8.14648L12.2246 8.08203C12.4187 7.95387 12.6827 7.97562 12.8535 8.14648C13.0244 8.31735 13.0461 8.58131 12.918 8.77539L12.8535 8.85352L10.5 11.207V15H12V14.124C12 13.1706 12.5575 12.3776 13.1992 11.8428L13.4004 11.665C14.3848 10.7513 15 9.44786 15 8C15 5.23858 12.7614 3 10 3Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Category</div>
+                  <div class="hero-detail-value u-text-style-body-3">Product updates</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13.5 3C13.7761 3 14 3.22386 14 3.5V4H16.5C17.3284 4 18 4.67157 18 5.5V14.5C18 15.3284 17.3284 16 16.5 16H3.5C2.67157 16 2 15.3284 2 14.5V5.5C2 4.67157 2.67157 4 3.5 4H6V3.5C6 3.22386 6.22386 3 6.5 3C6.77614 3 7 3.22386 7 3.5V4H13V3.5C13 3.22386 13.2239 3 13.5 3ZM3.5 5C3.22386 5 3 5.22386 3 5.5V14.5C3 14.7761 3.22386 15 3.5 15H16.5C16.7761 15 17 14.7761 17 14.5V5.5C17 5.22386 16.7761 5 16.5 5H14V5.5C14 5.77614 13.7761 6 13.5 6C13.2239 6 13 5.77614 13 5.5V5H7V5.5C7 5.77614 6.77614 6 6.5 6C6.22386 6 6 5.77614 6 5.5V5H3.5ZM13.1162 8.17969C13.293 7.96781 13.6083 7.93951 13.8203 8.11621C14.0322 8.29304 14.0605 8.60827 13.8838 8.82031L11.3838 11.8203C11.2939 11.9281 11.1627 11.9927 11.0225 11.999C10.8822 12.0053 10.7458 11.9528 10.6465 11.8535L9.0332 10.2402L6.88379 12.8203C6.70696 13.0322 6.39173 13.0605 6.17969 12.8838C5.96781 12.707 5.93951 12.3917 6.11621 12.1797L8.61621 9.17969L8.69043 9.10742C8.77188 9.0432 8.87221 9.00575 8.97754 9.00098C9.11781 8.99466 9.25422 9.04719 9.35352 9.14648L10.9658 10.7588L13.1162 8.17969Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Date</div>
+                  <div class="hero-detail-value u-text-style-body-3">December 17, 2026</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11.5 2C11.7761 2 12 2.22386 12 2.5C12 2.77614 11.7761 3 11.5 3H10.5V4.01953C12.0566 4.12942 13.4719 4.74753 14.582 5.70996L15.3037 4.98926C15.499 4.79436 15.8156 4.79412 16.0107 4.98926C16.2059 5.1844 16.2056 5.501 16.0107 5.69629L15.2891 6.41699C16.3542 7.64511 17 9.24674 17 11C17 14.866 13.866 18 10 18C6.13401 18 3 14.866 3 11C3 7.30217 5.86743 4.27597 9.5 4.01953V3H8.5C8.22386 3 8 2.77614 8 2.5C8 2.22386 8.22386 2 8.5 2H11.5ZM10 5C6.68629 5 4 7.68629 4 11C4 14.3137 6.68629 17 10 17C13.3137 17 16 14.3137 16 11C16 7.68629 13.3137 5 10 5ZM7.17188 8.17188C7.29007 8.05368 7.45914 8.0024 7.62305 8.03516H7.62695C7.62846 8.03541 7.63045 8.03566 7.63281 8.03613C7.63847 8.03729 7.64687 8.03982 7.65723 8.04199C7.67822 8.04638 7.70875 8.05315 7.74707 8.06152C7.82438 8.07842 7.93535 8.10307 8.07031 8.13574C8.34023 8.20109 8.7112 8.29808 9.11133 8.42383C9.51008 8.54915 9.94691 8.70603 10.3467 8.89258C10.7387 9.07552 11.132 9.30384 11.4141 9.58594C12.1951 10.367 12.1951 11.633 11.4141 12.4141C10.633 13.1951 9.36699 13.1951 8.58594 12.4141C8.30384 12.132 8.07552 11.7387 7.89258 11.3467C7.70603 10.9469 7.54915 10.5101 7.42383 10.1113C7.29808 9.7112 7.20109 9.34023 7.13574 9.07031C7.10307 8.93535 7.07842 8.82438 7.06152 8.74707C7.05315 8.70876 7.04638 8.67822 7.04199 8.65723C7.03982 8.64687 7.03729 8.63847 7.03613 8.63281C7.03566 8.63045 7.03541 8.62846 7.03516 8.62695V8.62305L7.02637 8.56055C7.01616 8.41702 7.06868 8.27507 7.17188 8.17188ZM8.37793 9.81152C8.49565 10.1861 8.63741 10.5779 8.79883 10.9238C8.96389 11.2775 9.13316 11.5472 9.29297 11.707C9.68349 12.0975 10.3165 12.0975 10.707 11.707C11.0975 11.3165 11.0975 10.6835 10.707 10.293C10.5472 10.1332 10.2775 9.96389 9.92383 9.79883C9.57792 9.63741 9.18607 9.49565 8.81152 9.37793C8.59583 9.31014 8.38783 9.25179 8.20215 9.20215C8.25179 9.38783 8.31014 9.59583 8.37793 9.81152Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Reading time</div>
+                  <div class="hero-detail-value u-text-style-body-3"><span>2</span> min</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 33 32" fill="none"><path d="M19.9047 4.26392C20.2002 3.93606 20.7077 3.90944 21.036 4.20455L29.036 11.4047L29.1485 11.5297C29.2466 11.6649 29.2999 11.8301 29.3 12C29.3 12.2266 29.2043 12.4436 29.036 12.5953L21.036 19.7954L20.9047 19.8907C20.5839 20.0792 20.1634 20.0233 19.9047 19.736C19.6463 19.4486 19.635 19.0243 19.8563 18.7251L19.9641 18.6048L26.4141 12.8H18.9C13.1565 12.8 8.50039 17.4566 8.50002 23.2001V26.4002L8.4844 26.5611C8.40996 26.9259 8.08677 27.2002 7.70002 27.2002C7.31328 27.2002 6.99009 26.9259 6.91565 26.5611L6.90002 26.4002V23.2001C6.90039 16.5729 12.2728 11.2 18.9 11.2H26.4141L19.9641 5.39519C19.6361 5.09956 19.6093 4.5922 19.9047 4.26392Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Share</div>
+                  <button type="button" class="hero-detail-value is-link hero-copy-link u-text-style-body-3 u-rich-text" data-copy-link data-copy-url="https://fanyangyang.github.io/claude-blog-cn/posts/offer-zero-data-retention-with-enterprise-frontier-safeguards/">Copy link</button>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="article-body-wrap">
+      <div class="container article-body-layout">
+        <div class="article-container">
+          <article class="article">
+            <div class="article-content u-rich-text">
+              <div data-readtime="content" class="u-rich-text-blog u-margin-trim w-richtext"><p class="">基于 Claude 构建产品的公司，现在可以为符合条件的客户提供零数据保留（ZDR）与 <a href="https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards">Enterprise Frontier Safeguards（EFS）</a>，该功能已于今日进入公开测试阶段。你的客户可以在你的产品中<em>在 ZDR 之下</em>使用我们最强大的模型（例如 Claude Fable 5.2），并配合自动化安全监控，帮助识别复杂的滥用行为。</p><p class="">我们与 100 多家客户共同开发 EFS，其中包括四分之一的《财富》100 强企业。此前，EFS ZDR 只覆盖公司对 Claude 的内部使用。Blitzy、Grok Build 和 Harvey 等客户一直在私测中努力将其扩展到<em>他们自己的</em>客户。现在，你可以在基于 Claude Platform 构建的产品中向客户提供这一能力，无论是编码智能体、分析工具、面向法务团队的合同审查工具，还是面向财务团队的研究工具。</p><h2 id="offer-zdr-to-your-customers">为你的客户提供 ZDR</h2><p class="">为了安全地提供旧版 ZDR，我们过去依赖<a href="https://www.anthropic.com/research/next-generation-constitutional-classifiers">分类器</a>来筛查单个请求是否被滥用。但复杂的攻击通常跨越多个查询，因此任何单个请求单独来看都可能是无害的。为了捕捉这类攻击，我们使用了一个额外的防御层，称为自动化安全监控。该层会在大量请求中寻找滥用模式。通过 EFS，Anthropic 可以在不存储任何客户数据的情况下提供自动化安全监控。自动化安全监控所分析的数据完全存储在由你的客户或你的公司控制的基础设施上。</p><figure style="--media-natural-width:3840px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/c818e81a98fa6aa6e9405557321b81b18106fe7a.png" width="3840" height="2712" alt="旧版 ZDR 与 EFS ZDR 的对比。两者都使用 Claude 对齐和实时分类器；只有 EFS ZDR 增加了自动化安全监控，可检测跨请求拆分的攻击并创建待审案例。" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"></figure><p class="">自动化安全监控可以帮助企业发现可能导致严重危害的故意滥用（例如攻击性网络行动）。它还可以帮助发现超出用户意图行事的智能体。</p><p class="">使用 EFS 时，由你的客户或你的公司提供输入和输出的存储，Anthropic 和你的云服务商在数据交付后都不会保留副本。这提供以下保证：</p><ul><li><strong>零数据保留。</strong>Anthropic 和你的云服务商均不保留你客户的数据。存储所有者（你的客户或你的公司）配置访问策略和审计日志，并使用自己的密钥加密安全数据。</li><li><strong>Anthropic 和你的云服务商均不进行人工审查。</strong>只有自动化安全监控和存储所有者可以访问已存储的输入和输出。</li><li><strong>我们绝不用你的数据训练。</strong>输入和输出仅用于自动化安全监控，绝不用于模型或分类器训练。</li></ul><p class="">要提供 EFS ZDR，你的公司和你的客户都需要符合条件。有关资格的详细信息，请参阅<a href="https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility">文档</a>。</p><p class="">如果你或你的客户尚不符合条件，可以<a href="https://claude.com/form/enterprise-frontier-safeguards">登记意向</a>或联系你的客户团队。在此期间，这些客户可以在你的产品中按照默认<a href="https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models">数据保留政策</a>使用 Claude 最强大的模型。</p><h2 id="how-it-works">工作原理</h2><p class="">使用 EFS ZDR 时，由你控制谁管理存储，并为每位客户分配一个 User Profile（用户配置文件）。随后自动化安全监控会寻找滥用行为，并将潜在风险标记为安全案例（Safety Case），供存储所有者审查。</p><h3>选择由谁管理存储和审查</h3><p class="">对于由谁管理存储并响应安全案例，你有两个选项：</p><ul><li><strong>由你的客户管理。</strong>你的客户将安全数据存储在自己的云账户中，并由其团队审查案例。这需要更多设置，但给客户更多控制权。你的团队只能看到安全案例，其中不包含你客户的输入和输出。选择此选项时，你的客户拥有 EFS ZDR。</li><li><strong>由你管理。</strong>你的团队代表客户存储安全数据并审查案例，这意味着每位客户的设置更少。你的团队可以访问被标记的输入和输出。选择此选项时，你的公司拥有 EFS ZDR。</li></ul><p class="">无论选择哪种方式，存储所有者都可以在自己的账户中使用 Amazon S3 或 Google Cloud Storage，并照常由云服务商对存储、读取、写入、密钥操作和任何网络传输计费。</p><figure style="--media-natural-width:3840px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/f73b52d015e6602e04eaf6bf2eb4093c0f68db2a.png" width="3840" height="4086" alt="基于 Claude 构建的产品的 EFS ZDR 架构。自动化安全系统将安全数据写入你客户或你自己的云账户中的存储，并读取以进行监控。存储所有者审查安全案例。Anthropic 只接收安全通信和监控元数据，绝不接收输入、输出或摘录。" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"></figure><h3>为每位客户分配 User Profile</h3><p class=""><a href="https://platform.claude.com/docs/en/manage-claude/user-profiles">User Profile</a> 是每位客户的 ID，你在代表其发出的每个请求中都会附带该 ID，以便我们区分不同客户的流量。它不需要包含客户名称，你也不必向我们发送。你标记哪些客户符合条件，然后将其请求路由到 EFS 工作区。如果我们将来需要根据使用政策对滥用行为采取行动，User Profile 让我们能够限制单个客户，而不是你的整个组织。对于你公司内部使用 Claude，不需要 User Profile。</p><h3>审查安全案例</h3><p class="">当自动化安全监控发现风险时，会根据你的实施方案，为你的客户或你的团队创建安全案例以供审查。管理存储的客户可以从其云存储访问案例。你可以通过 API（在支持的情况下）读取，或者如果你管理存储，则从你的云存储读取。安全案例还可以与安全信息与事件管理系统集成。只有管理存储的团队才能访问被标记的输入和输出。Anthropic 或云服务商的任何人都看不到输入和输出。</p><h2 id="get-started">开始使用</h2><p class="">你可以在原生 Claude Platform、AWS 上的 Claude Platform、Amazon Bedrock 以及 Google Cloud 上的 Claude 上，以公开测试版形式为符合条件的客户提供 EFS ZDR。对 Microsoft Foundry 的支持即将推出。</p><p class="">符合提供 EFS ZDR 条件的公司将收到通知，并附有开始使用的说明。请阅读<a href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms">开发者文档</a>了解如何设置 EFS，并阅读<a href="https://trust.anthropic.com/resources?s=a7lwkeieqk3ggz29k954j&amp;name=enterprise-frontier-safeguards:-technical-overview">安全白皮书</a>了解架构如何运作。你也可以通过 Accenture、KPMG 和 PwC 等<a href="https://partnerhub.claude.com/directory/">咨询合作伙伴</a>部署 EFS。</p></div>
+            </div>
+            <footer class="article-footer">
+              <hr>
+              <p><a href="https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards" target="_blank">查看原文</a> · 翻译由 AI 生成，如有不准确之处请以原文为准</p>
+              <p><a href="/">← 返回首页</a></p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+<footer class="footer">
+    <div class="container">
+      <p>内容来自 <a href="https://claude.com/blog" target="_blank">Claude Blog</a> · 翻译由 AI 生成 · <a href="https://github.com/fanyangyang/claude-blog-cn" target="_blank">GitHub 仓库</a></p>
+      <p class="footer-meta">最后更新：2026/12/18 12:04:46</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function copyText(text, btn, okLabel) {
+        var original = btn.textContent;
+        function done(ok) {
+          btn.textContent = ok ? (okLabel || 'Copied!') : original;
+          setTimeout(function () { btn.textContent = original; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(true); } catch (e) { done(false); }
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll('[data-explore]').forEach(function (root) {
+        var toggle = root.querySelector('[data-explore-toggle]');
+        var menu = root.querySelector('[data-explore-menu]');
+        if (!toggle || !menu) return;
+        toggle.addEventListener('click', function () {
+          var open = menu.hasAttribute('hidden');
+          if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!root.contains(e.target)) {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        var mdBtn = root.querySelector('[data-copy-markdown]');
+        var src = root.querySelector('[data-markdown-source]');
+        if (mdBtn && src) {
+          mdBtn.addEventListener('click', function () {
+            copyText(src.value, mdBtn, 'Copied!');
+          });
+        }
+      });
+      document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var url = btn.getAttribute('data-copy-url') || window.location.href;
+          copyText(url, btn, 'Copied!');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

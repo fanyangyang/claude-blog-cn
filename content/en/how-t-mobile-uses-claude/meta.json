@@ -1,0 +1,23 @@
+{
+  "slug": "how-t-mobile-uses-claude",
+  "title": "How T-Mobile uses Claude to reimagine the customer experience",
+  "date": "December 17, 2026",
+  "category": "Enterprise announcements",
+  "url": "https://claude.com/resources/articles/how-t-mobile-uses-claude",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "assets/illustrations/how-t-mobile-uses-claude.svg",
+  "illustrationBg": "heather",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "T-Mobile's engineers use Claude to bring new features to T-Life faster, launch T-Mix in a few months, and find the root cause of software issues sooner.",
+  "authors": [],
+  "readingMinutes": 8,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-17T18:38:11.399Z"
+}

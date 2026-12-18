@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>如何评估新模型：来自六个团队的四项最佳实践 — Claude Blog 中文翻译</title>
+  <meta name="description" content="真实团队分享构建评测的最佳实践：从真实工作出发，并在质量与成本之间找到合适的平衡。">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="alternate" type="application/rss+xml" title="Claude Blog 中文翻译 RSS" href="/rss.xml">
+  
+</head>
+<body>
+<header class="article-topbar">
+  <div class="container article-topbar-inner">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Blog</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item breadcrumb-current"><span>如何评估新模型：来自六个团队的四项最佳实践</span></li>
+      </ol>
+    </nav>
+    <div class="explore-dropdown" data-explore>
+      <button type="button" class="explore-toggle" data-explore-toggle aria-expanded="false" aria-haspopup="true">
+        <span>Explore here</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="explore-menu" data-explore-menu hidden>
+        <a class="explore-item" href="https://claude.com/resources/articles/how-teams-evaluate-new-models" target="_blank" rel="noopener noreferrer">关于本页提问</a>
+        <button type="button" class="explore-item" data-copy-markdown>复制为 Markdown</button>
+        <a class="explore-item" href="/posts/how-teams-evaluate-new-models/en.html">阅读英文原文 →</a>
+      </div>
+      <textarea class="u-sr-only" data-markdown-source readonly aria-hidden="true"># 如何评估新模型：来自六个团队的四项最佳实践
+
+真实团队分享构建评测的最佳实践：从真实工作出发，并在质量与成本之间找到合适的平衡。
+
+公开基准是了解模型能力的有用起点。但正如我们在介绍 [Claude Opus 5.5 (opens in new tab)](https://www.anthropic.com/claude-opus-5-5) 时所指出的，在当今的能力水平下，仅凭基准上的分差已无法说明全部问题。先进的模型正开始让许多基准趋于饱和。例如，在 SWE-bench Pro 的一个子集上，[Claude Opus 5.5 解决了 89.9% 的任务，Claude Fable 5.2 解决了 93%。 (opens in new tab)](https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf)而有时这些微小的差距源于[基础设施噪声 (opens in new tab)](https://www.anthropic.com/engineering/infrastructure-noise)，而非性能差异。
+
+我们的[AI 智能体评测指南 (opens in new tab)](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)介绍了评分器、多次试验和通过率的机制。但为了了解评测在实践中是什么样子，我们考察了六个团队（一家交易公司、一家对冲基金、一家咨询公司和三家软件公司）如何用他们真正在做的工作来测试新模型。
+
+这些团队从真实工作出发构建评测，遍历每一个 effort 设置，在准确率之外还为速度、成本和一致性打分，并且持续检查评测本身。以下是他们的做法，以及你可以借鉴的地方。
+
+## 1. 从真实工作构建评测
+
+要了解模型在你的工作上会有怎样的表现，请用真实世界的任务构建评测，并按照你自己的团队所应达到的标准来评分。Rogo 和 Walleye Capital 就是这样设计评测的：由真正从事这些工作的领域专家来创建任务、参考答案和评分标准。
+
+### Rogo：以分析师的标准要求模型
+
+Rogo 为投资银行、私募股权公司及其他金融机构运营一个 AI 平台。
+
+公开的金融基准通常只测试某项子技能或最终数字，并把源文本直接交给模型。&quot;金融业对其人员的要求更高，&quot;Rogo 应用 AI 团队的 Alex Wang 说。&quot;在金融领域，判断力甚至在核心分析开始之前就已发挥作用，从确定合适的来源（是申报文件、电话会议记录还是市场数据），到厘清每家公司和每笔交易的细微差异。&quot;
+
+为了复刻金融工作，Rogo 构建了 BigFinance Bench，包含 928 个由金融专业人士撰写的开放式研究任务。任务涵盖估值、可比公司分析、并购、盈利质量和筛选。在 Rogo 的评测中，模型可以开卷使用工具，就像金融从业者一样。
+
+在整个基准中，Rogo 制定了 15,656 条独立的评分标准，由 52 位金融专业人士撰写，并由 12 位资深评审独立审核。每个任务平均有 17 条加权标准，评估底层研究的质量、金融概念的应用和分析的严谨性，而不只是最终答案的准确性。通过对每一步打分，Rogo 能更清晰地了解模型的真实表现。
+
+&quot;推导干净的错答案一分钟就能修正，而没有推导的对答案无法被信任，也就无法使用，&quot;Wang 说。
+
+### Walleye Capital：在工作实际发生的地方测试
+
+对冲基金 Walleye Capital 用其研究人员从事的那类任务、在他们使用的同一环境中构建评测。&quot;公开基准在这里帮不上什么忙，因为它们不是针对我们的数据、我们的代码或我们的惯例运行的，&quot;Walleye Capital 中央股票量化研究工程负责人 Frank Corrao 说。
+
+任务范围从日常数据分析到 alpha 建模和投资组合优化。智能体在 Walleye 代码的真实检出环境中工作，并能访问真实市场数据。
+
+这些评测帮助 Walleye 团队了解在工作流的哪些环节可以依赖模型，哪些环节仍需要人更密切地参与。它们也帮助 Walleye 判断模型周围的指令、工具和运行框架应如何改进。
+
+## 2. 新模型上线时重测每一个 effort 级别
+
+新模型上线时，你需要重新审视 effort 设置，它决定模型在给出答案前进行多少推理、检查和探索。更高的 effort 往往意味着更多 token，因此为你的工作找到合适的默认设置，是平衡质量与成本的关键。
+
+Optiver、Deloitte 和 Factory 都发现，新模型在较低 effort 设置下的表现能够持平甚至超过较早模型在较高 effort 下的表现。（我们已详细撰文介绍如何[选择模型和 effort 设置 (opens in new tab)](https://claude.com/resources/articles/claude-model-and-effort-level-in-claude-code)。）
+
+### Optiver：相同准确率，一半推理预算
+
+全球交易公司 Optiver 在多项评测中，用其给交易实习生出的考卷测试新模型：88 道题，涵盖市场机制、衍生品定价以及风险与对冲。Optiver 让每个模型在每个 effort 级别（从低到超高）各做五遍全套试卷，且不使用工具。
+
+  
+    
+      
+        Effort
+        Claude Opus 5.5
+        Claude Opus 5
+      
+    
+    
+      低74.3%68.4%
+      中75.7%72.0%
+      高75.9%73.4%
+      超高76.8%75.0%
+    
+  
+  Optiver 2026 年 9 月对 Opus 模型内部测试的结果
+
+在比较 Opus 模型时，Optiver 发现 Opus 5.5 在中等 effort 下得分 75.7%，而 Opus 5 在超高 effort 下为 75.0%，且 Opus 5.5 使用的输出 token 少了 53%。新模型以更低的 effort 设置达到了旧模型超高 effort 的分数，推理预算约为其一半。
+
+在 Optiver 的智能体编码测试集中，结果在不同运行之间波动更大，但 Opus 5.5 在相同设置下同样以更少投入做了更多事。两个模型均在高 effort 下运行，Opus 5.5 以少 31% 的智能体轮次和少 21% 的输出 token 达到了与 Opus 5 相同的评审质量。
+
+### Deloitte：找到仍能站得住的最低设置
+
+Deloitte 用顾问们经常从事的两类工作测试 Opus 5.5。一类是审查代码中的缺陷，另一类是分析商业问题并给出行动建议。对每个任务，Deloitte 设定质量标准，并找出能够稳定达到该标准的最低 effort 设置。&quot;我们看平均值，但我们也看模型错在哪里。漏掉一个缺陷或一个计算错误都可能有影响，&quot;Deloitte Consulting LLP 首席信息官 Carl Bennett 说。
+
+在代码审查中，Opus 5.5 在最低 effort 设置下发现了 72% 的已知缺陷，而 Opus 5 在高 effort 下为 56%。对于商业分析，Deloitte 提出三个问题：
+
+- 计算是否正确？
+- 是否清楚证据显示了什么、模型假设了什么？
+- 分析是否支持所给出的建议？
+
+在 Deloitte 测试的许多任务中，Opus 5.5 在低 effort 下就达到了该标准。每出现一类新的工作，Deloitte 都会重新运行评估。
+
+Deloitte 还会统计人们在审查和修正工作上花费的时间。&quot;如果我们为答案付得更少，却要重新运行或花更多时间修正，这项工作对我们来说仍可能更贵，&quot;Bennett 说。
+
+### Factory：回报是一个新的默认设置
+
+对于为企业构建 AI 编码智能体的 Factory 来说，effort 设置影响客户的支出和等待时间。&quot;我们默认选择最能平衡成本与结果的推理级别，&quot;Factory 技术团队成员 Zimu Li 说。
+
+虽然过去这是一个高 effort 设置，但 Factory 发现，在内部评测中 Opus 5.5 在中等 effort 下可匹敌 Opus 5 在高 effort 下的表现，同时输出 token 减少 20% 到 25%，这使它成为 Factory 首个在中等 effort 下作为默认的 Anthropic 模型。
+
+## 3. 不只评估通过或失败
+
+选择合适的 effort 级别意味着在质量与成本之间找到恰当平衡，因此评分必须超越简单的通过率或失败率。Box 和 Deloitte 会衡量模型耗时、工作成本、结果的重复一致性，以及过程中出了什么问题等因素。
+
+### Box：重复运行揭示一致性
+
+在模型评估中，智能内容管理平台 Box 使用专家构建的测试用例来为 AI 智能体产出的交付物打分，而不使用真实客户内容。
+
+专家为每个任务编写一份加权标准的评分细则，其中包含陷阱项——如果模型自信地陈述文档并不支持的内容，就会被扣分。在同一次运行中，Box 跟踪 token、成本、完成时间和调用的工具。Box 还衡量多次重复运行之间的一致性，因为客户往往会在每一份合同或发票上运行同一个任务。
+
+&quot;一次运行告诉你模型能做什么，重复运行告诉你它会做什么，&quot;Box AI 产品副总裁 Yashodha Bhavnani 说。&quot;不一致不仅让你付出糟糕交付物的代价，也让你失去信任好结果的能力。&quot;
+
+在 Box 的评估中，Opus 5.5 达到同等质量水平所用的 token 仅为 Opus 5 的三分之一。
+
+### Deloitte：把漏报和误报一起统计
+
+在评估代码审查时，Deloitte 构建带有已知缺陷的案例，以便看清模型发现了哪些缺陷、漏掉了哪些，以及它多频繁地标记了实际不存在的问题。
+
+&quot;如果只衡量发现的缺陷，你可能会奖励一个把所有可能的疑虑都提出来的模型。如果只衡量误报，一个几乎什么都不说的模型可能看起来很出色，却漏掉了重要缺陷，&quot;Bennett 说。
+
+Deloitte 发现，Opus 5.5 发现了更多已知缺陷，同时给评审者带来的噪声更少。
+
+## 4. 检查评测本身，而不只是模型
+
+评测像任何工具一样需要维护。观察模型如何处理你最难的任务，可以看出评测是否仍在测量你当初设定它要测量的东西，以及何时该提高标准。
+
+### Optiver：此前模型都未发现的陷阱
+
+Optiver 的市场数据评估向模型提供来自多个数据源的交易消息，并询问哪些值得合并。这些消息带有纳秒级时间戳，分析时必须不丢失精度。人和模型都经常把这些时间戳转换为标准浮点数据类型，这会将其四舍五入，并用并不真实的时间模式扭曲下游分析。
+
+Opus 5.5 注意到其第一次计算产生了异常规律的模式。它检查了原始时间戳，发现了舍入问题，并以完整精度重新运行了比较。它获得了可得分数的 96.3%，而 Opus 5 为 93.2%，同时输出 token 减少 39%，并在 Optiver 测试的八个模型中排名第一。
+
+&quot;我们知道这是一个此前任何模型在任何评测中都未曾发现的特定问题，所以看到模型发现并正确处理它，既有趣又令人兴奋，&quot;Optiver 高级 AI 工程师 Rohan Mirchandani 说。
+
+这个陷阱是模型在其分析评测中长期失败的最后几项之一，因此该基准现在接近饱和。Optiver 计划在同一领域构建更难的评测。
+
+### Rogo：淘汰所有模型都能通过的任务
+
+Rogo 的做法相同：添加能证明产品每项新增能力的任务，并淘汰所有模型现在都能通过的任务。&quot;把评测当作一个产品，而不是一份一次性报告，&quot;Wang 说。
+
+## 下一次模型评估的清单
+
+纵观这些团队，同样的最佳实践反复出现：
+
+- **从真实工作的输入和标准出发。**
+- **遍历每一个 effort 级别，设定默认值，并在每个新模型上重新审视。**
+- **评分的范围超过任务通过率，包括延迟、成本和波动。**
+- **随着评测接近饱和，淘汰旧任务并构建更难的。**
+
+&quot;对于任何构建 AI 的公司来说，评测都应该是一种执念，&quot;Rogo 的 Alex Wang 说。
+
+要构建你的第一套评测，请观看我们的点播课程[Evals for AI agents (opens in new tab)](https://claude.com/resources/webinars/evals-for-ai-agents-how-product-builders-get-the-most-out-of-every-new-model)。</textarea>
+    </div>
+  </div>
+</header>
+<main class="main article-main">
+    <section class="hero-blog-post">
+      <div class="container hero-blog-post-contain">
+        <div class="hero-blog-post-layout">
+          <div class="hero-blog-post-content">
+            <div class="hero-illo-wrap" style="background-color: var(--illo-cactus);">
+            <img class="hero-illo-img" src="/assets/illustrations/how-teams-evaluate-new-models.svg" alt="" loading="lazy">
+          </div>
+            <h1 class="article-title u-text-style-h1">如何评估新模型：来自六个团队的四项最佳实践</h1>
+            <div class="hero-subtitle u-text-wrap-pretty"><p>真实团队分享构建评测的最佳实践：从真实工作出发，并在质量与成本之间找到合适的平衡。</p></div>
+          </div>
+          <aside class="hero-blog-post-details" aria-label="Article details">
+            <ul class="hero-detail-list">
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 17C12.7761 17 13 17.2239 13 17.5C13 17.7761 12.7761 18 12.5 18H7.5C7.22386 18 7 17.7761 7 17.5C7 17.2239 7.22386 17 7.5 17H12.5ZM10 2C13.3137 2 16 4.68629 16 8C16 9.73776 15.2608 11.3033 14.0811 12.3984L13.8389 12.6113C13.3268 13.0382 13 13.5753 13 14.124V15.5C13 15.7761 12.7761 16 12.5 16H7.5C7.22386 16 7 15.7761 7 15.5V14.124C6.99998 13.6438 6.7495 13.1727 6.34375 12.7764L6.16113 12.6113C4.84147 11.5115 4 9.85368 4 8C4 4.68629 6.68629 2 10 2ZM10 3C7.23858 3 5 5.23858 5 8C5 9.5443 5.69948 10.9248 6.80078 11.8428L7.03711 12.0557C7.57356 12.5787 7.99998 13.2899 8 14.124V15H9.5V11.207L7.14648 8.85352L7.08203 8.77539C6.95387 8.58131 6.97562 8.31735 7.14648 8.14648C7.31735 7.97562 7.58131 7.95387 7.77539 8.08203L7.85352 8.14648L10 10.293L12.1465 8.14648L12.2246 8.08203C12.4187 7.95387 12.6827 7.97562 12.8535 8.14648C13.0244 8.31735 13.0461 8.58131 12.918 8.77539L12.8535 8.85352L10.5 11.207V15H12V14.124C12 13.1706 12.5575 12.3776 13.1992 11.8428L13.4004 11.665C14.3848 10.7513 15 9.44786 15 8C15 5.23858 12.7614 3 10 3Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Category</div>
+                  <div class="hero-detail-value u-text-style-body-3">Best practices</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13.5 3C13.7761 3 14 3.22386 14 3.5V4H16.5C17.3284 4 18 4.67157 18 5.5V14.5C18 15.3284 17.3284 16 16.5 16H3.5C2.67157 16 2 15.3284 2 14.5V5.5C2 4.67157 2.67157 4 3.5 4H6V3.5C6 3.22386 6.22386 3 6.5 3C6.77614 3 7 3.22386 7 3.5V4H13V3.5C13 3.22386 13.2239 3 13.5 3ZM3.5 5C3.22386 5 3 5.22386 3 5.5V14.5C3 14.7761 3.22386 15 3.5 15H16.5C16.7761 15 17 14.7761 17 14.5V5.5C17 5.22386 16.7761 5 16.5 5H14V5.5C14 5.77614 13.7761 6 13.5 6C13.2239 6 13 5.77614 13 5.5V5H7V5.5C7 5.77614 6.77614 6 6.5 6C6.22386 6 6 5.77614 6 5.5V5H3.5ZM13.1162 8.17969C13.293 7.96781 13.6083 7.93951 13.8203 8.11621C14.0322 8.29304 14.0605 8.60827 13.8838 8.82031L11.3838 11.8203C11.2939 11.9281 11.1627 11.9927 11.0225 11.999C10.8822 12.0053 10.7458 11.9528 10.6465 11.8535L9.0332 10.2402L6.88379 12.8203C6.70696 13.0322 6.39173 13.0605 6.17969 12.8838C5.96781 12.707 5.93951 12.3917 6.11621 12.1797L8.61621 9.17969L8.69043 9.10742C8.77188 9.0432 8.87221 9.00575 8.97754 9.00098C9.11781 8.99466 9.25422 9.04719 9.35352 9.14648L10.9658 10.7588L13.1162 8.17969Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Date</div>
+                  <div class="hero-detail-value u-text-style-body-3">December 17, 2026</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11.5 2C11.7761 2 12 2.22386 12 2.5C12 2.77614 11.7761 3 11.5 3H10.5V4.01953C12.0566 4.12942 13.4719 4.74753 14.582 5.70996L15.3037 4.98926C15.499 4.79436 15.8156 4.79412 16.0107 4.98926C16.2059 5.1844 16.2056 5.501 16.0107 5.69629L15.2891 6.41699C16.3542 7.64511 17 9.24674 17 11C17 14.866 13.866 18 10 18C6.13401 18 3 14.866 3 11C3 7.30217 5.86743 4.27597 9.5 4.01953V3H8.5C8.22386 3 8 2.77614 8 2.5C8 2.22386 8.22386 2 8.5 2H11.5ZM10 5C6.68629 5 4 7.68629 4 11C4 14.3137 6.68629 17 10 17C13.3137 17 16 14.3137 16 11C16 7.68629 13.3137 5 10 5ZM7.17188 8.17188C7.29007 8.05368 7.45914 8.0024 7.62305 8.03516H7.62695C7.62846 8.03541 7.63045 8.03566 7.63281 8.03613C7.63847 8.03729 7.64687 8.03982 7.65723 8.04199C7.67822 8.04638 7.70875 8.05315 7.74707 8.06152C7.82438 8.07842 7.93535 8.10307 8.07031 8.13574C8.34023 8.20109 8.7112 8.29808 9.11133 8.42383C9.51008 8.54915 9.94691 8.70603 10.3467 8.89258C10.7387 9.07552 11.132 9.30384 11.4141 9.58594C12.1951 10.367 12.1951 11.633 11.4141 12.4141C10.633 13.1951 9.36699 13.1951 8.58594 12.4141C8.30384 12.132 8.07552 11.7387 7.89258 11.3467C7.70603 10.9469 7.54915 10.5101 7.42383 10.1113C7.29808 9.7112 7.20109 9.34023 7.13574 9.07031C7.10307 8.93535 7.07842 8.82438 7.06152 8.74707C7.05315 8.70876 7.04638 8.67822 7.04199 8.65723C7.03982 8.64687 7.03729 8.63847 7.03613 8.63281C7.03566 8.63045 7.03541 8.62846 7.03516 8.62695V8.62305L7.02637 8.56055C7.01616 8.41702 7.06868 8.27507 7.17188 8.17188ZM8.37793 9.81152C8.49565 10.1861 8.63741 10.5779 8.79883 10.9238C8.96389 11.2775 9.13316 11.5472 9.29297 11.707C9.68349 12.0975 10.3165 12.0975 10.707 11.707C11.0975 11.3165 11.0975 10.6835 10.707 10.293C10.5472 10.1332 10.2775 9.96389 9.92383 9.79883C9.57792 9.63741 9.18607 9.49565 8.81152 9.37793C8.59583 9.31014 8.38783 9.25179 8.20215 9.20215C8.25179 9.38783 8.31014 9.59583 8.37793 9.81152Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Reading time</div>
+                  <div class="hero-detail-value u-text-style-body-3"><span>12</span> min</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 33 32" fill="none"><path d="M19.9047 4.26392C20.2002 3.93606 20.7077 3.90944 21.036 4.20455L29.036 11.4047L29.1485 11.5297C29.2466 11.6649 29.2999 11.8301 29.3 12C29.3 12.2266 29.2043 12.4436 29.036 12.5953L21.036 19.7954L20.9047 19.8907C20.5839 20.0792 20.1634 20.0233 19.9047 19.736C19.6463 19.4486 19.635 19.0243 19.8563 18.7251L19.9641 18.6048L26.4141 12.8H18.9C13.1565 12.8 8.50039 17.4566 8.50002 23.2001V26.4002L8.4844 26.5611C8.40996 26.9259 8.08677 27.2002 7.70002 27.2002C7.31328 27.2002 6.99009 26.9259 6.91565 26.5611L6.90002 26.4002V23.2001C6.90039 16.5729 12.2728 11.2 18.9 11.2H26.4141L19.9641 5.39519C19.6361 5.09956 19.6093 4.5922 19.9047 4.26392Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Share</div>
+                  <button type="button" class="hero-detail-value is-link hero-copy-link u-text-style-body-3 u-rich-text" data-copy-link data-copy-url="https://fanyangyang.github.io/claude-blog-cn/posts/how-teams-evaluate-new-models/">Copy link</button>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="article-body-wrap">
+      <div class="container article-body-layout">
+        <div class="article-container">
+          <article class="article">
+            <div class="article-content u-rich-text">
+              <div data-readtime="content" class="u-rich-text-blog u-margin-trim w-richtext"><p class="">公开基准是了解模型能力的有用起点。但正如我们在介绍 <a href="https://www.anthropic.com/claude-opus-5-5" target="_blank" rel="noopener noreferrer">Claude Opus 5.5<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a> 时所指出的，在当今的能力水平下，仅凭基准上的分差已无法说明全部问题。先进的模型正开始让许多基准趋于饱和。例如，在 SWE-bench Pro 的一个子集上，<a href="https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf" target="_blank" rel="noopener noreferrer">Claude Opus 5.5 解决了 89.9% 的任务，Claude Fable 5.2 解决了 93%。<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>而有时这些微小的差距源于<a href="https://www.anthropic.com/engineering/infrastructure-noise" target="_blank" rel="noopener noreferrer">基础设施噪声<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>，而非性能差异。</p><p class="">我们的<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">AI 智能体评测指南<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>介绍了评分器、多次试验和通过率的机制。但为了了解评测在实践中是什么样子，我们考察了六个团队（一家交易公司、一家对冲基金、一家咨询公司和三家软件公司）如何用他们真正在做的工作来测试新模型。</p><p class="">这些团队从真实工作出发构建评测，遍历每一个 effort 设置，在准确率之外还为速度、成本和一致性打分，并且持续检查评测本身。以下是他们的做法，以及你可以借鉴的地方。</p><h2 id="1-build-your-eval-from-real-work">1. 从真实工作构建评测</h2><p class="">要了解模型在你的工作上会有怎样的表现，请用真实世界的任务构建评测，并按照你自己的团队所应达到的标准来评分。Rogo 和 Walleye Capital 就是这样设计评测的：由真正从事这些工作的领域专家来创建任务、参考答案和评分标准。</p><h3>Rogo：以分析师的标准要求模型</h3><p class="">Rogo 为投资银行、私募股权公司及其他金融机构运营一个 AI 平台。</p><p class="">公开的金融基准通常只测试某项子技能或最终数字，并把源文本直接交给模型。"金融业对其人员的要求更高，"Rogo 应用 AI 团队的 Alex Wang 说。"在金融领域，判断力甚至在核心分析开始之前就已发挥作用，从确定合适的来源（是申报文件、电话会议记录还是市场数据），到厘清每家公司和每笔交易的细微差异。"</p><p class="">为了复刻金融工作，Rogo 构建了 BigFinance Bench，包含 928 个由金融专业人士撰写的开放式研究任务。任务涵盖估值、可比公司分析、并购、盈利质量和筛选。在 Rogo 的评测中，模型可以开卷使用工具，就像金融从业者一样。</p><p class="">在整个基准中，Rogo 制定了 15,656 条独立的评分标准，由 52 位金融专业人士撰写，并由 12 位资深评审独立审核。每个任务平均有 17 条加权标准，评估底层研究的质量、金融概念的应用和分析的严谨性，而不只是最终答案的准确性。通过对每一步打分，Rogo 能更清晰地了解模型的真实表现。</p><p class="">"推导干净的错答案一分钟就能修正，而没有推导的对答案无法被信任，也就无法使用，"Wang 说。</p><h3>Walleye Capital：在工作实际发生的地方测试</h3><p class="">对冲基金 Walleye Capital 用其研究人员从事的那类任务、在他们使用的同一环境中构建评测。"公开基准在这里帮不上什么忙，因为它们不是针对我们的数据、我们的代码或我们的惯例运行的，"Walleye Capital 中央股票量化研究工程负责人 Frank Corrao 说。</p><p class="">任务范围从日常数据分析到 alpha 建模和投资组合优化。智能体在 Walleye 代码的真实检出环境中工作，并能访问真实市场数据。</p><p class="">这些评测帮助 Walleye 团队了解在工作流的哪些环节可以依赖模型，哪些环节仍需要人更密切地参与。它们也帮助 Walleye 判断模型周围的指令、工具和运行框架应如何改进。</p><h2 id="2-re-test-every-effort-level-when-a-new-model-lands">2. 新模型上线时重测每一个 effort 级别</h2><p class="">新模型上线时，你需要重新审视 effort 设置，它决定模型在给出答案前进行多少推理、检查和探索。更高的 effort 往往意味着更多 token，因此为你的工作找到合适的默认设置，是平衡质量与成本的关键。</p><p class="">Optiver、Deloitte 和 Factory 都发现，新模型在较低 effort 设置下的表现能够持平甚至超过较早模型在较高 effort 下的表现。（我们已详细撰文介绍如何<a href="https://claude.com/resources/articles/claude-model-and-effort-level-in-claude-code" target="_blank" rel="noopener noreferrer">选择模型和 effort 设置<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>。）</p><h3>Optiver：相同准确率，一半推理预算</h3><p class="">全球交易公司 Optiver 在多项评测中，用其给交易实习生出的考卷测试新模型：88 道题，涵盖市场机制、衍生品定价以及风险与对冲。Optiver 让每个模型在每个 effort 级别（从低到超高）各做五遍全套试卷，且不使用工具。</p><div class="HtmlEmbed-module-scss-module__yZf7SG__embed" data-html-embed=""><div style="overflow-x:auto;margin:1.5em 0;">
+  <table style="width:100%;border-collapse:collapse;font-size:16px;line-height:1.4;">
+    <thead>
+      <tr>
+        <th style="text-align:left;padding:10px 12px;border-bottom:2px solid #d1cfc5;font-weight:600;">Effort</th>
+        <th style="text-align:left;padding:10px 12px;border-bottom:2px solid #d1cfc5;font-weight:600;">Claude Opus 5.5</th>
+        <th style="text-align:left;padding:10px 12px;border-bottom:2px solid #d1cfc5;font-weight:600;">Claude Opus 5</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:10px 12px;border-bottom:1px solid #e8e6dc;">低</td><td style="padding:10px 12px;border-bottom:1px solid #e8e6dc;">74.3%</td><td style="padding:10px 12px;border-bottom:1px solid #e8e6dc;">68.4%</td></tr>
+      <tr><td style="padding:10px 12px;border-bottom:1px solid #e8e6dc;">中</td><td style="padding:10px 12px;border-bottom:1px solid #e8e6dc;">75.7%</td><td style="padding:10px 12px;border-bottom:1px solid #e8e6dc;">72.0%</td></tr>
+      <tr><td style="padding:10px 12px;border-bottom:1px solid #e8e6dc;">高</td><td style="padding:10px 12px;border-bottom:1px solid #e8e6dc;">75.9%</td><td style="padding:10px 12px;border-bottom:1px solid #e8e6dc;">73.4%</td></tr>
+      <tr><td style="padding:10px 12px;border-bottom:1px solid #e8e6dc;">超高</td><td style="padding:10px 12px;border-bottom:1px solid #e8e6dc;">76.8%</td><td style="padding:10px 12px;border-bottom:1px solid #e8e6dc;">75.0%</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:8px;font-size:14px;font-style:italic;">Optiver 2026 年 9 月对 Opus 模型内部测试的结果</p>
+</div></div><p class="">在比较 Opus 模型时，Optiver 发现 Opus 5.5 在中等 effort 下得分 75.7%，而 Opus 5 在超高 effort 下为 75.0%，且 Opus 5.5 使用的输出 token 少了 53%。新模型以更低的 effort 设置达到了旧模型超高 effort 的分数，推理预算约为其一半。</p><p class="">在 Optiver 的智能体编码测试集中，结果在不同运行之间波动更大，但 Opus 5.5 在相同设置下同样以更少投入做了更多事。两个模型均在高 effort 下运行，Opus 5.5 以少 31% 的智能体轮次和少 21% 的输出 token 达到了与 Opus 5 相同的评审质量。</p><h3>Deloitte：找到仍能站得住的最低设置</h3><p class="">Deloitte 用顾问们经常从事的两类工作测试 Opus 5.5。一类是审查代码中的缺陷，另一类是分析商业问题并给出行动建议。对每个任务，Deloitte 设定质量标准，并找出能够稳定达到该标准的最低 effort 设置。"我们看平均值，但我们也看模型错在哪里。漏掉一个缺陷或一个计算错误都可能有影响，"Deloitte Consulting LLP 首席信息官 Carl Bennett 说。</p><p class="">在代码审查中，Opus 5.5 在最低 effort 设置下发现了 72% 的已知缺陷，而 Opus 5 在高 effort 下为 56%。对于商业分析，Deloitte 提出三个问题：</p><ul><li>计算是否正确？</li><li>是否清楚证据显示了什么、模型假设了什么？</li><li>分析是否支持所给出的建议？</li></ul><p class="">在 Deloitte 测试的许多任务中，Opus 5.5 在低 effort 下就达到了该标准。每出现一类新的工作，Deloitte 都会重新运行评估。</p><p class="">Deloitte 还会统计人们在审查和修正工作上花费的时间。"如果我们为答案付得更少，却要重新运行或花更多时间修正，这项工作对我们来说仍可能更贵，"Bennett 说。</p><h3>Factory：回报是一个新的默认设置</h3><p class="">对于为企业构建 AI 编码智能体的 Factory 来说，effort 设置影响客户的支出和等待时间。"我们默认选择最能平衡成本与结果的推理级别，"Factory 技术团队成员 Zimu Li 说。</p><p class="">虽然过去这是一个高 effort 设置，但 Factory 发现，在内部评测中 Opus 5.5 在中等 effort 下可匹敌 Opus 5 在高 effort 下的表现，同时输出 token 减少 20% 到 25%，这使它成为 Factory 首个在中等 effort 下作为默认的 Anthropic 模型。</p><h2 id="3-score-more-than-pass-or-fail">3. 不只评估通过或失败</h2><p class="">选择合适的 effort 级别意味着在质量与成本之间找到恰当平衡，因此评分必须超越简单的通过率或失败率。Box 和 Deloitte 会衡量模型耗时、工作成本、结果的重复一致性，以及过程中出了什么问题等因素。</p><h3>Box：重复运行揭示一致性</h3><p class="">在模型评估中，智能内容管理平台 Box 使用专家构建的测试用例来为 AI 智能体产出的交付物打分，而不使用真实客户内容。</p><p class="">专家为每个任务编写一份加权标准的评分细则，其中包含陷阱项——如果模型自信地陈述文档并不支持的内容，就会被扣分。在同一次运行中，Box 跟踪 token、成本、完成时间和调用的工具。Box 还衡量多次重复运行之间的一致性，因为客户往往会在每一份合同或发票上运行同一个任务。</p><p class="">"一次运行告诉你模型能做什么，重复运行告诉你它会做什么，"Box AI 产品副总裁 Yashodha Bhavnani 说。"不一致不仅让你付出糟糕交付物的代价，也让你失去信任好结果的能力。"</p><p class="">在 Box 的评估中，Opus 5.5 达到同等质量水平所用的 token 仅为 Opus 5 的三分之一。</p><h3>Deloitte：把漏报和误报一起统计</h3><p class="">在评估代码审查时，Deloitte 构建带有已知缺陷的案例，以便看清模型发现了哪些缺陷、漏掉了哪些，以及它多频繁地标记了实际不存在的问题。</p><p class="">"如果只衡量发现的缺陷，你可能会奖励一个把所有可能的疑虑都提出来的模型。如果只衡量误报，一个几乎什么都不说的模型可能看起来很出色，却漏掉了重要缺陷，"Bennett 说。</p><p class="">Deloitte 发现，Opus 5.5 发现了更多已知缺陷，同时给评审者带来的噪声更少。</p><h2 id="4-check-the-eval-not-just-the-model">4. 检查评测本身，而不只是模型</h2><p class="">评测像任何工具一样需要维护。观察模型如何处理你最难的任务，可以看出评测是否仍在测量你当初设定它要测量的东西，以及何时该提高标准。</p><h3>Optiver：此前模型都未发现的陷阱</h3><p class="">Optiver 的市场数据评估向模型提供来自多个数据源的交易消息，并询问哪些值得合并。这些消息带有纳秒级时间戳，分析时必须不丢失精度。人和模型都经常把这些时间戳转换为标准浮点数据类型，这会将其四舍五入，并用并不真实的时间模式扭曲下游分析。</p><p class="">Opus 5.5 注意到其第一次计算产生了异常规律的模式。它检查了原始时间戳，发现了舍入问题，并以完整精度重新运行了比较。它获得了可得分数的 96.3%，而 Opus 5 为 93.2%，同时输出 token 减少 39%，并在 Optiver 测试的八个模型中排名第一。</p><p class="">"我们知道这是一个此前任何模型在任何评测中都未曾发现的特定问题，所以看到模型发现并正确处理它，既有趣又令人兴奋，"Optiver 高级 AI 工程师 Rohan Mirchandani 说。</p><p class="">这个陷阱是模型在其分析评测中长期失败的最后几项之一，因此该基准现在接近饱和。Optiver 计划在同一领域构建更难的评测。</p><h3>Rogo：淘汰所有模型都能通过的任务</h3><p class="">Rogo 的做法相同：添加能证明产品每项新增能力的任务，并淘汰所有模型现在都能通过的任务。"把评测当作一个产品，而不是一份一次性报告，"Wang 说。</p><h2 id="a-checklist-for-your-next-model-eval">下一次模型评估的清单</h2><p class="">纵观这些团队，同样的最佳实践反复出现：</p><ol><li><strong>从真实工作的输入和标准出发。</strong></li><li><strong>遍历每一个 effort 级别，设定默认值，并在每个新模型上重新审视。</strong></li><li><strong>评分的范围超过任务通过率，包括延迟、成本和波动。</strong></li><li><strong>随着评测接近饱和，淘汰旧任务并构建更难的。</strong></li></ol><p class="">"对于任何构建 AI 的公司来说，评测都应该是一种执念，"Rogo 的 Alex Wang 说。</p><p class="">要构建你的第一套评测，请观看我们的点播课程<a href="https://claude.com/resources/webinars/evals-for-ai-agents-how-product-builders-get-the-most-out-of-every-new-model" target="_blank" rel="noopener noreferrer">Evals for AI agents<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>。</p></div>
+            </div>
+            <footer class="article-footer">
+              <hr>
+              <p><a href="https://claude.com/resources/articles/how-teams-evaluate-new-models" target="_blank">查看原文</a> · 翻译由 AI 生成，如有不准确之处请以原文为准</p>
+              <p><a href="/">← 返回首页</a></p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+<footer class="footer">
+    <div class="container">
+      <p>内容来自 <a href="https://claude.com/blog" target="_blank">Claude Blog</a> · 翻译由 AI 生成 · <a href="https://github.com/fanyangyang/claude-blog-cn" target="_blank">GitHub 仓库</a></p>
+      <p class="footer-meta">最后更新：2026/12/18 12:04:46</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function copyText(text, btn, okLabel) {
+        var original = btn.textContent;
+        function done(ok) {
+          btn.textContent = ok ? (okLabel || 'Copied!') : original;
+          setTimeout(function () { btn.textContent = original; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(true); } catch (e) { done(false); }
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll('[data-explore]').forEach(function (root) {
+        var toggle = root.querySelector('[data-explore-toggle]');
+        var menu = root.querySelector('[data-explore-menu]');
+        if (!toggle || !menu) return;
+        toggle.addEventListener('click', function () {
+          var open = menu.hasAttribute('hidden');
+          if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!root.contains(e.target)) {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        var mdBtn = root.querySelector('[data-copy-markdown]');
+        var src = root.querySelector('[data-markdown-source]');
+        if (mdBtn && src) {
+          mdBtn.addEventListener('click', function () {
+            copyText(src.value, mdBtn, 'Copied!');
+          });
+        }
+      });
+      document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var url = btn.getAttribute('data-copy-url') || window.location.href;
+          copyText(url, btn, 'Copied!');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

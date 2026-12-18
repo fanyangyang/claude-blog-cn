@@ -1,0 +1,28 @@
+{
+  "slug": "the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+  "title": "The path to an AI-native SDLC: where and how to start",
+  "date": "December 17, 2026",
+  "category": "Best practices",
+  "url": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "assets/illustrations/the-path-to-an-ai-native-sdlc-where-and-how-to-start.svg",
+  "illustrationBg": "heather",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "How to start building an AI-native SDLC with Claude Code: the prerequisites, then three steps to set targets, find your longest wait, and fix one bottleneck.",
+  "authors": [],
+  "readingMinutes": 16,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-17T18:38:12.298Z",
+  "translated": true,
+  "translatedTitle": "通往 AI 原生 SDLC 的路径：从哪里开始、如何开始",
+  "translatedSubtitle": "如何用 Claude Code 开始构建 AI 原生 SDLC：先满足前提条件，再用三个步骤设定目标、找到最长的等待，并解决一个瓶颈。",
+  "translatedAt": "2026-12-18T04:08:58.893Z",
+  "translateLang": "zh"
+}

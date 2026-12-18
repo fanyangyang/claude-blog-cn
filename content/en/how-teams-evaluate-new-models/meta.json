@@ -1,0 +1,23 @@
+{
+  "slug": "how-teams-evaluate-new-models",
+  "title": "How to evaluate new models: four best practices from six teams",
+  "date": "December 17, 2026",
+  "category": "Best practices",
+  "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "assets/illustrations/how-teams-evaluate-new-models.svg",
+  "illustrationBg": "cactus",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "Real teams share best practices on building evals from real work and finding the right balance between quality and cost.",
+  "authors": [],
+  "readingMinutes": 12,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-17T19:52:59.001Z"
+}

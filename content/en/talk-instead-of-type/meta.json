@@ -1,0 +1,23 @@
+{
+  "slug": "talk-instead-of-type",
+  "title": "Talk instead of type with Claude in more apps and languages",
+  "date": "December 17, 2026",
+  "category": "Product updates",
+  "url": "https://claude.com/resources/articles/talk-instead-of-type",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "assets/illustrations/talk-instead-of-type.svg",
+  "illustrationBg": "peach",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.",
+  "authors": [],
+  "readingMinutes": 4,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-17T18:38:11.761Z"
+}
