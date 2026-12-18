@@ -6,13 +6,27 @@
     <description>Anthropic Claude 官方博客的中文翻译</description>
     <atom:link href="https://fanyangyang.github.io/claude-blog-cn/rss.xml" rel="self" type="application/rss+xml"/>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 18 Dec 2026 16:05:19 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 22:05:47 GMT</lastBuildDate>
     <item>
       <title>Morgan Stanley 与 Claude 合作调查财务差异，助力基金管理业务</title>
       <link>https://fanyangyang.github.io/claude-blog-cn/posts/morgan-stanley-works-with-claude/</link>
       <guid>https://fanyangyang.github.io/claude-blog-cn/posts/morgan-stanley-works-with-claude/</guid>
       <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
       <category>Enterprise announcements</category>
+    </item>
+    <item>
+      <title>Salesforce 的 Meir Amiel：为什么安全保障应当属于架构</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture/</guid>
+      <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Perspectives</category>
+    </item>
+    <item>
+      <title>防御方现在就该启动的七个安全项目</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/seven-security-projects-defenders-start-now/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/seven-security-projects-defenders-start-now/</guid>
+      <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Best practices</category>
     </item>
     <item>
       <title>T-Mobile 如何借助 Claude 重塑客户体验</title>

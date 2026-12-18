@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>防御方现在就该启动的七个安全项目 — Claude Blog 中文翻译</title>
+  <meta name="description" content="从可观测性到后量子密码学：那些需要更多投入、但值得现在就立项的安全工作。">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="alternate" type="application/rss+xml" title="Claude Blog 中文翻译 RSS" href="/rss.xml">
+  
+</head>
+<body>
+<header class="article-topbar">
+  <div class="container article-topbar-inner">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Blog</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item breadcrumb-current"><span>防御方现在就该启动的七个安全项目</span></li>
+      </ol>
+    </nav>
+    <div class="explore-dropdown" data-explore>
+      <button type="button" class="explore-toggle" data-explore-toggle aria-expanded="false" aria-haspopup="true">
+        <span>Explore here</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="explore-menu" data-explore-menu hidden>
+        <a class="explore-item" href="https://claude.com/resources/articles/seven-security-projects-defenders-start-now" target="_blank" rel="noopener noreferrer">关于本页提问</a>
+        <button type="button" class="explore-item" data-copy-markdown>复制为 Markdown</button>
+        <a class="explore-item" href="/posts/seven-security-projects-defenders-start-now/en.html">阅读英文原文 →</a>
+      </div>
+      <textarea class="u-sr-only" data-markdown-source readonly aria-hidden="true"># 防御方现在就该启动的七个安全项目
+
+从可观测性到后量子密码学：那些需要更多投入、但值得现在就立项的安全工作。
+
+在本系列 *Giving defenders the advantage* 的[第一篇文章 (opens in new tab)](https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition)中，我们介绍了防御方可以立即着手、用于发现并修补安全缺口的六个步骤。其中大多数工作，安全团队在几天或几周内就能完成。现在我们分享那些需要更多投入的工作。
+
+这些项目需要时间和预算，很多还需要安全团队之外的部门支持。它们都不是新概念，变的是防御方在出事之后还剩多少时间。在九月的[威胁情报报告 (opens in new tab)](https://www.anthropic.com/threat-intelligence-report-september-2026)中，我们描述过一起事件：从一个被窃取的开发者令牌，到完全控制整个云环境，只用了大约三个小时。
+
+我们知道多数安全团队已经深陷漏洞修复之中，看到一长串跨季度项目可能会觉得吃力。根据我们的经验，AI 现在已经能接手这类项目中过去容易卡住的大量工作，下文各个部分会指出具体在哪儿。每个项目都有一个现在就能做的第一步，而项目一旦落地，日常工作的负担就会减轻。
+
+## 1. 建立智能体可用的可观测性
+
+*第一步：选出事件发生后第一个小时内你必须得到答案的 10 个问题，并计时看今天每个问题要花多久。*
+
+这个身份在过去 30 天里碰过什么？哪些主机访问过这个地址？这个服务归谁负责，如果我们把它关掉会坏什么？
+
+在[上一篇文章 (opens in new tab)](https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition)中，我们建议集中收集日志、保存时间远超 90 天，并给智能体只读访问权限。更长线的项目，是让这些数据完整且可用。
+
+Mandiant 报告称，攻击者会[刻意攻击 (opens in new tab)](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026)边缘与核心网络设备，比如 VPN 和路由器，而这类设备通常缺少端点检测与响应（EDR）遥测。把这类设备的日志，连同虚拟机监控程序、SaaS 应用、构建系统以及你们自己的 AI 智能体的日志，都接进同一条管道。
+
+然后让数据容易理解和分析。尽可能把事件归一化到通用模式，比如 [OCSF (opens in new tab)](https://ocsf.io/)，同步时钟并以 UTC 记录事件，为用户、主机和工作负载使用一致的标识符。为每个字段写清含义。智能体就像新来的分析师，遇到没有文档的字段，可能会得出错误结论。
+
+日志说明发生了什么，但不说明它是否重要。把分析师脑子里的那部分上下文开放给智能体读取：源代码、资产清单、服务归属、网络拓扑、变更记录、过往事件报告。这种组合访问权对攻击者同样有价值，所以要给每个智能体独立身份、只开放它需要的来源，并把它在日志里读到的一切视为不可信输入。在 Anthropic，人类分析师可以用自然语言查询[所有安全关键日志 (opens in new tab)](https://claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity)，并且每次调查都能审计 Claude 具体查看了什么。
+
+记住，日志本身也可能被入侵或篡改。保护可观测性基础设施的力度，至少要和你最关键的系统相当，并为它被入侵或变得不可信的情况准备备份方案。
+
+## 2. 建立一张常青的资产地图
+
+*第一步：从上周的告警里挑出 10 台主机、服务或云账户，逐个在资产清单里查一遍。数一数有多少被登记、有当前负责人、说明了该资产的功能，并展示了它连接到哪里。*
+
+很多资产清单不完整、已过期，或者智能体难以访问。这在攻击发生时会耗费时间：响应人员必须先弄清被攻陷的系统是什么、它能到达什么，然后才能行动。已经握有这些答案的响应人员，行动会快得多。
+
+要随时备好这些答案，就得建立一张完整、最新的资产地图。凡攻击者可能针对的、可能用来进入的、或可能用来在组织内部横向移动的，都要包含进来。务必把网络与运营技术（OT）设备，以及服务器和工作站都纳入。对每个资产记录：它是什么、归谁负责、做什么、持有什么数据、如何与其他部分连接。OT 方面，CISA 及其合作伙伴的[资产清单指南 (opens in new tab)](https://www.ic3.gov/CSA/2025/250813.pdf)是个不错的起点。
+
+让智能体来维护这张地图，使它长期常青，环境变化时依然准确。它们可以核对来自云账户、身份提供商、EDR、网络扫描和代码仓库的数据，并把调查中学到的东西更新回地图。
+
+你不需要自研或采购一套复杂系统。智能体可以生成地图，并存在你已有的基础设施上，比如云对象存储、git 仓库或数据库。如果已有清单系统，确保它覆盖所有资产类型且有足够细节，并能被智能体访问。把地图的带版本备份存到核心基础设施之外的地方。同时保护这张地图、限制谁能读、什么能读，因为它可能向攻击者指明下一步往哪走。
+
+## 3. 按韧性与灵活性设计基础设施
+
+*第一步：选一个关键服务，测算从零重建需要多久——过程中不能使用生产身份提供商，也不能使用入侵者可能持有的任何凭据。*
+
+有些攻击总会得手，所以目标是限制入侵者能走多远，以及你恢复需要多久。
+
+攻击者也明白这一点。Mandiant 发现勒索软件运营者正在[主动攻击 (opens in new tab)](https://services.google.com/fh/files/misc/m-trends-2026-executive-edition-en.pdf)备份基础设施、身份服务和虚拟化管理平面。把不可变备份放在独立的管理域中，凭据不依赖生产目录，并定期测试完整恢复。
+
+为限制影响范围，我们[建议 (opens in new tab)](https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense)团队像对待来自互联网的请求那样，对服务之间的每一次请求都做认证与授权。用工作负载身份隔离服务，以网络分段作为兜底，并默认拒绝出站流量，让被攻陷的主机几乎无处可送数据。对你自己部署的智能体也要用同一标准：独立身份、最小权限、沙箱环境。
+
+灵活性和加固同样重要。如果基础设施用代码定义、并从已知良好的镜像构建，那么在采集完调查所需证据后，你可以直接替换可疑主机，而不是去清理它。如果凭据是短时的、轮换是自动的，你就能快速轮换。对签名密钥、CA 根证书和第三方持有的机密要单独规划。把紧急时会想用的开关提前建好并测试，比如切断某家供应商的访问、关闭某个功能、或以降级模式运行某个服务。
+
+对无法重建的遗留系统，隔离它们、密切监控，并给替代方案定下日期。那些过去因成本过高而无法立项的迁移，现在[值得重新考虑 (opens in new tab)](https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects)，因为模型在阅读旧代码、补写文档、补齐缺失测试、以及确保迁移或重写能通过测试方面，效率越来越高。
+
+## 4. 缩短漏洞与补丁的处理周期
+
+*第一步：拿最近 20 个严重漏洞，梳理从披露到生产环境验证修复之间时间都花在哪。把真正干活的小时数，与等待负责人、审批、测试环境或维护窗口的天数分开。*
+
+在 Verizon 最新的[数据泄露调查报告 (opens in new tab)](https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf)中，2025 年各组织仅完全修复了在其环境中发现的 CISA 已知被利用漏洞的 26%，低于上一年的 38%。完全解决的中位时间从 32 天上升到 43 天。我们在 [Project Glasswing (opens in new tab)](https://www.anthropic.com/research/glasswing-initial-update) 中也观察到同样的压力：进展受限于漏洞能被多快验证、披露和修复。
+
+*截至 2026 年 12 月 5 日，Claude 模型已在开源软件中发现 60,727 个候选漏洞。Anthropic 已向维护者报告其中的 5,279 个，其中 1,424 个已打上补丁。* *[来源 (opens in new tab)](https://red.anthropic.com/2026/cvd/)。*
+
+我们建议：对面向互联网系统上的严重缺陷，在补丁发布后 24 小时内完成修复；对其他已被利用或可达的漏洞，在数天内完成。打补丁并不是唯一途径。正如我们在[上一篇文章 (opens in new tab)](https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition)中所说，有时仅靠配置或安全态势的调整，就能缓解某个漏洞。
+
+很少有组织能靠要求大家干得更快来达到这个目标。流程必须改变：
+
+- 为每个资产和代码仓库指定负责人，让发现项能自动流转。
+- 按在你环境中的可利用性和可达性排序，参考 [EPSS (opens in new tab)](https://www.first.org/epss/) 和 [SSVC (opens in new tab)](https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc) 等输入，而不是只看 [CVSS (opens in new tab)](https://www.first.org/cvss/) 分数。
+- 事先约定哪些变更类别属于免审批，比如操作系统更新、依赖项的安全修复、基础镜像重建，让它们绕过变更委员会这类缓慢流程直接发布。
+- 对常规依赖更新，固定版本号并在采用新版本前等待一段合理时间，避免自动把被投毒的包带上线。升级前用软件组成分析（SCA）工具扫描依赖项的已知风险。
+- 投入建设自动化测试、金丝雀发布和快速回滚。团队不敢打补丁是因为怕出故障，解决办法是让糟糕的补丁容易被发现、也容易撤销。上文建议的韧性工作在这里至关重要：如果你能快速回滚或重建，就能放心让智能体提交更多补丁。
+- 在运行系统上验证修复。工单关闭并不等于漏洞消失。
+
+AI 可以在每个阶段帮忙：去重并校验发现项、补写缺失的测试、提出修复方案。先从低风险系统开始，衡量修复能撑住的概率，再根据证据扩大范围。
+
+*在威胁模型和沙箱上的一次性投入，可以支撑起发现、验证、分流、修复的重复循环。[来源 (opens in new tab)](https://claude.com/resources/articles/using-llms-to-secure-source-code)。*
+
+也会有根本不存在补丁的时候。VulnCheck 发现，2025 年首次已知被利用的漏洞中，有[近 29% (opens in new tab)](https://www.vulncheck.com/blog/state-of-exploitation-2026)在其 CVE 发布当天或之前就已遭到攻击。提前想清楚哪些缓解措施你能在几小时内用上——是关闭某个功能、限制访问，还是直接把系统下线。问清供应商发布修复的速度，并把答案写进合同。
+
+## 5. 要求每次变更都做 AI 安全审查与威胁建模
+
+*第一步：拿你自己代码里最近发现的 10 个漏洞，让智能体对引入它们的拉取请求做一遍审查。*它抓到的数量，就说明强制审查本可以拦下多少这类工作。
+
+今年四月，我们建议[把 AI 代码审查接入 CI (opens in new tab)](https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense)，并对高置信度的安全发现项阻止合并。让智能体的安全审查成为每个拉取请求的强制环节，包括其他智能体写的那些，并把基础设施即代码和流水线配置也纳入。先在少数仓库上以建议模式运行，调优到开发者信任这些发现项，再把它变成必过检查，同时保留一条有记录的例外通道。
+
+每个仓库都保留一份威胁模型，并在影响它的变更中、于同一个拉取请求内更新它。很多团队只在设计阶段做一次威胁建模，代码一变文档就过期了。如果还没有，[Claude Security 插件 (opens in new tab)](https://claude.com/marketplace/plugins/claude-security)（测试版）可以阅读你的代码，起草一版供你审阅。
+
+智能体可以把每次变更与模型对照，标出模型未覆盖的新入口、数据流、依赖项或信任边界，然后起草更新供作者批准。一份最新的威胁模型，也能给做审查的智能体提供判断哪些发现项重要的上下文。
+
+## 6. 为更快、重叠发生的事件做准备
+
+*第一步：列出事件响应计划中必须由人执行的步骤。对每一步都问一遍：能否事先决定、能否授权给值班人员、能否由智能体准备好，只让人来批准或驳回。*
+
+很多计划假设一次只处理一起事件，且有一两天时间组织。在 Palo Alto Networks Unit 42 调查的[最快的那四分之一案例 (opens in new tab)](https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report)中，攻击者从初始访问到数据外泄只用了 72 分钟。CrowdStrike 发现，2025 年犯罪团伙平均只用[29 分钟 (opens in new tab)](https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/)就从第一个被攻陷的系统跳到另一个，最快只要 27 秒。一个低危告警，可能在有人打开工单之前就已经升级成严重事件。
+
+明确并记录：哪些抑制动作可以自动执行，哪些值班响应人员可以单独决定，哪些需要升级。撤销会话或隔离一台笔记本容易回退，很适合自动化。关停一套创收系统是业务决策，业务方应该在人出事之前就做决定，并记录阈值。
+
+提前尽力把这件事变成高管一个轻松的决定，而不需要再开会讨论。智能体很适合收集证据、构建时间线、起草更新。重大抑制决策、披露以及对外告知客户的内容，仍应由人来负责。
+
+要为响应工具本身失效做准备。建立带外通信、应急账号，以及运行手册和联系人清单的离线副本。与事件响应公司和外部律师预备好服务协议，并弄清通报的时限。如果 AI 参与你的响应流程，确认它已获准处理事件数据，并现在就去申请 Anthropic 网络验证计划中的 [Defense Access (opens in new tab)](https://www.anthropic.com/news/cyber-verification-program)。
+
+与参与事件响应的关键人员做一次演练。在早前的一份指南中，我们建议做一场[同一周内发生五起事件 (opens in new tab)](https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense)的桌面演练，我们仍然认为这是合适的题目。要让法务、传播以及需要做艰难决定的高管都参与，并加入一个关键供应商或你的身份提供商被攻陷的场景。[CISA 的桌面演练包 (opens in new tab)](https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages)和 [NIST SP 800-61 Rev. 3 (opens in new tab)](https://csrc.nist.gov/pubs/sp/800/61/r3/final)是不错的起点。
+
+## 7. 加快向量子安全密码学迁移
+
+*第一步：为后量子密码学（PQC）迁移指定负责人，并启动清点工作，覆盖密钥交换与签名。*
+
+本月早些时候，美国政府敦促各组织尽快迁移到 NIST 的后量子标准，我们也与业界同行一起[强烈支持 (opens in new tab)](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)该指引。我们与 OpenAI 的[联合声明 (opens in new tab)](https://www.anthropic.com/news/joint-statement-cryptography)有更多背景，包括我们计划把自身的迁移提前到 2027 年上半年，其中关键系统会更早完成。
+
+[NSA 的指引 (opens in new tab)](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)是为国家安全系统写的，但对任何安全团队都是不错的起点。先清点你在应用、基础设施和供应商环节中使用密码学的位置，然后评估风险、排定优先级并作出改动。智能体可以扫描代码和配置中的加密库、算法与证书，完成其中大量检索工作，并能在系统变化时保持清单最新。
+
+NIST 关于[密码敏捷性 (opens in new tab)](https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final)的文章讲了如何走向无需大改就能替换算法的系统，这值得一做。你的密码学很多藏在采购的产品里，所以也要向供应商要他们的时间表。
+
+这项工作依赖本文中的其他项目。一份好的清单、自动化的证书与密钥轮换，以及一条快速安全的投产路径，都能缩短迁移周期。
+
+## 现在就动手
+
+这些项目都需要时间，这正是现在就要启动的理由。给每一个指定负责人、一条预算和一项跟踪指标：
+
+- **可观测性：**回答你那 10 个事件问题需要多久。
+- **资产地图：**有已验证负责人且在近期更新过的资产占比。
+- **韧性：**从零重建一个关键服务需要多久。
+- **补丁：**从漏洞披露到生产环境验证修复的中位时间。
+- **安全审查：**已设置强制智能体审查并有最新威胁模型的仓库占比。
+- **事件响应：**最近一次真实事件或实战演练中，从首个告警到完成抑制的时间。
+- **PQC：**被密码学清单覆盖的系统占比。
+
+先测出你今天的水平，哪怕数字不好看，然后把结果报给管理层和董事会。你自己的基线，通常是预算申请中最有用的证据。
+
+我们仍然乐观地认为，长期来看 AI 会[有利于防御方 (opens in new tab)](https://www.anthropic.com/news/anthropic-cyber-mission)。智能体能帮多少，取决于它们能触达什么数据，以及你能多安全地发布变更——这七个项目正是为了改善这两点。
+
+*我们很想听听你所在组织尝试过什么、哪些有效哪些无效、以及哪里还需要支持。请联系你的客户团队，或写信给我们：[cyber-defenders@anthropic.com](mailto:cyber-defenders@anthropic.com)。*</textarea>
+    </div>
+  </div>
+</header>
+<main class="main article-main">
+    <section class="hero-blog-post">
+      <div class="container hero-blog-post-contain">
+        <div class="hero-blog-post-layout">
+          <div class="hero-blog-post-content">
+            <div class="hero-illo-wrap" style="background-color: var(--illo-cactus);">
+            <img class="hero-illo-img" src="/assets/illustrations/seven-security-projects-defenders-start-now.svg" alt="" loading="lazy">
+          </div>
+            <h1 class="article-title u-text-style-h1">防御方现在就该启动的七个安全项目</h1>
+            <div class="hero-subtitle u-text-wrap-pretty"><p>从可观测性到后量子密码学：那些需要更多投入、但值得现在就立项的安全工作。</p></div>
+          </div>
+          <aside class="hero-blog-post-details" aria-label="Article details">
+            <ul class="hero-detail-list">
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 17C12.7761 17 13 17.2239 13 17.5C13 17.7761 12.7761 18 12.5 18H7.5C7.22386 18 7 17.7761 7 17.5C7 17.2239 7.22386 17 7.5 17H12.5ZM10 2C13.3137 2 16 4.68629 16 8C16 9.73776 15.2608 11.3033 14.0811 12.3984L13.8389 12.6113C13.3268 13.0382 13 13.5753 13 14.124V15.5C13 15.7761 12.7761 16 12.5 16H7.5C7.22386 16 7 15.7761 7 15.5V14.124C6.99998 13.6438 6.7495 13.1727 6.34375 12.7764L6.16113 12.6113C4.84147 11.5115 4 9.85368 4 8C4 4.68629 6.68629 2 10 2ZM10 3C7.23858 3 5 5.23858 5 8C5 9.5443 5.69948 10.9248 6.80078 11.8428L7.03711 12.0557C7.57356 12.5787 7.99998 13.2899 8 14.124V15H9.5V11.207L7.14648 8.85352L7.08203 8.77539C6.95387 8.58131 6.97562 8.31735 7.14648 8.14648C7.31735 7.97562 7.58131 7.95387 7.77539 8.08203L7.85352 8.14648L10 10.293L12.1465 8.14648L12.2246 8.08203C12.4187 7.95387 12.6827 7.97562 12.8535 8.14648C13.0244 8.31735 13.0461 8.58131 12.918 8.77539L12.8535 8.85352L10.5 11.207V15H12V14.124C12 13.1706 12.5575 12.3776 13.1992 11.8428L13.4004 11.665C14.3848 10.7513 15 9.44786 15 8C15 5.23858 12.7614 3 10 3Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Category</div>
+                  <div class="hero-detail-value u-text-style-body-3">Best practices</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13.5 3C13.7761 3 14 3.22386 14 3.5V4H16.5C17.3284 4 18 4.67157 18 5.5V14.5C18 15.3284 17.3284 16 16.5 16H3.5C2.67157 16 2 15.3284 2 14.5V5.5C2 4.67157 2.67157 4 3.5 4H6V3.5C6 3.22386 6.22386 3 6.5 3C6.77614 3 7 3.22386 7 3.5V4H13V3.5C13 3.22386 13.2239 3 13.5 3ZM3.5 5C3.22386 5 3 5.22386 3 5.5V14.5C3 14.7761 3.22386 15 3.5 15H16.5C16.7761 15 17 14.7761 17 14.5V5.5C17 5.22386 16.7761 5 16.5 5H14V5.5C14 5.77614 13.7761 6 13.5 6C13.2239 6 13 5.77614 13 5.5V5H7V5.5C7 5.77614 6.77614 6 6.5 6C6.22386 6 6 5.77614 6 5.5V5H3.5ZM13.1162 8.17969C13.293 7.96781 13.6083 7.93951 13.8203 8.11621C14.0322 8.29304 14.0605 8.60827 13.8838 8.82031L11.3838 11.8203C11.2939 11.9281 11.1627 11.9927 11.0225 11.999C10.8822 12.0053 10.7458 11.9528 10.6465 11.8535L9.0332 10.2402L6.88379 12.8203C6.70696 13.0322 6.39173 13.0605 6.17969 12.8838C5.96781 12.707 5.93951 12.3917 6.11621 12.1797L8.61621 9.17969L8.69043 9.10742C8.77188 9.0432 8.87221 9.00575 8.97754 9.00098C9.11781 8.99466 9.25422 9.04719 9.35352 9.14648L10.9658 10.7588L13.1162 8.17969Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Date</div>
+                  <div class="hero-detail-value u-text-style-body-3">December 18, 2026</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11.5 2C11.7761 2 12 2.22386 12 2.5C12 2.77614 11.7761 3 11.5 3H10.5V4.01953C12.0566 4.12942 13.4719 4.74753 14.582 5.70996L15.3037 4.98926C15.499 4.79436 15.8156 4.79412 16.0107 4.98926C16.2059 5.1844 16.2056 5.501 16.0107 5.69629L15.2891 6.41699C16.3542 7.64511 17 9.24674 17 11C17 14.866 13.866 18 10 18C6.13401 18 3 14.866 3 11C3 7.30217 5.86743 4.27597 9.5 4.01953V3H8.5C8.22386 3 8 2.77614 8 2.5C8 2.22386 8.22386 2 8.5 2H11.5ZM10 5C6.68629 5 4 7.68629 4 11C4 14.3137 6.68629 17 10 17C13.3137 17 16 14.3137 16 11C16 7.68629 13.3137 5 10 5ZM7.17188 8.17188C7.29007 8.05368 7.45914 8.0024 7.62305 8.03516H7.62695C7.62846 8.03541 7.63045 8.03566 7.63281 8.03613C7.63847 8.03729 7.64687 8.03982 7.65723 8.04199C7.67822 8.04638 7.70875 8.05315 7.74707 8.06152C7.82438 8.07842 7.93535 8.10307 8.07031 8.13574C8.34023 8.20109 8.7112 8.29808 9.11133 8.42383C9.51008 8.54915 9.94691 8.70603 10.3467 8.89258C10.7387 9.07552 11.132 9.30384 11.4141 9.58594C12.1951 10.367 12.1951 11.633 11.4141 12.4141C10.633 13.1951 9.36699 13.1951 8.58594 12.4141C8.30384 12.132 8.07552 11.7387 7.89258 11.3467C7.70603 10.9469 7.54915 10.5101 7.42383 10.1113C7.29808 9.7112 7.20109 9.34023 7.13574 9.07031C7.10307 8.93535 7.07842 8.82438 7.06152 8.74707C7.05315 8.70876 7.04638 8.67822 7.04199 8.65723C7.03982 8.64687 7.03729 8.63847 7.03613 8.63281C7.03566 8.63045 7.03541 8.62846 7.03516 8.62695V8.62305L7.02637 8.56055C7.01616 8.41702 7.06868 8.27507 7.17188 8.17188ZM8.37793 9.81152C8.49565 10.1861 8.63741 10.5779 8.79883 10.9238C8.96389 11.2775 9.13316 11.5472 9.29297 11.707C9.68349 12.0975 10.3165 12.0975 10.707 11.707C11.0975 11.3165 11.0975 10.6835 10.707 10.293C10.5472 10.1332 10.2775 9.96389 9.92383 9.79883C9.57792 9.63741 9.18607 9.49565 8.81152 9.37793C8.59583 9.31014 8.38783 9.25179 8.20215 9.20215C8.25179 9.38783 8.31014 9.59583 8.37793 9.81152Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Reading time</div>
+                  <div class="hero-detail-value u-text-style-body-3"><span>18</span> min</div>
+                </div>
+              </li>
+              <li class="hero-detail-item">
+                <div class="hero-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 33 32" fill="none"><path d="M19.9047 4.26392C20.2002 3.93606 20.7077 3.90944 21.036 4.20455L29.036 11.4047L29.1485 11.5297C29.2466 11.6649 29.2999 11.8301 29.3 12C29.3 12.2266 29.2043 12.4436 29.036 12.5953L21.036 19.7954L20.9047 19.8907C20.5839 20.0792 20.1634 20.0233 19.9047 19.736C19.6463 19.4486 19.635 19.0243 19.8563 18.7251L19.9641 18.6048L26.4141 12.8H18.9C13.1565 12.8 8.50039 17.4566 8.50002 23.2001V26.4002L8.4844 26.5611C8.40996 26.9259 8.08677 27.2002 7.70002 27.2002C7.31328 27.2002 6.99009 26.9259 6.91565 26.5611L6.90002 26.4002V23.2001C6.90039 16.5729 12.2728 11.2 18.9 11.2H26.4141L19.9641 5.39519C19.6361 5.09956 19.6093 4.5922 19.9047 4.26392Z" fill="currentColor"></path></svg></div>
+                <div class="hero-detail-content">
+                  <div class="hero-detail-label u-text-style-caption u-foreground-tertiary">Share</div>
+                  <button type="button" class="hero-detail-value is-link hero-copy-link u-text-style-body-3 u-rich-text" data-copy-link data-copy-url="https://fanyangyang.github.io/claude-blog-cn/posts/seven-security-projects-defenders-start-now/">Copy link</button>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="article-body-wrap">
+      <div class="container article-body-layout">
+        <div class="article-container">
+          <article class="article">
+            <div class="article-content u-rich-text">
+              <div data-readtime="content" class="u-rich-text-blog u-margin-trim w-richtext"><p class="">在本系列 <em>Giving defenders the advantage</em> 的<a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition" target="_blank" rel="noopener noreferrer">第一篇文章<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>中，我们介绍了防御方可以立即着手、用于发现并修补安全缺口的六个步骤。其中大多数工作，安全团队在几天或几周内就能完成。现在我们分享那些需要更多投入的工作。</p><p class="">这些项目需要时间和预算，很多还需要安全团队之外的部门支持。它们都不是新概念，变的是防御方在出事之后还剩多少时间。在九月的<a href="https://www.anthropic.com/threat-intelligence-report-september-2026" target="_blank" rel="noopener noreferrer">威胁情报报告<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>中，我们描述过一起事件：从一个被窃取的开发者令牌，到完全控制整个云环境，只用了大约三个小时。</p><p class="">我们知道多数安全团队已经深陷漏洞修复之中，看到一长串跨季度项目可能会觉得吃力。根据我们的经验，AI 现在已经能接手这类项目中过去容易卡住的大量工作，下文各个部分会指出具体在哪儿。每个项目都有一个现在就能做的第一步，而项目一旦落地，日常工作的负担就会减轻。</p><h2 id="1-build-observability-that-agents-can-use">1. 建立智能体可用的可观测性</h2><p class=""><em>第一步：选出事件发生后第一个小时内你必须得到答案的 10 个问题，并计时看今天每个问题要花多久。</em></p><p class="">这个身份在过去 30 天里碰过什么？哪些主机访问过这个地址？这个服务归谁负责，如果我们把它关掉会坏什么？</p><p class="">在<a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition" target="_blank" rel="noopener noreferrer">上一篇文章<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>中，我们建议集中收集日志、保存时间远超 90 天，并给智能体只读访问权限。更长线的项目，是让这些数据完整且可用。</p><p class="">Mandiant 报告称，攻击者会<a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026" target="_blank" rel="noopener noreferrer">刻意攻击<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>边缘与核心网络设备，比如 VPN 和路由器，而这类设备通常缺少端点检测与响应（EDR）遥测。把这类设备的日志，连同虚拟机监控程序、SaaS 应用、构建系统以及你们自己的 AI 智能体的日志，都接进同一条管道。</p><p class="">然后让数据容易理解和分析。尽可能把事件归一化到通用模式，比如 <a href="https://ocsf.io/" target="_blank" rel="noopener noreferrer">OCSF<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>，同步时钟并以 UTC 记录事件，为用户、主机和工作负载使用一致的标识符。为每个字段写清含义。智能体就像新来的分析师，遇到没有文档的字段，可能会得出错误结论。</p><p class="">日志说明发生了什么，但不说明它是否重要。把分析师脑子里的那部分上下文开放给智能体读取：源代码、资产清单、服务归属、网络拓扑、变更记录、过往事件报告。这种组合访问权对攻击者同样有价值，所以要给每个智能体独立身份、只开放它需要的来源，并把它在日志里读到的一切视为不可信输入。在 Anthropic，人类分析师可以用自然语言查询<a href="https://claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity" target="_blank" rel="noopener noreferrer">所有安全关键日志<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>，并且每次调查都能审计 Claude 具体查看了什么。</p><p class="">记住，日志本身也可能被入侵或篡改。保护可观测性基础设施的力度，至少要和你最关键的系统相当，并为它被入侵或变得不可信的情况准备备份方案。</p><h2 id="2-build-an-evergreen-estate-map">2. 建立一张常青的资产地图</h2><p class=""><em>第一步：从上周的告警里挑出 10 台主机、服务或云账户，逐个在资产清单里查一遍。数一数有多少被登记、有当前负责人、说明了该资产的功能，并展示了它连接到哪里。</em></p><p class="">很多资产清单不完整、已过期，或者智能体难以访问。这在攻击发生时会耗费时间：响应人员必须先弄清被攻陷的系统是什么、它能到达什么，然后才能行动。已经握有这些答案的响应人员，行动会快得多。</p><p class="">要随时备好这些答案，就得建立一张完整、最新的资产地图。凡攻击者可能针对的、可能用来进入的、或可能用来在组织内部横向移动的，都要包含进来。务必把网络与运营技术（OT）设备，以及服务器和工作站都纳入。对每个资产记录：它是什么、归谁负责、做什么、持有什么数据、如何与其他部分连接。OT 方面，CISA 及其合作伙伴的<a href="https://www.ic3.gov/CSA/2025/250813.pdf" target="_blank" rel="noopener noreferrer">资产清单指南<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>是个不错的起点。</p><p class="">让智能体来维护这张地图，使它长期常青，环境变化时依然准确。它们可以核对来自云账户、身份提供商、EDR、网络扫描和代码仓库的数据，并把调查中学到的东西更新回地图。</p><p class="">你不需要自研或采购一套复杂系统。智能体可以生成地图，并存在你已有的基础设施上，比如云对象存储、git 仓库或数据库。如果已有清单系统，确保它覆盖所有资产类型且有足够细节，并能被智能体访问。把地图的带版本备份存到核心基础设施之外的地方。同时保护这张地图、限制谁能读、什么能读，因为它可能向攻击者指明下一步往哪走。</p><h2 id="3-design-infrastructure-for-resilience-and-flexibility">3. 按韧性与灵活性设计基础设施</h2><p class=""><em>第一步：选一个关键服务，测算从零重建需要多久——过程中不能使用生产身份提供商，也不能使用入侵者可能持有的任何凭据。</em></p><p class="">有些攻击总会得手，所以目标是限制入侵者能走多远，以及你恢复需要多久。</p><p class="">攻击者也明白这一点。Mandiant 发现勒索软件运营者正在<a href="https://services.google.com/fh/files/misc/m-trends-2026-executive-edition-en.pdf" target="_blank" rel="noopener noreferrer">主动攻击<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>备份基础设施、身份服务和虚拟化管理平面。把不可变备份放在独立的管理域中，凭据不依赖生产目录，并定期测试完整恢复。</p><p class="">为限制影响范围，我们<a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense" target="_blank" rel="noopener noreferrer">建议<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>团队像对待来自互联网的请求那样，对服务之间的每一次请求都做认证与授权。用工作负载身份隔离服务，以网络分段作为兜底，并默认拒绝出站流量，让被攻陷的主机几乎无处可送数据。对你自己部署的智能体也要用同一标准：独立身份、最小权限、沙箱环境。</p><p class="">灵活性和加固同样重要。如果基础设施用代码定义、并从已知良好的镜像构建，那么在采集完调查所需证据后，你可以直接替换可疑主机，而不是去清理它。如果凭据是短时的、轮换是自动的，你就能快速轮换。对签名密钥、CA 根证书和第三方持有的机密要单独规划。把紧急时会想用的开关提前建好并测试，比如切断某家供应商的访问、关闭某个功能、或以降级模式运行某个服务。</p><p class="">对无法重建的遗留系统，隔离它们、密切监控，并给替代方案定下日期。那些过去因成本过高而无法立项的迁移，现在<a href="https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects" target="_blank" rel="noopener noreferrer">值得重新考虑<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>，因为模型在阅读旧代码、补写文档、补齐缺失测试、以及确保迁移或重写能通过测试方面，效率越来越高。</p><h2 id="4-shorten-vulnerability-and-patch-timelines">4. 缩短漏洞与补丁的处理周期</h2><p class=""><em>第一步：拿最近 20 个严重漏洞，梳理从披露到生产环境验证修复之间时间都花在哪。把真正干活的小时数，与等待负责人、审批、测试环境或维护窗口的天数分开。</em></p><p class="">在 Verizon 最新的<a href="https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf" target="_blank" rel="noopener noreferrer">数据泄露调查报告<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>中，2025 年各组织仅完全修复了在其环境中发现的 CISA 已知被利用漏洞的 26%，低于上一年的 38%。完全解决的中位时间从 32 天上升到 43 天。我们在 <a href="https://www.anthropic.com/research/glasswing-initial-update" target="_blank" rel="noopener noreferrer">Project Glasswing<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a> 中也观察到同样的压力：进展受限于漏洞能被多快验证、披露和修复。</p><figure style="--media-natural-width:2699px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/d584c1f54d5e73898d7934ad7ac60cd8cc4d490d.png" width="2699" height="1662" alt="流程图：60,727 个候选发现，5,279 个已报告给维护者，截至 2026 年 12 月 5 日已有 1,424 个被打上补丁。" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"></figure><p class=""><em>截至 2026 年 12 月 5 日，Claude 模型已在开源软件中发现 60,727 个候选漏洞。Anthropic 已向维护者报告其中的 5,279 个，其中 1,424 个已打上补丁。</em> <em><a href="https://red.anthropic.com/2026/cvd/" target="_blank" rel="noopener noreferrer">来源<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>。</em></p><p class="">我们建议：对面向互联网系统上的严重缺陷，在补丁发布后 24 小时内完成修复；对其他已被利用或可达的漏洞，在数天内完成。打补丁并不是唯一途径。正如我们在<a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition" target="_blank" rel="noopener noreferrer">上一篇文章<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>中所说，有时仅靠配置或安全态势的调整，就能缓解某个漏洞。</p><p class="">很少有组织能靠要求大家干得更快来达到这个目标。流程必须改变：</p><ul><li>为每个资产和代码仓库指定负责人，让发现项能自动流转。</li><li>按在你环境中的可利用性和可达性排序，参考 <a href="https://www.first.org/epss/" target="_blank" rel="noopener noreferrer">EPSS<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a> 和 <a href="https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc" target="_blank" rel="noopener noreferrer">SSVC<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a> 等输入，而不是只看 <a href="https://www.first.org/cvss/" target="_blank" rel="noopener noreferrer">CVSS<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a> 分数。</li><li>事先约定哪些变更类别属于免审批，比如操作系统更新、依赖项的安全修复、基础镜像重建，让它们绕过变更委员会这类缓慢流程直接发布。</li><li>对常规依赖更新，固定版本号并在采用新版本前等待一段合理时间，避免自动把被投毒的包带上线。升级前用软件组成分析（SCA）工具扫描依赖项的已知风险。</li><li>投入建设自动化测试、金丝雀发布和快速回滚。团队不敢打补丁是因为怕出故障，解决办法是让糟糕的补丁容易被发现、也容易撤销。上文建议的韧性工作在这里至关重要：如果你能快速回滚或重建，就能放心让智能体提交更多补丁。</li><li>在运行系统上验证修复。工单关闭并不等于漏洞消失。</li></ul><p class="">AI 可以在每个阶段帮忙：去重并校验发现项、补写缺失的测试、提出修复方案。先从低风险系统开始，衡量修复能撑住的概率，再根据证据扩大范围。</p><figure style="--media-natural-width:1999px"><img referrerpolicy="strict-origin-when-cross-origin" src="https://assets.claude.com/247c4574829e2a236980f8b5e585a5e326069ef1.png" width="1999" height="951" alt="防御者的循环：威胁模型与沙箱支撑起发现、验证、分流、修复的反复循环。" loading="lazy" decoding="async" class="Media-module-scss-module__7ZZCyW__image"></figure><p class=""><em>在威胁模型和沙箱上的一次性投入，可以支撑起发现、验证、分流、修复的重复循环。<a href="https://claude.com/resources/articles/using-llms-to-secure-source-code" target="_blank" rel="noopener noreferrer">来源<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>。</em></p><p class="">也会有根本不存在补丁的时候。VulnCheck 发现，2025 年首次已知被利用的漏洞中，有<a href="https://www.vulncheck.com/blog/state-of-exploitation-2026" target="_blank" rel="noopener noreferrer">近 29%<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>在其 CVE 发布当天或之前就已遭到攻击。提前想清楚哪些缓解措施你能在几小时内用上——是关闭某个功能、限制访问，还是直接把系统下线。问清供应商发布修复的速度，并把答案写进合同。</p><h2 id="5-require-ai-security-review-and-threat-modeling-on-every-change">5. 要求每次变更都做 AI 安全审查与威胁建模</h2><p class=""><em>第一步：拿你自己代码里最近发现的 10 个漏洞，让智能体对引入它们的拉取请求做一遍审查。</em>它抓到的数量，就说明强制审查本可以拦下多少这类工作。</p><p class="">今年四月，我们建议<a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense" target="_blank" rel="noopener noreferrer">把 AI 代码审查接入 CI<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>，并对高置信度的安全发现项阻止合并。让智能体的安全审查成为每个拉取请求的强制环节，包括其他智能体写的那些，并把基础设施即代码和流水线配置也纳入。先在少数仓库上以建议模式运行，调优到开发者信任这些发现项，再把它变成必过检查，同时保留一条有记录的例外通道。</p><p class="">每个仓库都保留一份威胁模型，并在影响它的变更中、于同一个拉取请求内更新它。很多团队只在设计阶段做一次威胁建模，代码一变文档就过期了。如果还没有，<a href="https://claude.com/marketplace/plugins/claude-security" target="_blank" rel="noopener noreferrer">Claude Security 插件<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>（测试版）可以阅读你的代码，起草一版供你审阅。</p><p class="">智能体可以把每次变更与模型对照，标出模型未覆盖的新入口、数据流、依赖项或信任边界，然后起草更新供作者批准。一份最新的威胁模型，也能给做审查的智能体提供判断哪些发现项重要的上下文。</p><h2 id="6-plan-for-faster-overlapping-incidents">6. 为更快、重叠发生的事件做准备</h2><p class=""><em>第一步：列出事件响应计划中必须由人执行的步骤。对每一步都问一遍：能否事先决定、能否授权给值班人员、能否由智能体准备好，只让人来批准或驳回。</em></p><p class="">很多计划假设一次只处理一起事件，且有一两天时间组织。在 Palo Alto Networks Unit 42 调查的<a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report" target="_blank" rel="noopener noreferrer">最快的那四分之一案例<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>中，攻击者从初始访问到数据外泄只用了 72 分钟。CrowdStrike 发现，2025 年犯罪团伙平均只用<a href="https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/" target="_blank" rel="noopener noreferrer">29 分钟<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>就从第一个被攻陷的系统跳到另一个，最快只要 27 秒。一个低危告警，可能在有人打开工单之前就已经升级成严重事件。</p><p class="">明确并记录：哪些抑制动作可以自动执行，哪些值班响应人员可以单独决定，哪些需要升级。撤销会话或隔离一台笔记本容易回退，很适合自动化。关停一套创收系统是业务决策，业务方应该在人出事之前就做决定，并记录阈值。</p><p class="">提前尽力把这件事变成高管一个轻松的决定，而不需要再开会讨论。智能体很适合收集证据、构建时间线、起草更新。重大抑制决策、披露以及对外告知客户的内容，仍应由人来负责。</p><p class="">要为响应工具本身失效做准备。建立带外通信、应急账号，以及运行手册和联系人清单的离线副本。与事件响应公司和外部律师预备好服务协议，并弄清通报的时限。如果 AI 参与你的响应流程，确认它已获准处理事件数据，并现在就去申请 Anthropic 网络验证计划中的 <a href="https://www.anthropic.com/news/cyber-verification-program" target="_blank" rel="noopener noreferrer">Defense Access<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>。</p><p class="">与参与事件响应的关键人员做一次演练。在早前的一份指南中，我们建议做一场<a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense" target="_blank" rel="noopener noreferrer">同一周内发生五起事件<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>的桌面演练，我们仍然认为这是合适的题目。要让法务、传播以及需要做艰难决定的高管都参与，并加入一个关键供应商或你的身份提供商被攻陷的场景。<a href="https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages" target="_blank" rel="noopener noreferrer">CISA 的桌面演练包<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>和 <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener noreferrer">NIST SP 800-61 Rev. 3<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>是不错的起点。</p><h2 id="7-accelerate-the-move-to-post-quantum-cryptography">7. 加快向量子安全密码学迁移</h2><p class=""><em>第一步：为后量子密码学（PQC）迁移指定负责人，并启动清点工作，覆盖密钥交换与签名。</em></p><p class="">本月早些时候，美国政府敦促各组织尽快迁移到 NIST 的后量子标准，我们也与业界同行一起<a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">强烈支持<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>该指引。我们与 OpenAI 的<a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">联合声明<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>有更多背景，包括我们计划把自身的迁移提前到 2027 年上半年，其中关键系统会更早完成。</p><p class=""><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA 的指引<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>是为国家安全系统写的，但对任何安全团队都是不错的起点。先清点你在应用、基础设施和供应商环节中使用密码学的位置，然后评估风险、排定优先级并作出改动。智能体可以扫描代码和配置中的加密库、算法与证书，完成其中大量检索工作，并能在系统变化时保持清单最新。</p><p class="">NIST 关于<a href="https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final" target="_blank" rel="noopener noreferrer">密码敏捷性<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>的文章讲了如何走向无需大改就能替换算法的系统，这值得一做。你的密码学很多藏在采购的产品里，所以也要向供应商要他们的时间表。</p><p class="">这项工作依赖本文中的其他项目。一份好的清单、自动化的证书与密钥轮换，以及一条快速安全的投产路径，都能缩短迁移周期。</p><h2 id="kick-these-off-now">现在就动手</h2><p class="">这些项目都需要时间，这正是现在就要启动的理由。给每一个指定负责人、一条预算和一项跟踪指标：</p><ol><li><strong>可观测性：</strong>回答你那 10 个事件问题需要多久。</li><li><strong>资产地图：</strong>有已验证负责人且在近期更新过的资产占比。</li><li><strong>韧性：</strong>从零重建一个关键服务需要多久。</li><li><strong>补丁：</strong>从漏洞披露到生产环境验证修复的中位时间。</li><li><strong>安全审查：</strong>已设置强制智能体审查并有最新威胁模型的仓库占比。</li><li><strong>事件响应：</strong>最近一次真实事件或实战演练中，从首个告警到完成抑制的时间。</li><li><strong>PQC：</strong>被密码学清单覆盖的系统占比。</li></ol><p class="">先测出你今天的水平，哪怕数字不好看，然后把结果报给管理层和董事会。你自己的基线，通常是预算申请中最有用的证据。</p><p class="">我们仍然乐观地认为，长期来看 AI 会<a href="https://www.anthropic.com/news/anthropic-cyber-mission" target="_blank" rel="noopener noreferrer">有利于防御方<span class="sr-only" lang="en" data-export-skip=""> (opens in new tab)</span></a>。智能体能帮多少，取决于它们能触达什么数据，以及你能多安全地发布变更——这七个项目正是为了改善这两点。</p><p class=""></p><p class=""><em>我们很想听听你所在组织尝试过什么、哪些有效哪些无效、以及哪里还需要支持。请联系你的客户团队，或写信给我们：<a href="mailto:cyber-defenders@anthropic.com">cyber-defenders@anthropic.com</a>。</em></p></div>
+
+            </div>
+            <footer class="article-footer">
+              <hr>
+              <p><a href="https://claude.com/resources/articles/seven-security-projects-defenders-start-now" target="_blank">查看原文</a> · 翻译由 AI 生成，如有不准确之处请以原文为准</p>
+              <p><a href="/">← 返回首页</a></p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+<footer class="footer">
+    <div class="container">
+      <p>内容来自 <a href="https://claude.com/blog" target="_blank">Claude Blog</a> · 翻译由 AI 生成 · <a href="https://github.com/fanyangyang/claude-blog-cn" target="_blank">GitHub 仓库</a></p>
+      <p class="footer-meta">最后更新：2026/12/19 06:04:46</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function copyText(text, btn, okLabel) {
+        var original = btn.textContent;
+        function done(ok) {
+          btn.textContent = ok ? (okLabel || 'Copied!') : original;
+          setTimeout(function () { btn.textContent = original; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(true); } catch (e) { done(false); }
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll('[data-explore]').forEach(function (root) {
+        var toggle = root.querySelector('[data-explore-toggle]');
+        var menu = root.querySelector('[data-explore-menu]');
+        if (!toggle || !menu) return;
+        toggle.addEventListener('click', function () {
+          var open = menu.hasAttribute('hidden');
+          if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!root.contains(e.target)) {
+            menu.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        var mdBtn = root.querySelector('[data-copy-markdown]');
+        var src = root.querySelector('[data-markdown-source]');
+        if (mdBtn && src) {
+          mdBtn.addEventListener('click', function () {
+            copyText(src.value, mdBtn, 'Copied!');
+          });
+        }
+      });
+      document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var url = btn.getAttribute('data-copy-url') || window.location.href;
+          copyText(url, btn, 'Copied!');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

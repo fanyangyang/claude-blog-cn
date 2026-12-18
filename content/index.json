@@ -29,6 +29,62 @@
       "translateLang": "zh"
     },
     {
+      "slug": "salesforce-meir-amiel-on-why-safeguards-belong-in-architecture",
+      "title": "Salesforce’s Meir Amiel on why safeguards belong in architecture",
+      "date": "December 18, 2026",
+      "category": "Perspectives",
+      "url": "https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "assets/illustrations/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture.svg",
+      "illustrationBg": "gray",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Salesforce's Chief Trust and Infrastructure Officer on the questions security leaders should ask before running frontier AI.",
+      "authors": [],
+      "readingMinutes": 6,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-18T22:04:37.884Z",
+      "translated": true,
+      "translatedTitle": "Salesforce 的 Meir Amiel：为什么安全保障应当属于架构",
+      "translatedSubtitle": "Salesforce 首席信任与基础设施官谈安全负责人在运行前沿 AI 之前应当提出的问题。",
+      "translatedAt": "2026-12-18T22:05:44.267Z",
+      "translateLang": "zh"
+    },
+    {
+      "slug": "seven-security-projects-defenders-start-now",
+      "title": "Seven security projects for defenders to start now",
+      "date": "December 18, 2026",
+      "category": "Best practices",
+      "url": "https://claude.com/resources/articles/seven-security-projects-defenders-start-now",
+      "inHero": false,
+      "heroIndex": -1,
+      "inGrid": true,
+      "illustration": "assets/illustrations/seven-security-projects-defenders-start-now.svg",
+      "illustrationBg": "cactus",
+      "facets": {
+        "category": [],
+        "product": [],
+        "usecase": []
+      },
+      "subtitle": "Anthropic Cybersecurity Lead Michael Moore shares seven longer-term projects that security teams should start now to keep hardening against AI-enabled attacks.",
+      "authors": [],
+      "readingMinutes": 18,
+      "categoryUrl": "",
+      "productUrl": "",
+      "fetchedAt": "2026-12-18T22:04:38.340Z",
+      "translated": true,
+      "translatedTitle": "防御方现在就该启动的七个安全项目",
+      "translatedSubtitle": "从可观测性到后量子密码学：那些需要更多投入、但值得现在就立项的安全工作。",
+      "translatedAt": "2026-12-18T22:05:44.267Z",
+      "translateLang": "zh"
+    },
+    {
       "slug": "how-t-mobile-uses-claude",
       "title": "How T-Mobile uses Claude to reimagine the customer experience",
       "date": "December 17, 2026",
@@ -10626,5 +10682,5 @@
       "productUrl": "https://claude.com/platform/api"
     }
   ],
-  "lastFetched": "2026-12-18T16:04:45.800Z"
+  "lastFetched": "2026-12-18T22:04:46.838Z"
 }
