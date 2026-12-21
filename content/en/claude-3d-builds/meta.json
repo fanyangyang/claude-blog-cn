@@ -1,0 +1,23 @@
+{
+  "slug": "claude-3d-builds",
+  "title": "Turn ideas into physical objects with Claude 3D Builds",
+  "date": "December 21, 2026",
+  "category": "Product updates",
+  "url": "https://claude.com/resources/articles/claude-3d-builds",
+  "inHero": false,
+  "heroIndex": -1,
+  "inGrid": true,
+  "illustration": "assets/illustrations/claude-3d-builds.svg",
+  "illustrationBg": "peach",
+  "facets": {
+    "category": [],
+    "product": [],
+    "usecase": []
+  },
+  "subtitle": "Go from idea to 3D model with Claude 3D Builds, now in beta.",
+  "authors": [],
+  "readingMinutes": 4,
+  "categoryUrl": "",
+  "productUrl": "",
+  "fetchedAt": "2026-12-21T22:04:34.281Z"
+}

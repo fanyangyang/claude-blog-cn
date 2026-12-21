@@ -6,7 +6,14 @@
     <description>Anthropic Claude 官方博客的中文翻译</description>
     <atom:link href="https://fanyangyang.github.io/claude-blog-cn/rss.xml" rel="self" type="application/rss+xml"/>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 21 Dec 2026 10:05:02 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 22:05:29 GMT</lastBuildDate>
+    <item>
+      <title>用 Claude 3D Builds 把想法变成实物</title>
+      <link>https://fanyangyang.github.io/claude-blog-cn/posts/claude-3d-builds/</link>
+      <guid>https://fanyangyang.github.io/claude-blog-cn/posts/claude-3d-builds/</guid>
+      <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Product updates</category>
+    </item>
     <item>
       <title>Morgan Stanley 与 Claude 合作调查财务差异，助力基金管理业务</title>
       <link>https://fanyangyang.github.io/claude-blog-cn/posts/morgan-stanley-works-with-claude/</link>
